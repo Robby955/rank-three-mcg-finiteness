@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Exact finite checks for the genus-six and genus-five HN reconstruction.
+"""Historical high-HN supersets and genus-five no-high arithmetic checks.
 
 The section routine deliberately ranges over every rank/degree decomposition,
 not only slope-ordered HN types. Its result is therefore a safe upper bound.
 The script does not certify the geometric elimination of an equality case.
+The generic_curve=True routine assumes degree-three lines have at most one
+section. Its historical bounds do not certify the current manuscript's
+actual-kernel generation, strict high-HN pruning, or piece bounds.
 """
 
 from __future__ import annotations

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact finite-dimensional checks for the closed genus-five q=9 branch.
+"""Exact normalizer checks and historical q=9 reconstruction diagnostics.
 
 Only the orbit algebra, polynomial identities, and divisor-degree bookkeeping
 are checked here. The sheaf and relative-geometric arguments are outside the
-scope of this script.
+scope of this script. The spectral/projector and divisor calculations are
+retained from the earlier optional route, not the current pointed argument.
 """
 
 from __future__ import annotations

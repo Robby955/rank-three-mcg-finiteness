@@ -64,7 +64,7 @@
 for Rank-Three Surface-Group Representations\\
 in Genus at Least Five}
 \author{Robert Sneiderman}
-\date{Version 0.1.6-candidate\\25 August 2026}
+\date{Version 0.1.7-candidate\\14 November 2026}
 
 \begin{document}
 \maketitle
@@ -73,21 +73,19 @@ in Genus at Least Five}
 We give a candidate proof that a complex rank-three representation of an
 orientable genus-$g$ punctured surface group, whose conjugacy class has
 finite mapping-class-group orbit, has finite image whenever $g\ge5$.
-Landesman--Litt prove this under the strict inequality
-$r<\sqrt{g+1}$, which treats rank three directly only for $g\ge9$.
-The organizing refinement retains their rigidity, integrality, and
-deformation framework while replacing the uniform adjoint-rank input by the
-classification of projective Zariski closures in rank three.  The only
-adjoint constituents not already covered by the published strict-range
-theorem have ranks eight, six, and five: the dense adjoint constituent, the
-$S_3$-monomial constituent, and the principal-$\PGL_2$ constituent.  An
-equality-case refinement of the Landesman--Litt estimate,
-Harder--Narasimhan analysis, and a normalizer boundary-cocycle obstruction
-eliminate the remaining cases.  Separate
-spectral-projector and canonical-Deligne determinant reconstructions are
-retained for auditability but are not needed for the main elimination.  The
-manuscript is unrefereed, and the assembled argument has not received
-independent mathematical review.
+Landesman--Litt prove this in the strict range $r<\sqrt{g+1}$, which covers
+rank three for $g\ge9$.  We retain their rigidity, integrality and
+deformation framework, replacing its rank-dependent vanishing input by
+an analysis of actual rank-three adjoint constituents.  Infinite projective
+closures give dense, principal-$\PGL_2$ and monomial cases; finite-image
+unitary anchors are included separately so that the deformation argument
+covers all endpoints.  A strict endpoint estimate, Harder--Narasimhan
+analysis and a normalizer boundary identity eliminate the remaining
+fixed-part configurations.  The zero-weight argument works on pointed
+families, while the weighted degree-one case uses a section over the full
+finite moduli cover.  The complete representation theorem remains an
+unrefereed candidate; the accompanying Lean package verifies selected
+algebraic and cohomological ingredients.
 \end{abstract}
 
 \begin{center}
@@ -113,80 +111,71 @@ representations of $\pi_1(\Sigma_{g,n})$ by precomposition.
 \begin{theorem}[Main theorem]\label{thm:main}
 Let $g\ge5$ and $n\ge0$.  If
 \[
- \rho:\pi_1(\Sigma_{g,n})\longrightarrow \GL_3(\C)
+ \rho:\pi_1(\Sigma_{g,n})\longrightarrow\GL_3(\C)
 \]
 has finite $\Mod_{g,n}$-orbit up to conjugacy, then $\rho$ has finite image.
 \end{theorem}
 
-Landesman--Litt prove finite image when
-\[
- r<\sqrt{g+1},
-\]
-with strict inequality \cite[Theorem 1.2.1]{LLCan}.  Thus their theorem treats
-$r=3$ directly for $g\ge9$.  The new cases are $g=8,7,6,5$.
+The statement is the conclusion of the candidate argument developed here.
+Landesman--Litt prove finite image in the strict range
+$r<\sqrt{g+1}$, with arbitrary punctures
+\cite[Theorem 1.2.1]{LLCan}.  Their theorem therefore covers rank three
+for $g\ge9$; the additional genera considered here are $8,7,6,5$.
 
-The organizing idea is to retain the rigidity, integrality, and deformation
-framework of Landesman--Litt while replacing its uniform adjoint-rank input,
-in rank three, by the classification of projective Zariski closures.  The
-only resulting adjoint constituents not already covered by their strict-range
-theorem have ranks eight, six, and five: the dense adjoint constituent, the
-$S_3$-monomial constituent, and the principal-$\PGL_2$ constituent.  The new
-work is therefore concentrated in these cases and in the equality interface
-needed to re-enter the published propagation pipeline.
-
-The proof has eight layers.
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item At the square endpoint $r^2-1=g$, equality in the
-Landesman--Litt bundle estimate is shown to be impossible.
-\item A universal-extension construction produces large trivial subbundles
-of quotient normalizers.  A Cech boundary-cocycle identity rules out such a
-subbundle once it has generic rank at least three and the full extension
-boundary is injective.
-\item In genus five, proper positive-dimensional projective closures reduce
-to adjoint constituents of ranks $5+3$ or $6+2$; the rank-six monomial
-constituent is treated separately.
-\item The dense rank-eight genus-five case is reduced to a finite HN branch
-tree.
-\item Every no-high-slope branch is eliminated by Brill--Noether, Kirillov,
-relative-line, boundary-cocycle, block-vanishing, or exact jet arguments.
-In particular, after closed descent the zero-weight $q=9$ branch supplies a
-trivial quotient-normalizer subbundle of rank at least three.
-\item The sole high-HN branch is another instance of the same obstruction:
-the universal extension supplies a trivial rank-four subbundle, while
-parabolic stability makes the full boundary injective.
-\item For independent reconstruction, the former residual $q=9$
-configuration is also eliminated by a spectral projector, and an integral
-periodic-chain calculation extends the minimal-nilpotent determinant
-character without poles for arbitrary contact order.
-\item Projective-extension uniqueness descends residual adjoint invariants
-from any dominant versal base to a finite etale cover, and a direct
-small-extension devissage propagates their vanishing through every Artin
-thickening when the unitary anchor is irreducible.  Reducible unitary anchors
-are treated separately by the fibral-unitary isotypic decomposition and an
-exact coefficient/multiplicity inequality.  The remaining rigidity,
-integrality, nonabelian-Hodge, and socle-induction steps of \cite{LLCan} then
-apply.
-\end{enumerate}
+We retain their rigidity, integrality, and deformation framework, and
+replace the rank-dependent adjoint vanishing input by an analysis of the
+actual rank-three adjoint coefficients.  Infinite projective image gives
+the dense, principal-$\PGL_2$, or monomial alternatives.  Finite-image
+irreducible unitary anchors must also be treated: finiteness of the anchor
+alone does not supply the cohomological vanishing needed to control its
+deformations.  A separate invariant-line and invariant-plane argument
+reduces those anchors to the same coefficient bounds, allowing repeated
+constituents after an appropriate finite base cover.
 
 \paragraph{Load-bearing dependency roadmap.}
-The shortest proof path has four stages.
+The proof has the following stages.
 \begin{enumerate}[label=\textup{R\arabic*.},leftmargin=*]
-\item The bundle and fixed-part interfaces in
-\cref{prop:coparabolic-bundle,prop:closure,lem:zero-weight-closed-descent,lem:fixedpart-rankzero,lem:coefficient-unitarity}
-feed the endpoint and normalizer results
-\cref{prop:endpoint-pairing,cor:endpoint,prop:first-super,prop:super-classification,prop:normalizer-boundary,prop:adjoint-universal}.
-\item Those results drive the finite exclusions in
-\cref{sec:rank8-g76,sec:monomial5,sec:hn5,sec:zero-weight5,sec:punctured-no-high,sec:high}.
-\item The resulting adjoint vanishing enters
-\cref{prop:finite-index-descent,lem:artin-devissage,lem:constant-gap,lem:reducible-multiplicity,prop:formal-propagation}.
-\item The final unitary, semisimple, and socle steps are
-\cref{prop:unitary-rank3,prop:semisimple-rank3,prop:rank3-socle}, which imply
-\cref{thm:main}.
+\item The conventions and coefficient reductions in
+\cref{prop:coparabolic-bundle,prop:closure,lem:finite-projective-coefficients}
+give the actual unitary systems to be tested.  The fixed-part construction
+in \cref{lem:fixedpart-rankzero,lem:coefficient-unitarity} turns a nonzero
+fixed cohomology class into a zero-contraction Hodge vector.
+\item The endpoint and first-super-endpoint estimates
+\cref{prop:endpoint-pairing,cor:endpoint,prop:first-super}
+treat the smaller coefficients.  The normalizer boundary identity in
+\cref{prop:normalizer-boundary,prop:adjoint-universal} supplies the
+Lie-algebra obstruction for the rank-eight analysis.
+\item In genera seven and six, \cref{sec:rank8-g76} eliminates the
+rank-eight coefficient.  In genus five, \cref{sec:hn5} first proves that
+the actual contraction kernel is generically globally generated, then
+exhausts the HN possibilities.  The pointed zero-weight cases are treated
+in \cref{sec:zero-weight5}, the weighted no-high cases in
+\cref{sec:punctured-no-high}, and the final high-HN case in \cref{sec:high}.
+The weighted degree-one argument uses the global Hodge section and full-base
+extension in \cref{lem:fixed-part-hodge,prop:relative-hodge-line}.
+\item These results give adjoint fixed-part vanishing for every
+irreducible unitary anchor.  Projective finite-index descent and Artin
+devissage then give the formal input on the dominant etale bases used for
+linear globalization; reducible and scalar anchors are checked separately
+in \cref{prop:finite-index-descent,lem:artin-devissage,lem:constant-gap,lem:reducible-multiplicity,prop:formal-propagation}.
+\item The rigidity, integrality and constant-determinant deformation
+arguments give the unitary and semisimple conclusions in
+\cref{prop:unitary-rank3,prop:semisimple-rank3}.  One characteristic
+extension of factors of ranks at most two, treated in
+\cref{prop:rank3-socle}, finishes arbitrary rank three.
 \end{enumerate}
-Here \cref{lem:fixed-part-hodge,prop:relative-hodge-line} supplies the
-relative globalization used inside the finite branch eliminations.  Neither
-\cref{prop:q9-reduction,prop:q9-spectral} nor \cref{sec:deligne} occurs in
-this chain; those results are independent reconstructions.
+
+The rank-eight geometric arguments use an irreducible actual adjoint,
+its regular canonical Lie bracket, and the specified family origin.
+Projective density is one way to supply these hypotheses, but is not an
+extra assumption in their application to finite anchors.  In particular,
+the zero-weight proof uses a logarithmic Hodge vector on a pointed family;
+it does not require descent to an unpointed moduli cover.
+
+The canonical-Deligne determinant construction in \cref{sec:deligne}
+is retained separately.  It is not needed in this proof chain.  Finite
+arithmetic checks and existing formalized Lie-algebra components do not
+replace the geometric and deformation arguments in the manuscript.
 
 \section{Published inputs and conventions}\label{sec:dependencies}
 
@@ -214,7 +203,7 @@ unitarity/finiteness from a normal fibre subgroup, and the published general
 fibral-unitary Artin decomposition.  Direct adjoint devissage treats an
 irreducible unitary anchor; Lemma 2.4.2 is essential for reducible anchors.
 \item Theorem 1.7.1 and Lemma 6.1.1: a nonzero sub-local system of
-$R^1\pi_*U$ has rank at least $2g-2\rk U$, and a low-rank sub-local system
+$R^1\pi_*^\circ U$ has rank at least $2g-2\rk U$, and a low-rank sub-local system
 produces a Hodge vector with controlled period-map rank.
 \item Proposition 5.2.3 and Theorem 6.2.1: the parabolic multiplication
 estimate and the published strict Artin vanishing.
@@ -294,7 +283,8 @@ where $S=-\deg E$ is the total canonical parabolic weight.
 \end{proposition}
 
 \begin{proof}
-Choose $0<\varepsilon$ smaller than every positive weight.  By the
+Choose $0<\varepsilon$ smaller than every positive weight of both
+$E_*$ and its parabolic dual.  By the
 coparabolic definition, $\widehat P_0=P_\varepsilon$.  The parabolic tensor
 rule and the trivial parabolic structure on $\omega_C(D)$ give
 \[
@@ -329,11 +319,16 @@ $\delta$ in the proof of \cite[Lemma~6.2.3]{LLGeo} is zero.
 \section{Reduction to actual adjoint constituents}\label{sec:closure}
 
 A reducible semisimple rank-three representation has constituents of rank at
-most two and is already in the published strict range for $g\ge5$.  We may
-therefore treat an irreducible rank-three system $V$.
+most two.  At genus at least five these constituents are covered by
+\cite[Theorem 1.2.1 and Proposition 2.1.1]{LLCan}.  We therefore begin with
+an irreducible three-dimensional representation $V$.  We distinguish its
+infinite and finite projective images: the latter are needed as anchors in
+formal propagation, even though finite projective image and finite
+determinant already imply finite linear image.
 
-\begin{proposition}[Projective closure alternatives]\label{prop:closure}
-If the projective image of $V$ is infinite, the irreducible adjoint
+\begin{proposition}[Infinite projective closure alternatives]
+\label{prop:closure}
+If the projective image of $V$ is infinite, its irreducible adjoint
 constituents are multiplicity-free and occur in one of the following forms:
 \[
 \begin{array}{c|c}
@@ -345,231 +340,256 @@ constituents are multiplicity-free and occur in one of the following forms:
  U_3^+\oplus U_3^-\oplus\chi\oplus\chi^{-1}.
 \end{array}
 \]
-The only coefficient ranks not already in the published strict range at
-genus five are therefore $8$, $6$, and $5$, and each of those occurs once.
+The only ranks not in the published strict cohomological range at genus five
+are $8$, $6$, and $5$, and each of these constituents occurs once.
 \end{proposition}
 
 \begin{proof}
-The connected reductive projective closure acts irreducibly on a
-three-dimensional space.  If its connected semisimple part is nontrivial, it
-is either $\SL_3$ in the standard representation or $\SL_2$ through
-$\operatorname{Sym}^2$.  These give respectively $\mathfrak{sl}_3$ and
-$\operatorname{Sym}^4\oplus\operatorname{Sym}^2$, with multiplicity one.
+Let $H$ be the linear Zariski closure of the image.  It is reductive: its
+unipotent radical has a nonzero fixed space, which is $H$-invariant, so
+irreducibility makes the radical act trivially.  The isotypic components of
+$V|_{H^0}$ are transitively permuted by $H$.  Since $\dim V=3$, either
+$H^0$ acts irreducibly or $V|_{H^0}$ consists of three distinct character
+lines.  The remaining isotypic possibility, three copies of one character,
+makes $H^0$ scalar and the projective image finite, contrary to the present
+hypothesis.
 
-If the connected component is a torus, irreducibility gives three distinct
-weights permuted transitively by a quotient $C_3$ or $S_3$.  The connected
-projective torus is the full diagonal torus: its rational character space is a
-nonzero invariant subspace of the irreducible two-dimensional standard
-permutation module.  Hence the six root characters are distinct.  For $S_3$
-they form one orbit, giving an irreducible rank-six off-diagonal module, while
-the traceless diagonal part is the irreducible rank-two standard module.  For
-$C_3$ the roots split into the two oriented three-cycles, giving nonisomorphic
-rank-three modules $U_3^+,U_3^-$; the diagonal part splits into the two
-distinct nontrivial characters.  All constituents are therefore
-multiplicity-free.  Dimension three is prime, so there is no nontrivial
-tensor-product case.
+In the irreducible case the connected center acts scalarly and the derived
+group acts irreducibly.  A faithful semisimple Lie subalgebra of
+$\mathfrak{sl}_3$ has rank at most two.  The rank-two simple types other
+than $A_2$ have dimension greater than eight, and two nontrivial simple
+factors would require an irreducible tensor product of dimension at least
+four.  The possibilities are therefore $\mathfrak{sl}_3$ in its standard
+or dual representation and $\mathfrak{sl}_2$ through
+$\operatorname{Sym}^2$.  In the latter case the normalizer of the principal
+$\PGL_2$ inside $\PGL_3$ is itself: automorphisms of $\PGL_2$ are inner,
+and its projective centralizer is trivial.  The adjoint decompositions are
+respectively $\mathfrak{sl}_3$ and
+$\operatorname{Sym}^4\oplus\operatorname{Sym}^2$.
+
+In the character-line case the connected projective group is a nontrivial
+diagonal torus, normalized by a transitive subgroup $P$ of $S_3$.  Thus
+$P=C_3$ or $S_3$.  The rational cocharacter space of that torus is a nonzero
+$P$-invariant subspace of the irreducible two-dimensional standard
+permutation module over $\mathbf Q$.  Hence the torus is the full diagonal
+projective torus.  Its six root characters are distinct.  For $S_3$ they
+form one orbit, giving the irreducible off-diagonal module $U_6$, while the
+traceless diagonal space is the rank-two standard module.  For $C_3$ the
+roots form two disjoint oriented three-cycles and the diagonal space splits
+into its two nontrivial characters.  This proves the stated decompositions
+and multiplicities.
 \end{proof}
 
-The table records the actual residual coefficient systems that must be
-excluded on finite etale moduli covers.  Formal propagation will not assume
-that the finite-cover geometric contradiction persists after the dominant
-etale base changes of \cite[Lemma 2.4.2]{LLCan}.  Instead,
-\cref{prop:finite-index-descent,lem:artin-devissage} below works with the
-whole adjoint: projective uniqueness pulls its residual local system back
-from a finite cover, and a direct small-extension induction handles the
-Artin thickness.
-
-\section{The fixed-part interface}\label{sec:fixedpart}
-
-\begin{lemma}[Closed descent in the dense zero-weight branch]
-\label{lem:zero-weight-closed-descent}
-Let $B\to\Mcal_{g,n}$ be a connected smooth finite-etale scheme cover
-carrying the canonical projective globalization of an irreducible unitary,
-projectively MCG-finite rank-three system.  Let $\pi:X\to B$ be the compact
-universal curve, let $D=\sum_i s_i(B)$, and put $X^\circ=X\setminus D$.
-Suppose that the fibral
-projective monodromy factors through $\pi_1(\Sigma_g)$ and is Zariski dense in
-$\PGL_3$.  Let $\Ucal$ be its adjoint local system on $X^\circ$, and assume
-that $\Ucal$ is unitary on the total space, as ensured in the application by
-\cref{lem:coefficient-unitarity}.  Then
-\[
- H^0\!\left(B,R^1\pi_*\Ucal\right)
- \xrightarrow{\ \sim\ }
- H^0\!\left(B,R^1\pi_*^\circ\Ucal\right).
-\]
-Moreover, every nonzero fixed vector on the right, together with the
-rank-zero Hodge line supplied by the fixed-part construction, descends to a
-connected finite-etale scheme cover of $\Mcal_g$.
+\begin{lemma}[Small adjoint invariant spaces force monomiality]
+\label{lem:adjoint-small-invariants}
+Let $V$ be an irreducible three-dimensional complex representation.  If
+$\mathfrak{sl}(V)$ contains an invariant subspace of dimension one or two,
+then $V$ is monomial: it permutes a direct-sum decomposition into three
+lines.  In particular, if $V$ is not monomial, the dimensions of the
+irreducible constituents of $\ad V$ are $8$, $5+3$, or $4+4$.
 \end{lemma}
 
 \begin{proof}
-The projective puncture monodromies are trivial, so $\Ucal$ extends uniquely
-across every marked divisor.  The relative residue sequence is
-\begin{equation}
- 0\longrightarrow R^1\pi_*\Ucal
- \longrightarrow R^1\pi_*^\circ\Ucal
- \longrightarrow\bigoplus_i s_i^*\Ucal(-1)
- \longrightarrow R^2\pi_*\Ucal.
- \label{eq:residue-fixed-part}
-\end{equation}
-In fact the last term vanishes because dense adjoint monodromy has no
-fibrewise invariants, but only exactness is needed below.
+Suppose first that $\C m\subset\mathfrak{sl}(V)$ is invariant, so
+$gmg^{-1}=\chi(g)m$.  The nonzero map $m$ intertwines irreducible
+representations and is therefore invertible.  Taking determinants gives
+$\chi^3=1$.  The character is nontrivial, since otherwise Schur's lemma
+would make $m$ a trace-zero scalar.  Thus $\chi$ has order three.  Also
+$m^3$ is a nonzero scalar.  The eigenvalues of $m$ are permuted by
+multiplication by a primitive cube root of unity; consequently its three
+eigenspaces are distinct lines, permuted by the representation.
 
-Write $\Gamma=\pi_1(B)$ and let $K_i$ be the Birman point-pushing subgroup
-for the $i$th mark.  Let
-$\operatorname{ev}_i:K_i\to\pi_1(\Sigma_g)$ be evaluation followed by filling
-the other marks.  The subgroup $\Gamma\cap K_i$ has finite index in $K_i$.
-Under the canonical projective globalization, point-pushing by $\alpha$ acts
-on $s_i^*\Ucal$ as
-\[
- \operatorname{Ad}\!\left(\bar\rho(\operatorname{ev}_i(\alpha))\right).
-\]
-The lift of $\alpha$ along the boundary section $s_i$ moves the
-universal-curve basepoint together with the $i$th marked point.  After filling
-the marks, this diagonal lift acts on the based closed surface group by
-conjugation with $\operatorname{ev}_i(\alpha)$.  The intertwiner calculation
-in the proof of \cite[Lemma 2.2.2]{LLCan} therefore gives the displayed
-adjoint action on $s_i^*\Ucal$.  This is a direct diagonal/filling computation;
-Lemma 2.2.3 is used only for the geometric existence of the globalization.
-After filling the marked points, the
-evaluation image of $\Gamma\cap K_i$ has finite index in
-$\pi_1(\Sigma_g)$.  Its image
-under $\bar\rho$ is therefore still Zariski dense: a finite-index subgroup
-of a dense subgroup of the connected group $\PGL_3$ is dense.  Consequently
-\[
- H^0(B,s_i^*\Ucal)
- \subseteq
- \mathfrak{sl}_3^{\,\overline{\operatorname{Ad}\bar\rho(
- \operatorname{ev}_i(\Gamma\cap K_i))}}=0.
-\]
-Taking global flat sections in \eqref{eq:residue-fixed-part} proves the
-displayed isomorphism.
-
-Let $\bar\Gamma$ be the image of $\Gamma$ under the forgetful map to
-$\Mod_g$; it has finite index.  On closed twisted cohomology, a forgotten
-point-push acts by an inner automorphism together with the corresponding
-coefficient conjugation, and hence acts trivially on group cohomology.
-Explicitly, if $z$ is a cocycle and the push is represented by $a$, the
-transformed cocycle is $g\mapsto z(g)+(g-1)z(a)$, differing from $z$ by a
-coboundary.
-Thus the monodromy action on $R^1\pi_*\Ucal$ factors through
-$\bar\Gamma$.  The factored projective representation is stabilized by
-$\bar\Gamma$.  Its dense image has trivial centralizer in $\PGL_3$, so the
-uniqueness proof of \cite[Lemma 2.2.2]{LLCan} constructs the canonical
-projective globalization over the corresponding finite cover of $\Mcal_g$
-even if the closed projective representation has no global $\GL_3$-lift.
-After passage to a common finite cover, its pullback to the pointed family is
-the original globalization: both are defined by the same unique projective
-intertwiners from the proof of \cite[Lemma 2.2.2]{LLCan}.
-Their adjoint local systems are therefore identified.  The fixed vector
-descends to the closed cover.  Intersecting with a level subgroup makes it a
-scheme cover.  The closed adjoint globalization has trivial determinant and
-irreducible unitary fibral restriction.  The exact sequence of
-\cite[Lemma 2.1.5]{LLCan} makes the fibre group normal, so
-\cite[Lemma 2.4.1(2)]{LLCan} makes the closed adjoint unitary on the total
-space.  Apply \cite[Theorem 4.1.1]{LLCan} to
-$\Ucal\oplus\Ucal^\vee$, which has the natural real structure noted there,
-and take the $\Ucal$-summand.  Applying the same theorem with
-$D=\varnothing$ identifies its closed $F^1$ term with
-$\pi_*(E\otimes\omega_\pi)$.  For the open family, trivial puncture monodromy
-identifies the weight-one term with $R^1\pi_*\Ucal$, and strictness of the
-inclusion of variations of mixed Hodge structure gives
-\[
- F^1R^1\pi_*^\circ\Ucal\cap R^1\pi_*\Ucal
- =F^1R^1\pi_*\Ucal.
-\]
-Hence the rank-zero Hodge representative lies in
-\[
- H^0(C,E\otimes\omega_C),
-\]
-with no logarithmic residue, and descends with the fixed vector.
+Now let $W\subset\mathfrak{sl}(V)$ be an invariant two-dimensional space.
+If $[W,W]\ne0$, the image of $\bigwedge^2W\to\mathfrak{sl}(V)$ is an
+invariant line, reducing to the first case.  Otherwise let $R$ be the
+commutative associative subalgebra of $\End(V)$ generated by the identity
+and $W$.  The representation normalizes $R$ and its nilpotent radical $J$.
+The common annihilator $V^J$ is nonzero because $J$ is nilpotent, and is
+invariant.  Irreducibility makes $V^J=V$, so $J=0$ since $R$ acts faithfully.
+Thus $R$ is a product of copies of $\C$.  It has dimension at least three,
+whereas its faithful action on $V$ permits at most three factors.  Hence
+$R\simeq\C^3$, and its three eigenspaces are lines permuted by the
+representation.  The final assertion follows by partitioning eight into
+constituent dimensions at least three; repeated rank-four constituents are
+allowed.
 \end{proof}
 
-\begin{lemma}[A rank-one fixed part gives multiplication rank zero]
-\label{lem:fixedpart-rankzero}
-Let $U$ be a unitary local system on the total space of a punctured versal
-family over a smooth quasi-projective complex base whose classifying map is
-etale.  If
+\begin{lemma}[Finite-projective coefficients and individual copies]
+\label{lem:finite-projective-coefficients}
+Let $\rho$ be an irreducible MCG-finite rank-three representation with
+finite projective image, and let $\mathbb P\rho_B$ be its canonical
+projective globalization on a connected finite-etale moduli cover $B$.
+Its total projective image is finite.  After a further finite-etale base
+cover, any chosen decomposition of its fibre adjoint into irreducible
+subspaces is a decomposition by global unitary local systems, with finite
+determinant and irreducible fibre restriction.  This holds for individual
+copies of a repeated constituent.
+
+If the fibre representation is nonmonomial, the constituent dimensions are
+$8$, $5+3$, or $4+4$.  If it is monomial, a further finite-etale base cover
+preserves a chosen three-line system and the global adjoint splits into a
+diagonal rank-two coefficient and an off-diagonal rank-six coefficient.
+The latter is either irreducible or has irreducible constituents of rank at
+most five.
+\end{lemma}
+
+\begin{proof}
+Write $H\subset\PGL_3$ for the finite fibre image.  Its projective
+centralizer has Lie algebra $(\mathfrak{sl}_3)^H=0$ by Schur's lemma, and
+is therefore a finite algebraic group.  The normalizer modulo this
+centralizer embeds into the finite group $\operatorname{Aut}(H)$, so the
+normalizer is finite as well.  The total projective image lies in this
+normalizer because the fibre fundamental group is normal in the total
+fundamental group.  This proves its finiteness.
+
+Choose a decomposition of the fibre adjoint into irreducible $H$-subspaces.
+The finite total image has a finite orbit on the ordered list of these
+subspaces.  Its stabilizer contains the fibre image $H$.  By the fundamental
+group exact sequence, the corresponding finite-index subgroup therefore
+comes from the base and defines a finite-etale base cover.  On that cover
+each chosen subspace is a global coefficient.  Its total image is finite,
+so it is unitary and has finite determinant.  This argument fixes individual
+copies even when two irreducible summands are isomorphic.
+
+The nonmonomial list follows from
+\cref{lem:adjoint-small-invariants}.  In the monomial case, the orbit of a
+chosen three-line system under the finite total image is finite.  Its
+stabilizer again contains $H$, so another finite base cover preserves the
+system.  The diagonal and off-diagonal spaces then globalize.  If the
+rank-six space is reducible, each of its irreducible constituents has rank
+at most five, and the preceding individual-copy argument applies to them.
+\end{proof}
+
+\begin{remark}[Hypotheses of the rank-eight geometric argument]
+\label{rem:actual-adjoint-hypotheses}
+The rank-eight arguments below are applied to the actual adjoint of a
+unitary rank-three representation, assuming that the fibre adjoint is
+irreducible.  Projective density is one way to ensure this irreducibility,
+but is not required separately.  In particular the arguments also apply to
+an irreducible finite adjoint in
+\cref{lem:finite-projective-coefficients}.
+
+The required structures are the parabolically stable degree-zero canonical
+adjoint bundle, its regular bracket and generic Lie algebra
+$\mathfrak{sl}_3$, its self-duality, and the canonical puncture weight
+totals $0,2,3$.  These come from the actual adjoint construction and
+irreducibility, independently of density.  When all adjoint puncture
+weights vanish, the bundle extends with its Lie bracket and nondegenerate
+trace pairing to the compact fibre.  The zero-weight proofs use the
+logarithmic Hodge vector on the pointed family directly.  They do not use
+a claim that point-pushing remains dense after passing to finite index;
+that claim would be unavailable for finite projective image.
+\end{remark}
+
+The finite-cover geometric statements will be combined with
+\cref{prop:finite-index-descent,lem:artin-devissage}.  The former compares
+the actual adjoints using exact linear intertwiners; it does not assume that
+a contradiction on finite covers automatically survives an arbitrary
+dominant-etale base change.  The latter treats the Artin thickness only
+after its residual invariant-vanishing hypotheses have been established.
+
+\section{The fixed-part interface}\label{sec:fixedpart}
+
+\begin{lemma}[Pointed rank-zero multiplication]\label{lem:fixedpart-rankzero}
+Let $\pi^\circ:X^\circ\to B$ be a punctured versal family over a smooth
+quasi-projective complex base with etale classifying map, and let $U$ be a
+unitary local system on $X^\circ$.  Suppose
 \[
- H^0(B,R^1\pi_*^\circ U)\ne0,
+ H^0(B,R^1\pi^\circ_*U)\ne0.
 \]
-then, after possibly replacing $U$ by its complex conjugate, there is a
-nonzero
+At any prescribed point $b\in B$, after replacing $U$ by its complex
+conjugate if necessary, there is a nonzero
 \[
- v\in H^0(C,E\otimes\omega_C(D))
+ v\in H^0(C,E\otimes\omega_C(D)),\qquad C=X_b,
 \]
-for which the Landesman--Litt multiplication map
+whose multiplication map
 \[
  H^0(C,E^\vee\otimes\omega_C)
  \longrightarrow H^0(C,\omega_C^2(D))
 \]
-has rank zero.
+is zero.  Here $E$ is the canonical extension of $U|_{C\setminus D}$.
 \end{lemma}
 
 \begin{proof}
-A nonzero flat section spans a trivial irreducible rank-one sub-local system
-$L\subset R^1\pi_*^\circ U$.  By \cite[Lemma 6.1.1]{LLCan}, after possible
-complex conjugation there is a nonzero $v\in L_b\cap F^1\mathcal H_b$ whose
-period derivative has rank at most $\rk L/2=1/2$.  Its rank is an integer,
-so it is zero.  Equivalently, in the proof of that lemma the two-Hodge-type
-case cannot occur in rank one, and the remaining case has identically zero
-period map.  The Hodge--de Rham degeneration used in
-\cite[Theorem 4.1.1]{LLCan} identifies $F^1$ with the logarithmic one-form
-term.  Because the classifying map is etale, the cotangent map $c_b^*$ in
-\cite[Theorem 5.1.6]{LLCan} is an isomorphism, so the factorization in that
-theorem identifies zero period derivative with the displayed zero
-multiplication map.
+A nonzero flat section spans a trivial rank-one sub-local system of
+$R^1\pi^\circ_*U$.  Apply \cite[Lemma 6.1.1]{LLCan} at the prescribed
+point $b$.  After possible conjugation, it supplies a nonzero Hodge vector
+whose period derivative has rank at most $1/2$, hence rank zero.  The
+logarithmic Hodge--de Rham description in \cite[Theorem 4.1.1]{LLCan}
+identifies this vector with the displayed $v$.  The cotangent map of the
+classifying map is an isomorphism because that map is etale.
+\cite[Theorem 5.1.6]{LLCan} therefore identifies its zero period derivative
+with zero multiplication.
 \end{proof}
 
-\begin{lemma}[Compatibility for the new adjoint coefficients]
+This is a pointed-family statement.  Even when all projective puncture
+monodromies are trivial, the vector $v$ is allowed to be logarithmic.
+Neither vanishing of residue fixed parts nor descent to unpointed moduli is
+required by the zero-weight arguments below.
+
+\begin{lemma}[Compatibility of the actual coefficients]
 \label{lem:coefficient-unitarity}
-After a finite etale base change fixing the projective-closure data, every
-coefficient of rank $8$, $6$, or $5$ used below is a globally defined
-irreducible unitary local system on the total family, and complex conjugation
-does not alter its parabolic HN problem.
+After the finite etale base changes fixing the decompositions in
+\cref{prop:closure,lem:finite-projective-coefficients}, every irreducible
+coefficient used below is globally defined and unitary on the total
+punctured family.  In particular, when the full rank-eight adjoint is
+irreducible, its canonical extension is parabolically stable of parabolic
+degree zero and has the actual adjoint Lie structure.  These conclusions do
+not require its projective monodromy to be dense.
 \end{lemma}
 
 \begin{proof}
-The dense adjoint $U_8$ is self-dual by the trace form.  The principal
-$\PGL_2$ constituents $U_5$ and $U_3$ are the self-dual representations
-$\operatorname{Sym}^4$ and $\operatorname{Sym}^2$.  The $S_3$ monomial
-constituent $U_6$ is self-dual under the pairing of $E_{ij}$ with $E_{ji}$.
-For a unitary system, complex conjugation is the dual, so these coefficients
-are self-conjugate.  The two oriented rank-three constituents in the cyclic
-monomial case are exchanged by conjugation, but both already lie in the
-published strict range.
+For the full adjoint, conjugation on $\End(\C^3)$ has determinant one,
+fixes the scalar line, and consequently has determinant one on
+$\mathfrak{sl}_3$.  The principal $\PGL_2$ constituents
+$\operatorname{Sym}^4$ and $\operatorname{Sym}^2$ also have determinant
+one.  On a monomial off-diagonal coefficient the product of the six
+diagonal-torus characters $t_i/t_j$ is one; the permutation action
+contributes only finite-order determinant.  The other infinite-closure
+constituents are treated by the same torus/permutation description.
+Each coefficient has irreducible unitary fibre restriction and finite
+total determinant.  Normality of the fibre group and
+\cite[Lemma 2.4.1]{LLCan} give total unitarity.
 
-The determinants of $U_8,U_5,U_3$ are trivial.  On $U_6$ the product of the
-six torus weights $t_i/t_j$ is one and the component group contributes only
-a finite permutation determinant.  Thus every new coefficient has finite
-determinant.  Its fibral restriction is irreducible and unitary, so
-\cite[Lemma 2.4.1]{LLCan} makes the total coefficient unitary.  Finite etale
-base change preserves versality.  Hence \cref{lem:fixedpart-rankzero} applies
-on every finite cover required later.
+For finite projective image,
+\cref{lem:finite-projective-coefficients} fixes the individual fibre
+constituents, including repeated copies, on a finite cover with finite total
+adjoint image.  Each resulting coefficient is therefore unitary.
+Irreducible unitary fibre coefficients give parabolically stable
+degree-zero canonical extensions.
+
+The full adjoint is associated to a projective rank-three local system,
+so it carries its matrix commutator and trace form; it is not an arbitrary
+rank-eight coefficient.  In canonical residue frames every nonzero bracket
+coefficient has exponent $a_i+a_j-a_k$, an integer with
+$0\le a_i,a_j,a_k<1$, hence exponent zero or one.  Thus its bracket is
+regular.  Its generic Lie algebra becomes $\mathfrak{sl}_3$ over a
+splitting field.  The field-linear normalizer obstruction is unchanged by
+this scalar extension.
+
+Conjugation preserves the ranks and stability of all coefficients.  For the
+full adjoint and the off-diagonal monomial coefficient it preserves the
+actual structural type and the local weight totals used below.  A Hodge
+line and its degree are chosen only after this possible conjugation; no
+claim is made that a previously chosen line is preserved.
 \end{proof}
 
-\begin{remark}[Why a general fibre may be used]\label{rem:general-fibre}
-All branch calculations below are made after passing to a nonempty connected
-finite-etale scheme cover $B\to\Mcal_{g,n}$ carrying the relevant fixed part.
-Since $\Mcal_{g,n}$ is irreducible, this map is surjective and $B$ is
-integral.  The fixed part supplies a Hodge section that is nonzero on every
-fibre and whose multiplication map is zero.  Its generic HN type, saturated
-image, evaluation ranks, and the resulting branch identities persist after
-shrinking $B$ to a nonempty open subset.  Because $B\to\Mcal_{g,n}$ is
-dominant and etale, that open subset meets the inverse image of every
-prescribed nonempty open locus in moduli.  We may therefore test a generic
-branch on a nonhyperelliptic fibre, or on a pointed fibre satisfying the
-stated non-Weierstrass and nonspecial-divisor conditions.
+\begin{remark}[Choice of a test fibre]\label{rem:general-fibre}
+For a pointwise argument, one may choose a fibre in a prescribed nonempty
+open locus of moduli first and then apply
+\cref{lem:fixedpart-rankzero}.  In particular the zero-weight genus-five
+arguments choose a nonhyperelliptic curve before choosing $v$ or its
+saturated line.  No persistence of a preselected branch is needed.
 
-In particular, on the genus-five pointed locus used below one may require
-\[
- h^0\!\left(\Ocal_C(2p)\right)
- =h^0\!\left(\Ocal_C(3p)\right)
- =h^0\!\left(\Ocal_C(2p+r)\right)
- =h^0\!\left(\Ocal_C(2p+2r)\right)=1.
-\]
-These conditions define a nonempty open locus; the HN calculation is not a
-specialization from one branch to another.
+For an argument requiring a relative line, first use
+\cref{lem:fixed-part-hodge,prop:relative-hodge-line} on the full connected
+finite-etale base.  Then choose the generic HN branch and a nonempty open
+where its fibrewise saturation and evaluation data persist.  That open
+meets the inverse image of every prescribed nonempty open moduli locus:
+the finite cover is dominant and the base is integral.  The global line
+remains defined on the full base while the calculation takes place on this
+open.  The nonspecial-divisor locus needed below is established explicitly
+in \cref{lem:marked-good-locus}.
 \end{remark}
 
 \section{The endpoint rank-one lemma}\label{sec:endpoint}
@@ -675,9 +695,10 @@ one.
 \end{remark}
 
 \begin{corollary}[Strict fixed-part estimate]\label{cor:endpoint}
-Let $U$ be an irreducible unitary fibral local system of rank $d$ on a
-punctured versal genus-$g$ family.  Every nonzero irreducible sub-local
-system $L\subset R^1\pi_*U$ has
+Let $U$ be a unitary local system on the total space of a
+punctured versal genus-$g$ family, with irreducible fibre restriction
+of rank $d$.  Every nonzero irreducible sub-local
+system $L\subset R^1\pi_*^\circ U$ has
 \[
  \rk L\ge
  \begin{cases}
@@ -865,7 +886,8 @@ $g-1$ sections in either total degree.  This is a contradiction.
 
 \begin{proposition}[Classification of the weight-one boundary]
 \label{prop:super-classification}
-Under the hypotheses of Proposition~\ref{prop:first-super}, suppose instead
+Under the hypotheses of Proposition~\ref{prop:first-super} except
+for the condition $S\ne1$, suppose
 that a rank-zero vector exists.  Then necessarily $S=1$, and if $M\subset E$
 is its saturated Hodge line and $A\subset E^\vee\otimes\omega_C$ its
 saturated evaluation kernel, then
@@ -915,8 +937,8 @@ isomorphism.
 \begin{proposition}[Normalizer boundary-cocycle obstruction]
 \label{prop:normalizer-boundary}
 Let $C$ be a smooth projective connected complex curve.  Let $E$ be a
-vector bundle of Lie algebras whose generic fibre is
-$\mathfrak{sl}_3$, let $M\subset E$ be a saturated line, and put
+vector bundle of Lie algebras whose generic fibre becomes
+$\mathfrak{sl}_3$ after a field extension, let $M\subset E$ be a saturated line, and put
 \[
  G=E/M,\qquad K=N_E(M)/M\subset G.
 \]
@@ -974,8 +996,10 @@ Thus every vector subspace of $H^0(C,K)$ is bracket-closed.
 
 Suppose now that $U$ has generic rank at least three.  Replacing it by a
 three-dimensional subspace, let $F=\mathbb C(C)$ and let
-$U_F\subset K_F$ be its three-dimensional generic fibre.  The quotient
-boundary law \eqref{eq:normalizer-boundary-law} extends $F$-bilinearly to
+$U_F\subset K_F$ be its three-dimensional generic fibre.  Extend scalars to an algebraic
+closure of $F$ before applying Jordan classification.  The independent
+three-space, its dimension, and the actual action character are preserved.
+The quotient boundary law \eqref{eq:normalizer-boundary-law} extends $F$-bilinearly to
 $U_F$.  The quotient
 normalizer of a nonzero element of $\mathfrak{sl}_3$ has dimension
 $1,2,3,$ or $4$ in the regular nonnilpotent, regular nilpotent,
@@ -1037,8 +1061,8 @@ which cannot both equal one.  This is again a contradiction.
 
 \begin{proposition}[Adjoint universal-extension obstruction]
 \label{prop:adjoint-universal}
-Let $C$ have genus $g\ge5$.  Let $E$ be an adjoint bundle with generic
-fibre $\mathfrak{sl}_3$, let $M\subset E$ be a saturated line of degree
+Let $C$ have genus $g\ge5$.  Let $E$ be a bundle of Lie algebras with generic
+fibre a form of $\mathfrak{sl}_3$, let $M\subset E$ be a saturated line of degree
 $-1$, put $L=M^{-1}$ and $G=E/M$, and suppose that
 \[
  W\otimes\Ocal_C\subset G,
@@ -1081,9 +1105,11 @@ is zero.  The last map is an isomorphism by
 $0\to\Ocal_C(-r)\to\Ocal_C\to k(r)\to0$, so $A=0$.  Thus
 $W_0\otimes\Ocal_C\subset\ker\beta$.
 
-For a nonzero $m\in\mathfrak{sl}_3$, the quotient-adjoint kernel has
+After extending the generic field to split the Lie algebra and
+apply Jordan classification, a nonzero $m\in\mathfrak{sl}_3$ has
+quotient-adjoint kernel of
 dimension $4,3,2,$ or $1$ according as $m$ is minimal nilpotent,
-semisimple of type $2+1$, regular nilpotent, or regular semisimple.
+semisimple of type $2+1$, regular nilpotent, or regular nonnilpotent.
 Therefore a kernel of rank at least five is impossible.  If $H^0(C,E)=0$,
 the boundary map
 $H^0(C,G)\to H^1(C,M)$ is injective.  Proposition
@@ -1094,12 +1120,12 @@ $g-h\ge3$.
 
 \begin{corollary}[Two rank-three applications]
 \label{cor:first-super-apps}
-The rank-eight dense adjoint coefficient in genus seven and the rank-six
+The irreducible actual rank-eight adjoint coefficient in genus seven and the rank-six
 off-diagonal monomial coefficient in genus five have no rank-one fixed part.
 \end{corollary}
 
 \begin{proof}
-For the dense adjoint in genus seven, Proposition~\ref{prop:first-super}
+For the irreducible actual adjoint in genus seven, Proposition~\ref{prop:first-super}
 reduces a possible rank-zero vector to the weight-one universal extension of
 Proposition~\ref{prop:super-classification}.  There $G=E/M\simeq\Ocal_C^7$,
 so Proposition~\ref{prop:adjoint-universal} applies with $h=0$ and gives an
@@ -1116,129 +1142,179 @@ Proposition~\ref{prop:first-super}.
 
 \section{The rank-eight coefficient in genera seven and six}\label{sec:rank8-g76}
 
+Throughout this section, the coefficient is an irreducible \emph{actual
+adjoint} as in Remark~\ref{rem:actual-adjoint-hypotheses}.  In particular its
+local system is unitary on the total pointed family, its canonical bundle
+$E_*$ is parabolically stable of degree zero, and $E$ carries the regular
+canonical bracket with generic fibre $\mathfrak{sl}_3$.  These hypotheses
+include an irreducible finite-monodromy adjoint; projective density is not
+assumed.  A fixed part is tested on a nonhyperelliptic fibre chosen before
+applying Lemma~\ref{lem:fixedpart-rankzero}.
+
 \subsection{Genus seven}
 
-The Artin coefficient optimization leaves only ranks seven and eight with
-base multiplicity one.  Rank seven is covered by
-Corollary~\ref{cor:endpoint}, while rank eight is excluded by
-Corollary~\ref{cor:first-super-apps}.  No separate genus-seven HN branch
-calculation is needed.
+Here $\rk E=8=g+1$.  At a puncture the adjoint total weight is $0$, $2$,
+or $3$, according to the multiplicities of the three eigenvalues of the
+underlying rank-three unitary monodromy.  Indeed, every unordered pair of
+unequal eigenvalues contributes one from its two opposite adjoint
+characters.  The global total $S$ is a sum of these nonnegative integers,
+so it cannot equal one.  Proposition~\ref{prop:first-super} therefore
+excludes the multiplication-rank-zero vector produced by a fixed part.
+This proves the required rank-eight vanishing in genus seven.  The
+rank-seven endpoint, when needed, is covered by
+Corollary~\ref{cor:endpoint}.
 
-\subsection{Genus six}
+\subsection{Genus six: the actual evaluation kernel}
 
-Here $F$ has rank eight, $2g-2=10$, and $\deg F=80+S$.  A rank-one fixed
-part gives a saturated line $M\subset E$ and a rank-seven evaluation kernel
-$A\subset F$ with
+Put $F=E^\vee\otimes\omega_C$.  Then
 \[
- F/A\simeq M^\vee\otimes\omega_C,
- \qquad q:=\deg(F/A)=10-\deg M.
+ \rk F=8,\qquad \deg F=80+S,\qquad h^0(F)=40+S.
 \]
-Since
+The last identity uses $H^0(E)=0$, which follows from parabolic stability
+and the nonnegative canonical weights.  A multiplication-rank-zero vector
+gives a saturated line $M\subset E$ and the saturated contraction kernel
 \[
- \degp(M)=\deg M+\operatorname{wt}_*(M)<0,
- \qquad \operatorname{wt}_*(M)\ge0,
+ A=(E/M)^\vee\otimes\omega_C\subset F,
+ \qquad \rk A=7,\qquad H^0(A)=H^0(F).
 \]
-the bookkeeping in Remark~\ref{rem:stability-bookkeeping} gives $\deg M\le-1$ and
-$q\ge11$.
-Let $N\subset A$ be the HN part of slope $>10$, and write
-$t=\rk N$, $x=\deg N$, and $y=x-S$.  The quotient-rank estimate gives
-$t\le2$.
+Set $q=\deg(F/A)=10-\deg M$.  Every proper nonzero saturated subbundle of
+$E$ has negative ordinary degree, since its induced parabolic weights are
+nonnegative.  Thus $\deg M\le-1$ and $q\ge11$.
 
-If $t=2$, then $\rk(F/N)=g=6$, so equality holds throughout the
-Landesman--Litt chain.  Consequently
-\[
- \mu(F/N)=\mu(A/N)=10,
- \qquad \deg(F/A)=10,
-\]
-and hence $\deg M=0$.  Then
-$\degp(M)=\operatorname{wt}_*(M)\ge0$, contrary to
-Remark~\ref{rem:stability-bookkeeping}.
+We first prove that $A$, rather than just a smaller subbundle of it, is
+generically globally generated.  Let $T\subset F$ be the saturation of the
+evaluation image of $H^0(F)$, and write $r=\rk T\le7$.  It is contained in
+$A$, satisfies $H^0(T)=H^0(F)$, and has nonnegative HN slopes: every
+quotient of a generically globally generated bundle is generically
+globally generated and therefore has nonnegative degree.
 
-Suppose $t=1$ and put $B=A/N$.  The two quotient-slope bounds give
+Let $H\subset T$ be the HN part with slopes strictly greater than ten,
+of rank $h$.  The inclusions $H\subset T\subset F$ are saturated.
+Serre duality gives $H^1(H)=0$.  Consequently, for
+$V=F/H$ and $U=T/H$,
 \[
- 10\le\mu(F/N)=\frac{80-y}{7}
- \le\frac{12\cdot7-2}{8}=\frac{41}{4},
+ H^0(V)=H^0(U),\qquad \operatorname{HN}(U)\subset[0,10].
 \]
-so $y\in\{9,10\}$.  Since
+If $h>0$, the bundle $V^\vee\otimes\omega_C$ is a proper nonzero
+saturated subbundle of $E$, so $\deg V>10(8-h)$.  If $h=0$, the weak
+inequality follows from $\deg F=80+S$.  Riemann--Roch and semistable
+Clifford applied to the HN pieces of $U$ now give
 \[
- \rk B=6,
- \qquad \deg B=80-q-y,
+ 5(8-h)\le h^0(V)=h^0(U)\le6(r-h).
 \]
-the HN upper degree $\deg B\le60$ and the Clifford inequality, together with
-$q\ge11$ above, give
-\[
- q+y\ge20,
- \qquad q\le y+2,
- \qquad q\ge11.
-\]
-Let $G=B^\vee\otimes\omega_C\subset E/M$ and let $P\subset E$ be its
-inverse image.  The two offsets and all allowed values of $q$ are therefore
-\[
-\begin{array}{c|c|c|c}
-y& q&\deg P&\deg(E/P)\\ \hline
-9&11&-1&1-S\\
-10&11,12&0&-S.
-\end{array}
-\]
-The row $y=10$ contradicts parabolic stability because the proper subbundle
-$P$ has ordinary degree zero and nonnegative induced parabolic weights.
-For $y=9$, the inequality $x=S+9>10$ gives $S\ge2$.  Let $\beta$ be the
-total parabolic weight of the quotient line $E/P$, and let $m$ be the number
-of nonscalar punctures.  Stability of $P$ would require
-\[
- -1+(S-\beta)<0,
- \qquad\text{hence}\qquad \beta>S-1.
-\]
-At a scalar puncture the adjoint parabolic structure is trivial, so its
-quotient-line weight is zero.  At each nonscalar puncture that weight is
-strictly less than one, while every nonscalar adjoint puncture contributes
-total weight $2$ or $3$.  Consequently
-\[
- \beta<m\le\frac S2\le S-1,
-\]
-a contradiction.  Thus no high-HN branch survives.
+This remains valid when $U=0$.  It implies $40+h\le6r$, hence $r=7$.
+Since $T$ and $A$ are saturated in $F$ and have the same rank, $T=A$.
+In particular all HN slopes of the actual kernel $A$ are nonnegative.
 
-With $N=0$, the exact no-high list is
+\subsection{Excluding the high-HN part}
+
+Let $N\subset A$ be its HN part above slope ten, and suppose its rank
+$t$ is positive.  Write $y=\deg N-S$ and $B=A/N$.  Then
+\[
+ \rk B=7-t,\quad \deg B=80-q-y,\quad
+ h^0(B)=40-y+5t,\quad \operatorname{HN}(B)\subset[0,10].
+\]
+Here $H^1(N)=0$, so the section formula follows from that of $A$.
+Clifford and the upper HN slope give
+\[
+ 40-y+5t\le6(7-t),\qquad y\ge11t-2.
+\]
+On the other hand, $P=(F/N)^\vee\otimes\omega_C$ is a proper saturated
+subbundle of $E$ with $\deg P=y-10t<0$.  Integrality yields
+$y\le10t-1$.  These two inequalities leave only $t=1$, $y=9$.
+Keeping the degree in Clifford gives
+\[
+ 36=h^0(B)\le6+\frac{71-q}{2},
+\]
+so $q\le11$ and therefore $q=11$.  Finally $\deg N=S+9>10$ implies
+$S\ge2$.
+
+The resulting $P$ has rank seven and degree $-1$.  If $\beta$ is the
+total induced weight of the quotient line $E/P$, stability of $P$ requires
+\[
+ -1+S-\beta<0,\qquad \beta>S-1.
+\]
+At scalar punctures that quotient weight is zero.  At each of the $m$
+nonscalar punctures it is strictly less than one, whereas the adjoint
+total weight is at least two.  Thus
+\[
+ \beta<m\le S/2\le S-1,
+\]
+a contradiction.  Hence $N=0$.
+
+\subsection{The no-high-HN cases}
+
+Now the slopes of $A$ lie in $[0,10]$.  Thus $40+S\le6\cdot7$,
+so $S\le2$ and the adjoint weight list leaves $S=0$ or $2$.
+Clifford with the actual degree of $A$ gives $q\le14-S$.
+For $G=E/M=A^\vee\otimes\omega_C$, its HN slopes are nonnegative, and
+\[
+ \rk G=7,\qquad \deg G=q-10-S,\qquad h^0(G)=q-5.
+\]
+Consequently $q\ge10+S$, and the complete list is
 \[
  (S,q)=(0,11),(0,12),(0,13),(0,14),(2,12).
 \]
-For the zero-weight cases put $G=E/M$.  The relevant BPGN bounds, applied to all
-positive-degree HN factors, are
+
+When $S=0$, $E$ is ordinary stable of degree zero.  Every nonzero locally
+free quotient of $G$ is a quotient of $E$ with a proper kernel of negative
+degree, so all HN slopes of $G$ are positive.  Its positive integral HN
+degrees sum to $d=q-10\le4$.
+For a semistable piece of rank $a$ and degree $b<a$, every nonzero section
+is nowhere zero: a zero would give a line of degree at least one inside
+a bundle of slope less than one.  Thus $h^0\le a-1$, since $a$ independent
+sections would trivialize a bundle of positive degree.  For $b\ge a$,
+Clifford gives $h^0\le a+\lfloor b/2\rfloor$; all slopes here are at most
+four, hence in its permitted interval.  Adding these bounds over the
+positive rank/degree partitions of $(7,d)$ gives
 \[
 \begin{array}{c|c|c|c}
-q&\deg G&h^0(G)&\text{maximum allowed}\\ \hline
+q&d&h^0(G)&\text{upper bound}\\ \hline
 11&1&6&6\\
 12&2&7&6\\
 13&3&8&7\\
-14&4&9&8.
+14&4&9&7.
 \end{array}
 \]
-Hence only $(S,q)=(0,11)$ remains among the zero-weight branches.  There the
-rank-seven degree-one quotient $G$ has a saturated trivial evaluation
-subbundle $W=\Ocal_C^6$.  Its quotient $Q$ is a line, $\deg M=-1$, and
-$h^0(Q\otimes M^{-1})\le1$ on the nonhyperelliptic test fibre of
-Remark~\ref{rem:general-fibre}.  The inverse image $P\subset E$ has $H^0(P)=0$
-by the section-vanishing bookkeeping in Remark~\ref{rem:stability-bookkeeping}.
-Proposition~\ref{prop:adjoint-universal},
-with $g=6$ and $h=1$, therefore produces an impossible rank-five
-quotient-bracket kernel.
-
-For $(S,q)=(2,12)$ the same low-degree equality analysis gives
+For completeness these finite maxima can be computed without HN-order
+restrictions: put $c(a,b)=a-1$ for $b<a$ and
+$c(a,b)=a+\lfloor b/2\rfloor$ otherwise, and use
+$B(0,0)=0$ and
 \[
- E/M\simeq\Ocal_C^7,
- \qquad \deg M^{-1}=2.
+ B(r,d)=\max_{1\le a\le r,\ 1\le b\le d}
+       \{c(a,b)+B(r-a,d-b)\},
 \]
-The ordinary $\mathfrak{sl}_3$ fibre and the contracted
-\[
- \mathfrak{gl}_2\ltimes(\C^2\oplus(\C^2)^\vee)
-\]
-fibre have no one-dimensional ideals, so the quotient bracket is fibrewise
-nonzero.  On the nonhyperelliptic test fibre of
-Remark~\ref{rem:general-fibre}, a degree-two line has at
-most one section, and the matrix has a common zero.  Contradiction.
+where impossible arguments have value $-\infty$.
+This gives $B(7,1),\ldots,B(7,4)=6,6,7,7$, an upper bound even after
+discarding HN ordering.  Thus only $q=11$ remains.
 
-We have therefore obtained the required adjoint Artin vanishing for every
-rank-three unitary system in genus at least six.
+At $q=11$, positivity and total degree one make $G$ semistable.  Its six
+sections evaluate independently at every point by the same slope-below-one
+argument, giving an actual subbundle $W\otimes\Ocal_C\subset G$ with
+$\dim W=6$.  The quotient $Q$ is a degree-one line.  The line
+$L=M^{-1}$ also has degree one, so nonhyperellipticity gives
+$h^0(Q\otimes L)\le1$.  The inverse image $P\subset E$ has no sections.
+Proposition~\ref{prop:adjoint-universal}, with $g=6$ and $h=1$, therefore
+gives five generically independent sections in the quotient-normalizer
+kernel, whose generic dimension is at most four.  This is impossible.
+
+At $(S,q)=(2,12)$, $G$ has degree zero, nonnegative HN slopes and seven
+sections.  It is semistable of degree zero; every nonzero section is
+nowhere zero, and evaluation gives $G\simeq\Ocal_C^7$.  The line
+$L=M^{-1}$ has degree two and at most one section.  The quotient-bracket
+map $G\to G\otimes L$ is therefore either zero, or a constant matrix
+times a section of positive degree.  In either case it vanishes on some
+fibre.  At that fibre the saturated line $M$ would be a one-dimensional
+ideal in the actual canonical Lie algebra.  Since $S=2$, the only
+nonscalar puncture is of type $2+1$.  The ordinary fibre
+$\mathfrak{sl}_3$ and its canonical $2+1$ fibre
+$\mathfrak{gl}_2\ltimes(\C^2\oplus(\C^2)^\vee)$ both have no
+one-dimensional ideal; for the latter see
+Lemma~\ref{lem:two-block-no-line-ideal}.  This is the final contradiction.
+
+Thus the irreducible actual adjoint has no rank-one fixed part in genus
+six, as well as in genus seven.  The further Artin and reducible-anchor
+steps are supplied in Section~\ref{sec:propagation}.
 
 \section{Genus five: monomial coefficient}\label{sec:monomial5}
 
@@ -1258,117 +1334,185 @@ Corollary~\ref{cor:endpoint}, and the smaller constituents lie in the
 published strict range.  Thus every proper positive-dimensional projective
 closure is eliminated in genus five.
 
-\section{Genus-five dense HN reconstruction}\label{sec:hn5}
+\section{Genus-five adjoint HN reconstruction}\label{sec:hn5}
 
-Let $E_*$ be the parabolically stable rank-eight adjoint Deligne bundle.  Put
-\[
- F=E^\vee\otimes\omega_C,
- \qquad
- \deg F=64+S,
- \qquad
- h^0(F)=32+S.
-\]
-A rank-one fixed part gives a saturated line $M\subset E$ and a rank-seven
-kernel $A\subset F$ with
-\[
- F/A\simeq M^\vee\otimes\omega_C,
- \qquad
- q:=\deg(F/A)=8-\deg M.
-\]
-Here
-\[
- \degp(M)=\deg M+\operatorname{wt}_*(M)<0,
- \qquad \operatorname{wt}_*(M)\ge0,
-\]
-so Remark~\ref{rem:stability-bookkeeping} gives $\deg M\le-1$ and $q\ge9$.
+Let $E_*$ be the canonical rank-eight parabolically stable bundle of an
+irreducible actual adjoint satisfying
+Remark~\ref{rem:actual-adjoint-hypotheses}.  The total local system is
+unitary and the canonical bracket is regular; the argument applies to
+finite as well as infinite projective monodromy.  The reduction below
+applies to any genus-five fibre with the stated rank-zero contraction
+data.  The zero-weight section table and the exclusion of $(S,q)=(2,12)$
+use a nonhyperelliptic fibre.  For the pointwise zero-weight argument one
+chooses that fibre before applying Lemma~\ref{lem:fixedpart-rankzero}.
+For the weighted arguments using a global Hodge line, one first constructs
+that global line over the full base as in the later weighted section,
+then applies this reduction to its generic configuration and chooses a
+nonhyperelliptic fibre in the open locus where the configuration persists.
+No arbitrarily chosen pointwise line is asserted to globalize.
+Write $S$ for the total canonical
+weight.  The adjoint weights give $S$ as a sum of contributions $0$, $2$
+and $3$, and parabolic degree zero gives $\deg E=-S$.
 
-Let $N$ be the HN part of $A$ with slope $>8$, and put
-$t=\rk N$, $x=\deg N$, $B=A/N$.  The proof of
-\cite[Proposition 6.3.6]{LLGeo} and Clifford give
+Every proper nonzero saturated subbundle $R\subset E$ has $\deg R<0$,
+since its induced parabolic weights are nonnegative.  In particular
+$H^0(E)=0$.  Put
+\[
+ F=E^\vee\otimes\omega_C,\qquad
+ \rk F=8,\qquad \deg F=64+S,\qquad h^0(F)=32+S.
+\]
+A multiplication-rank-zero vector produces a saturated line $M\subset E$
+and its saturated contraction kernel
+\[
+ A=(E/M)^\vee\otimes\omega_C\subset F,
+ \qquad \rk A=7,\qquad H^0(A)=H^0(F).
+\]
+Thus
+\[
+ F/A\simeq M^\vee\otimes\omega_C,\qquad
+ q:=\deg(F/A)=8-\deg M\ge9.
+\]
+The equality on global sections is a consequence of the zero multiplication
+map and is essential: the conclusions below do not hold for an arbitrary
+negative line in $E$.
+
+\subsection{Generation of the actual kernel}
+
+Let $T\subset F$ be the saturation of the image of the evaluation map
+$H^0(F)\otimes\Ocal_C\to F$.  Since $A$ is saturated and contains all
+sections of $F$, we have $T\subset A$, $r:=\rk T\le7$, and
+$H^0(T)=H^0(F)$.  The bundle $T$ is generically globally generated.
+The same is true of each quotient of $T$, so its last HN quotient has
+nonnegative degree and every HN slope of $T$ is nonnegative.
+
+Let $H\subset T$ be the HN part of slopes strictly greater than eight,
+and write $h=\rk H$.  Both $H\subset T$ and $T\subset F$ are saturated,
+so $H$ is saturated in $F$.  We have $H^1(H)=0$ by Serre duality, since
+all its HN slopes exceed $\deg\omega_C=8$.  Put $V=F/H$ and $U=T/H$.
+The two section sequences give $H^0(V)=H^0(U)$, and the HN slopes of $U$
+lie in $[0,8]$.  If $h>0$, then
+$V^\vee\otimes\omega_C\subset E$ is a proper nonzero saturated
+subbundle and has negative degree, so $\deg V>8(8-h)$.  For $h=0$,
+$\deg V\ge8(8-h)$ follows from $S\ge0$.
+Riemann--Roch and semistable Clifford on the HN pieces of $U$ give
+\[
+ 4(8-h)\le h^0(V)=h^0(U)\le5(r-h).
+\]
+The upper bound also holds for $U=0$.  Thus $32+h\le5r$, whence $r=7$.
+The quotient $A/T$ is torsion and embeds in the torsion-free quotient
+$F/T$; it is therefore zero.  We have proved
+\[
+ T=A,\qquad \mu_{\min}(A)\ge0.
+\]
+All subsequent HN calculations concern this actual kernel.
+
+\subsection{The complete high-HN reduction}
+
+Let $N\subset A$ be its HN part with slopes strictly greater than eight.
+Suppose $t:=\rk N>0$, and set
+\[
+ x=\deg N,\quad y=x-S,\quad B=A/N,\quad n=8-t,\quad V=F/N.
+\]
+The quotients are locally free, $H^1(N)=0$, and
+\[
+ \rk B=n-1,\quad \deg V=64-y,\quad
+ \deg B=64-y-q,\quad h^0(B)=32-y+4t.
+\]
+The HN slopes of $B$ lie in $[0,8]$.  Moreover
+$P=V^\vee\otimes\omega_C$ is a proper saturated subbundle of $E$, and
+\[
+ \deg P=y-8t<0,\qquad y\le8t-1.
+\]
+For comparison with the general parabolic estimate, put $D=\deg V$.
+Since $H^0(V)=H^0(B)$, Riemann--Roch and Clifford give
+\[
+ D-4n\le h^0(V)=h^0(B)
+ \le\frac{D-q}{2}+n-1
+ \le\frac{D(n-1)}{2n}+n-1.
+\]
+The last inequality follows from
+$\mu(B)\le8<\mu(V)$.  If $B=0$, the positive lower bound on $h^0(V)$
+already gives a contradiction, so no undefined slope is needed.
+Rearranging, and also retaining the actual degree $D-q$, yields
 \begin{align}
-64-(8-t)\frac{10(8-t)-2}{9-t}&\le x-S\le8t,
-\label{eq:offset}\tag{7.1}\\
-x&\ge S+10t+q-14,
-\label{eq:cliff}\tag{7.2}\\
+64-(8-t)\frac{10(8-t)-2}{9-t}&\le y\le8t-1,
+\label{eq:offset}\\
+y&\ge10t+q-14,
+\label{eq:cliff}\\
 x&\ge8t+1.
-\label{eq:high}\tag{7.3}
+\label{eq:high}
 \end{align}
-The integral offsets are
+There is a shorter way to see explicitly that no large rank has been
+omitted.  The upper slope of $B$ and Clifford give
 \[
-\begin{array}{c|c}
-t&x-S\\ \hline
-1&5,6,7,8\\
-2&15,16\\
-3&24.
-\end{array}
+ 32-y+4t=h^0(B)\le5(7-t),\qquad y\ge9t-3.
+\]
+Together with $y\le8t-1$, this leaves only
+\[
+ (t,y)=(1,6),(1,7),(2,15).
 \]
 
-For $t=3$, \eqref{eq:cliff} gives $q\le8$.  For $t=2$, let $P\subset E$
-be the inverse image of $(A/N)^\vee\otimes\omega_C\subset E/M$.  At offset
-$16$,
-\[
- \rk P=6,\qquad \deg P=16-2\cdot8=0,
- \qquad \degp(P)=\operatorname{wt}_*(P)\ge0,
-\]
-contrary to Remark~\ref{rem:stability-bookkeeping}.  The offset $15$
-forces
-\[
- t=2,\quad q=9,\quad x=S+15,\quad S\ge2,
- \quad(A/N)^\vee\otimes\omega_C\simeq\Ocal_C^5.
-\label{eq:highres}\tag{7.4}
-\]
-For $t=1$, put $y=x-S$, $B=A/N$, and
-$G=B^\vee\otimes\omega_C\subset E/M$, and let $P\subset E$ be the inverse
-image of $G$.  The HN upper degree and Clifford inequalities give
-\[
- q+y\ge16,
- \qquad q\le y+4,
- \qquad q\ge9.
-\]
-Moreover
-\[
- \deg P=y-8,
- \qquad \deg(E/P)=8-y-S.
-\]
-Thus the complete integer table is
+If $t=1$, the upper slope of $B$ gives $q+y\ge16$, whereas
+\eqref{eq:cliff} gives $q\le y+4$.  Combining these with $q\ge9$ and
+$x=S+y>8$ gives the full table
 \[
 \begin{array}{c|c|c|c}
-y&\text{allowed }q&\deg P&\text{extra consequence of }x=S+y>8\\ \hline
-5&\varnothing&-3&--\\
+y&\text{allowed }q&\deg P&\text{required }S\\ \hline
 6&10&-2&S\ge3\\
-7&9,10,11&-1&S\ge2\\
-8&9,10,11,12&0&--.
+7&9,10,11&-1&S\ge2.
 \end{array}
 \]
-For $y=8$, one has
-$\degp(P)=\operatorname{wt}_*(P)\ge0$, contradicting
-Remark~\ref{rem:stability-bookkeeping}.  For $y=6,7$, let $\beta$ be the total
-weight of the quotient line $E/P$ and let $m$ be the number of nonscalar
-punctures.  Stability of $P$ requires
+Let $\beta$ be the total weight of the quotient line $E/P$, and let $m$
+count the nonscalar punctures.  Stability requires
 \[
- \degp(P)=(y-8)+(S-\beta)<0,
- \qquad\text{so}\qquad
- \beta>S-2\quad(y=6),
- \qquad
- \beta>S-1\quad(y=7).
+ \beta>S-2\quad(y=6),\qquad \beta>S-1\quad(y=7).
 \]
-At a scalar puncture the adjoint parabolic structure is trivial, so its
-quotient-line weight is zero.  Every nonscalar quotient-line weight is
-strictly less than one and every nonscalar adjoint puncture contributes total
-weight $2$ or $3$, so $\beta<m\le S/2$.  This immediately contradicts the
-$y=7$ inequality.  For
-$y=6$ it also contradicts stability when $S\ge4$.  If $S=3$, there is
-exactly one full-flag puncture, so $\beta<1$, whereas stability requires
-$\beta>1$.  Hence every $t=1$ row is impossible, and
-\eqref{eq:highres} is the only high-HN family.
+The quotient-line weight is zero at scalar punctures and is strictly less
+than one elsewhere.  Each nonscalar adjoint puncture contributes at least
+two to $S$, so $\beta<m\le S/2$.
+This contradicts the $y=7$ inequality for all $S\ge2$, and the $y=6$
+inequality for $S\ge4$.  For $y=6$, $S=3$, there is exactly one full-flag
+puncture; then $\beta<1$ while stability requires $\beta>1$.
+Thus no rank-one high part survives.
 
-If $N=0$, the intermediate inequality gives
+For $(t,y)=(2,15)$, \eqref{eq:cliff} and $q\ge9$ force $q=9$.
+The strict high slope $x>16$ gives $S\ge2$.  Here $B$ has rank five,
+degree forty, and all HN slopes at most eight, so it is semistable of
+slope eight.  Since $h^0(N)=x-4t=S+7$, we obtain
 \[
- S\le\frac{16}{3},
- \qquad
- \max(9,8+S)\le q\le14-S.
+ h^0(B)=25,\qquad h^0(B^\vee\otimes\omega_C)=h^1(B)=5.
 \]
-Since an adjoint puncture contributes $0$, $2$, or $3$, the exact list is
+The latter bundle is semistable of degree zero and rank five.  Every
+nonzero section is nowhere zero, and any constant linear dependence of
+the five sections in one fibre would give a nonzero section vanishing
+there.  Evaluation is therefore a fibrewise isomorphism.  The sole
+remaining high-HN family is
+\begin{equation}
+ t=2,\quad q=9,\quad x=S+15,\quad S\ge2,\quad
+ (A/N)^\vee\otimes\omega_C\simeq\Ocal_C^5.
+ \label{eq:highres}
+\end{equation}
+The displayed trivial bundle is an actual bundle, not merely its
+S-equivalence class.  Section~\ref{sec:high} eliminates this family.
+
+\subsection{The complete no-high-HN reduction}
+
+If $N=0$, the HN slopes of $A$ lie in $[0,8]$.  Thus
+\[
+ 32+S=h^0(A)\le5\cdot7,
+ \qquad 32+S\le7+\frac{64+S-q}{2}.
+\]
+For $G=A^\vee\otimes\omega_C=E/M$, we have
+\[
+ \mu_{\min}(G)\ge0,\qquad \rk G=7,\qquad
+ \deg G=q-8-S,\qquad h^0(G)=q-4.
+\]
+The last equality follows from Riemann--Roch for $A$ and duality.
+Consequently
+\[
+ S\le3,\qquad \max(9,8+S)\le q\le14-S.
+\]
+Because $S$ is a sum of twos and threes, the exact numerical list is
 \[
 \begin{aligned}
 S=0 &: q=9,10,11,12,13,14,\\
@@ -1376,22 +1520,32 @@ S=2 &: q=10,11,12,\\
 S=3 &: q=11.
 \end{aligned}
 \]
-For
+
+For $S=0$, $E$ is ordinary stable of degree zero.  Every nonzero quotient
+of $G$ has positive degree, so every HN piece of $G$ has positive integral
+degree.  If such a piece has rank $a$ and degree $b$, then $b\le6$.
+The semistable small-slope bound of \cite[Theorem $\widetilde B$]{BPGN}
+gives
+$h^0\le\lfloor(4a+b)/5\rfloor$ for $0<b\le a$ and $a\ge2$;
+for $(a,b)=(1,1)$ the same bound is the usual line-bundle bound.
+For $b>a$, semistable Clifford gives
+$h^0\le a+\lfloor b/2\rfloor$.
+All these slopes lie in $[0,8]$; at $(a,b)=(1,2)$ nonhyperellipticity
+improves the bound to one.
+
+Here is an explicit finite calculation of the resulting HN bounds.
+Let $c(a,b)$ be the piece bound just stated, and put $B(0,0)=0$, with
+$B(r,0)=B(0,d)=-\infty$ for positive arguments.  Define
 \[
- G=A^\vee\otimes\omega_C\simeq E/M
+ B(r,d)=\max_{1\le a\le r,\ 1\le b\le d}
+       \{c(a,b)+B(r-a,d-b)\}.
 \]
-one has
-\[
- \rk G=7,
- \qquad
- \deg G=q-8-S,
- \qquad
- h^0(G)=q-4.
-\]
-For the zero-weight $S=0$ branches, applying BPGN HN-piece by HN-piece gives
+This permits every positive rank/degree partition, even ones not in HN
+order, and so bounds every actual HN filtration.  Substitution for
+$r=7$, $1\le d\le6$ gives
 \[
 \begin{array}{c|c|c|c}
-q&\deg G&h^0(G)&\text{maximum allowed}\\ \hline
+q&\deg G&h^0(G)&B(7,\deg G)\\ \hline
 9&1&5&5\\
 10&2&6&6\\
 11&3&7&6\\
@@ -1400,680 +1554,686 @@ q&\deg G&h^0(G)&\text{maximum allowed}\\ \hline
 14&6&10&8.
 \end{array}
 \]
-Thus only $q=9,10$ survive.  In the punctured branch $(S,q)=(2,12)$ the
-rank-seven degree-two bundle has eight sections, whereas the same calculation,
-now allowing degree-zero HN factors, gives a maximum of seven.  The no-high
-residual list is
+Thus only the zero-weight branches $q=9,10$ remain.  The nonhyperelliptic
+condition is used in this table: allowing a degree-two line with two
+sections would retain the numerical profile $(1,2),(6,1)$ at $q=11$.
+
+It remains to exclude $(S,q)=(2,12)$ from the weighted list.  Then $G$ has
+rank seven, degree two, eight sections and nonnegative HN slopes.
+Its degree-zero semistable pieces have at most their rank many sections.
+A degree-one piece of rank at least two, or a degree-two piece of rank at
+least three, has slope below one and at most rank minus one sections by
+the nowhere-zero-section argument.  Degree-one and degree-two lines have
+at most one section on our test curve.
+For a semistable rank-two degree-two piece $R$, suppose that a three-space
+$V\subset H^0(R)$ existed.  The map
 \[
- (0,9),(0,10),(2,10),(2,11),(3,11).
+ \bigwedge^2V\longrightarrow H^0(\det R)
 \]
+has a nonzero kernel since its source has dimension three and its target
+has dimension at most one.  Every nonzero bivector in a three-space is
+decomposable.  The corresponding two independent sections lie generically
+in one saturated line of $R$, of degree at most one by semistability;
+that line cannot have two sections.  Hence $h^0(R)\le2$.
+Every HN piece of $G$ therefore has at most its rank many sections, giving
+$h^0(G)\le7$, a contradiction.  This treats slope one directly, rather
+than applying a strictly-subunit-slope estimate there.
+
+The complete no-high-HN residual list is consequently
+\[
+ (S,q)=(0,9),(0,10),(2,10),(2,11),(3,11).
+\]
+The next sections eliminate these cases using the actual adjoint bracket
+and its canonical local lattices.
 
 \section{Zero-weight genus-five branches}\label{sec:zero-weight5}
 
+Assume the actual fibre adjoint is irreducible and $S=0$.  Canonical weights
+are nonnegative, so every adjoint puncture weight is zero.  Unitarity makes
+the puncture monodromy semisimple, hence identity on the adjoint.  The
+projective local system therefore extends across the marks.  Its adjoint
+bundle $E$ is ordinary stable of degree zero; its Lie algebra is
+$\mathfrak{sl}_3$ at every point and its trace form is everywhere
+nondegenerate.
+
+Choose a nonhyperelliptic genus-five test fibre before applying
+\cref{lem:fixedpart-rankzero}.  Saturate the image of its logarithmic vector
+$v:\omega_C(D)^{-1}\to E$ to a line $M$.  Put
+$G=E/M$, $L=M^{-1}$ and $A=G^\vee\otimes\omega_C$.  The contraction factors as
+\[
+ E^\vee\otimes\omega_C\twoheadrightarrow M^\vee\otimes\omega_C
+ \lhook\joinrel\longrightarrow\omega_C^2(D).
+\]
+The second map is a nonzero map of line bundles and is injective as a
+sheaf, including at its zeros.  Hence $H^0(A)=H^0(E^\vee\otimes\omega_C)$.
+The exhaustive reduction in \cref{sec:hn5} gives $q=9$ or $10$, with
+$\deg M=8-q$ and $h^0(G)=q-4$.  This construction uses the pointed family
+directly; it makes no assertion that $v$ has zero logarithmic residue.
+
+\begin{lemma}[Evaluation below slope one]\label{lem:low-slope-evaluation}
+Let $H$ be a vector bundle on a smooth projective connected complex curve
+with $\mu_{\max}(H)<1$.  Every nonzero global section of $H$ is nowhere
+zero, and the evaluation of any linearly independent space of global
+sections is an actual trivial subbundle.  In particular a semistable
+degree-zero bundle with as many sections as its rank is trivial, and a
+semistable degree-one bundle of rank $r\ge2$ has at most $r-1$ sections.
+\end{lemma}
+
+\begin{proof}
+A zero of a nonzero section would make its saturated image a line of
+degree at least one, contradicting $\mu_{\max}(H)<1$.  A dependence of
+independent constant sections in one fibre would give a nonzero global
+section vanishing in that fibre.  Thus evaluation has constant full rank;
+an invertible minor splits it locally and its quotient is locally free.
+In the two stated semistable cases, rank-many sections would give an
+everywhere isomorphism from a trivial bundle.  This proves triviality in
+degree zero and contradicts degree one.
+\end{proof}
+
 \subsection{The branch \texorpdfstring{$(S,q)=(0,10)$}{(S,q)=(0,10)}}
 
-Here $G=E/M$ has rank seven, degree two, and six sections, while
-$L=M^{-1}=\det G$ has degree two.  The trace form $\operatorname{tr}(XY)$ (equivalently, a nonzero scalar
-multiple of the Killing form) and the bracket define the Kirillov form
+Here $G$ has rank seven, degree two and six sections, and $\deg L=2$.
+The invariant trace form and bracket define a regular alternating form
 \[
- \Omega:\Lambda^2G\longrightarrow L.
+ \Omega:\Lambda^2G\longrightarrow L,\qquad
+ \Omega(\bar x,\bar y)(m)=\tr(m[x,y]).
 \]
-For $0\ne m\in\mathfrak{sl}_3$, the rank of $\ad_m$ is four or six.  The
-radical of the induced form on $\mathfrak{sl}_3/\C m$ is the centralizer of
-$m$ modulo $\C m$, so the form has the same rank.  Thus an isotropic subspace
-in the seven-dimensional quotient has dimension at most five.
+This is independent of the lifts because
+$\tr(m[m,y])=\tr([m,m]y)=0$.  At a point, the radical before quotienting
+is the centralizer of a nonzero generator $m$ of $M$.  A nonzero element of
+$\mathfrak{sl}_3$ has centralizer dimension two or four: the regular
+case has dimension two, and the nonregular semisimple $(2,1)$ and
+minimal-nilpotent cases have dimension four.  Thus $\Omega$ has rank
+six or four on the seven-dimensional quotient.  An isotropic subspace
+has dimension at most five at every point.
 
-The positive integral HN degrees of $G$ sum to two.  The BPGN small-slope
-bound shows that six sections are possible only in the following two cases:
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $G$ is semistable of rank seven and degree two;
-\item there is an exact sequence $0\to J\to G\to Q\to0$ with
-$(\rk,\deg,h^0)(J)=(1,1,1)$ and $(\rk,\deg,h^0)(Q)=(6,1,5)$, and every
-section of $Q$ lifts.
-\end{enumerate}
-
-In case (i), coprimality makes $G$ stable.  Let $V$ be the saturation of the
-evaluation image of its six sections.  Since $V$ is generically generated,
-its HN quotients have nonnegative degree.  Stability and the degree-one BPGN
-bound force $\rk V=6$ and $\deg V=0$: if $\deg V=1$, equality of the section
-count would give a positive degree-one HN line in $V$, which would destabilize
-$G$.  Hence the evaluation determinant has no zeros and
+Every nonzero bundle quotient of $G$ is a quotient of $E$ with a proper
+positive-rank kernel.  Stability of $E$ makes that kernel's degree negative,
+so each such quotient has positive degree.  In particular all HN slopes
+of $G$ are positive, and their positive integral degrees sum to two.
+Either $G$ is semistable, or its HN filtration has two degree-one pieces.
+In the latter case their ranks can only be $(1,6)$, $(2,5)$ or $(3,4)$,
+in that order, because slopes decrease strictly.  A degree-one line has at
+most one section, and \cref{lem:low-slope-evaluation} bounds a semistable
+degree-one rank-$r$ piece by $r-1$ sections when $r\ge2$.  The three
+section bounds are therefore $6,5,5$.  Equality at six forces
 \[
- V\simeq\Ocal_C^6.
+ 0\to J\to G\to Q\to0,\qquad
+ (\rk,\deg,h^0)(J)=(1,1,1),\quad
+ (\rk,\deg,h^0)(Q)=(6,1,5),
 \]
-Since $h^0(L)\le1$ on the nonhyperelliptic test fibre of
-Remark~\ref{rem:general-fibre}, all entries of
-$\Omega|_V$ vanish on a common fibre (or vanish identically), producing a
-six-dimensional isotropic subspace.
+with every section of $Q$ lifting.
 
-In case (ii), let $V$ be the saturation of the evaluation image of
-$H^0(Q)$.  Semistability of $Q$ of slope $1/6$ gives $\deg V=0$, while five
-sections force $\rk V=5$ and
-\[
- V\simeq\Ocal_C^5.
-\]
-Pulling $V$ back to $G$ gives $0\to J\to P\to\Ocal_C^5\to0$.  All five
-sections of $Q$ lift, so this extension splits:
+If $G$ is semistable, its slope is $2/7<1$, so its six sections give an
+actual $\Ocal_C^6$ subbundle.  Nonhyperellipticity implies $h^0(L)\le1$:
+two sections of a degree-two line would give a degree-at-most-two map to
+$\mathbf P^1$.  The coefficients of $\Omega$ on this subbundle therefore
+vanish identically or are multiples of one section of $L$.  That section
+has a zero because $\deg L>0$.  At such a point the subbundle has a
+six-dimensional isotropic fibre, a contradiction.
+
+In the unstable case, the five sections of $Q$ give an actual
+$\Ocal_C^5$ subbundle.  Its inverse image $P$ in $G$ is a rank-six
+subbundle, and lifting its five basis sections splits
 \[
  P\simeq J\oplus\Ocal_C^5.
 \]
-Let $T=Q/\Ocal_C^5$, a degree-one line.  Determinants give
-$L=J\otimes T$.  The form entries on $P$ lie in $H^0(L)$ on
-$\Lambda^2\Ocal_C^5$ and in $H^0(T)$ on $J\otimes\Ocal_C^5$.  If
-$h^0(T)=0$, all cross terms vanish, while the $H^0(L)$ entries have a common
-zero (or vanish identically).  If $h^0(T)=1$, the product of the unique
-sections of $J$ and $T$ spans $H^0(L)$ whenever the latter is nonzero; the
-zero of the section of $T$ kills every form entry.  In either case a fibre of
-$P$ is six-dimensional isotropic, a contradiction.
+The coefficients of $\Omega$ on $\Lambda^2\Ocal_C^5$ lie in $H^0(L)$;
+the mixed coefficients lie in $H^0(T)$, where
+$T=L\otimes J^{-1}$ has degree one.  If $h^0(T)=0$, the mixed coefficients
+vanish, and the others vanish simultaneously somewhere as above.
+Otherwise let $t$ generate $H^0(T)$ and choose a nonzero section $j$ of
+$J$.  The product $jt$ is nonzero and spans $H^0(L)$, whose dimension is
+at most one.  At the zero of $t$ all coefficients vanish.  Again a
+six-dimensional fibre of $P$ is isotropic, a contradiction.
 
 \subsection{The branch \texorpdfstring{$(S,q)=(0,9)$}{(S,q)=(0,9)}}
 \label{subsec:q9}
 
-Here $S=0$ says that the projective puncture monodromies are trivial; by
-itself it does not say that $n=0$.  Since this is the dense adjoint branch,
-\cref{lem:zero-weight-closed-descent} moves the fixed vector and its Hodge
-line to a finite cover of $\Mcal_g$.  We run the entire branch on that closed
-family.  All constructions below use only the adjoint Lie bundle and its
-associated Azumaya algebra, so no global $\GL_3$-lift is required.
+Here $\deg M=-1$, $\deg L=1$, and $G=E/M$ has rank seven, degree one and
+five sections.  If $B\subset G$ is a nonzero proper saturated subbundle,
+its inverse image in $E$ has degree $\deg B-1<0$.  Thus $\deg B\le0$,
+and $G$ is stable.  Its sections give an actual subbundle
+\[
+ 0\longrightarrow W\otimes\Ocal_C\longrightarrow G
+ \longrightarrow R\longrightarrow0,\qquad
+ \dim W=5,\quad(\rk R,\deg R)=(2,1),
+\]
+by \cref{lem:low-slope-evaluation}.  A line quotient $B$ of $R$ is a
+line quotient of $G$.  Its kernel in $G$ has degree $1-\deg B\le0$,
+so $\deg B\ge1$.  Consequently every line subbundle of $R$ has degree
+at most zero, and $R$ is stable.
 
-Thus $E=\ad\bar V$ is stable of degree zero, $M\subset E$ is saturated with
-$\deg M=-1$, and
+The rank-two bundle $R\otimes L$ is stable of degree three and has at
+most two sections.  Indeed, a three-dimensional space $V$ of sections
+would give
 \[
- G=E/M
+ \Lambda^2V\longrightarrow H^0(\det(R\otimes L)).
 \]
-is stable of rank seven, degree one, and has five sections.  The saturated
-evaluation image is
-\[
- W=\Ocal_C^5\subset G,
-\]
-with rank-two quotient $R=G/W$, $\deg R=1$, and
-$\det R\simeq L:=M^{-1}$.  Let
-\[
- \beta:G\longrightarrow G\otimes L,
- \qquad K=\ker\beta.
-\]
-The inverse image of $W$ in $E$ is the universal extension of
-$\Ocal_C^5$ by $M$.  If
-\[
- h=h^0(R\otimes L),
-\]
-then stability and the small-slope bounds give $h\le2$, and the
-universal-extension identity gives
+The target has dimension at most two by the degree-three line-bundle
+Clifford inequality.  A nonzero kernel bivector is decomposable since
+$\dim V=3$; it would give two independent sections in a saturated line
+subbundle of $R\otimes L$.  Stability bounds that line's degree by one,
+but a degree-at-most-one line on a positive-genus curve has at most one
+section.  This is impossible.
+
+Let $P$ be the inverse image of $W\otimes\Ocal_C$ in $E$.  Since
+$H^0(E)=0$, one has $H^0(P)=0$.  The bracket is regular and the generic
+Lie algebra is a form of $\mathfrak{sl}_3$.  Apply
+\cref{prop:adjoint-universal} with $g=5$ and $h=2$.  It gives
 \begin{equation}\label{eq:q9-large-kernel}
- \Ocal_C^{5-h}\subset K.
+ \Ocal_C^3\subset\ker\bigl(G\longrightarrow G\otimes L\bigr).
 \end{equation}
+These sections are generically independent because they lie in the actual
+trivial subbundle above.  The full boundary map
+$H^0(G)\to H^1(M)$ is injective by $H^0(E)=0$, so
+\cref{prop:normalizer-boundary} gives the contradiction.  If a splitting
+field is required for the generic Lie algebra, extend the independent
+three-space and its actual-character boundary identity to that field; the
+field-linear contradiction in the proof of that proposition is unchanged.
+No closed-family descent or global linear lift of the projective system
+has been used.
 
-Since $E$ is stable of degree zero, $H^0(C,E)=0$, so the boundary map
-$H^0(C,G)\to H^1(C,M)$ is injective.  Because $h\le2$,
-\eqref{eq:q9-large-kernel} supplies a generically injective trivial
-subbundle of rank at least three in $K$, contradicting
-Proposition~\ref{prop:normalizer-boundary}.  This eliminates the
-zero-weight $q=9$ branch.
-
-\subsection{Independent determinant and spectral reconstruction}
-
-For auditability, we retain a second elimination of the former $h=2$
-configuration.  It is not used in the proof above.  Suppose $h=2$, so
-$\Ocal_C^3\subset K$.  The following proposition supplies the determinant
-and degree reduction used in this independent reconstruction.
-
-\begin{proposition}[Determinant reduction in the $h=2$ branch]
-\label{prop:q9-reduction}
-Let $Z\subset E$ be the saturated centralizer of the Hodge line.  One of the
-following occurs.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $L=M^{-1}$ is effective of degree one;
-\item the Hodge line is minimal nilpotent on every fibre, the image of
-$\ad_m$ is saturated, and the grading character
-$\lambda:K\to\Ocal_C$ is surjective and nonzero on the displayed
-$\Ocal_C^3\subset K$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-At the generic point, $K$ is the normalizer of the Hodge line modulo that
-line.  The inclusion $\Ocal_C^3\subset K$ therefore rules out every regular
-element of $\mathfrak{sl}_3$: its quotient normalizer has dimension one in
-the nonnilpotent case and dimension two in the regular-nilpotent case.  The
-remaining nonzero orbit types are the semisimple type $(2,1)$ and the minimal
-nilpotent type.
-
-The invariant trace form identifies $Z^\perp$ with the dual quotient of $E$.
-The $L$-valued Kirillov form
-\[
- \kappa_m:\Lambda^2(E/Z)\longrightarrow L,
- \qquad \kappa_m(\bar x,\bar y)=\operatorname{tr}(m[x,y]),
-\]
-is generically symplectic, since both the semisimple $(2,1)$ orbit and the
-minimal nilpotent orbit in $\mathfrak{sl}_3$ have dimension four.  Its
-Pfaffian is therefore a generically nonzero morphism
-\[
- \det(E/Z)\longrightarrow L^2.
-\]
-Because $\det E\simeq\Ocal_C$, there is a unique effective divisor $T$ such
-that
-\begin{equation}
- \det Z\simeq M^2\otimes\Ocal_C(T).
- \label{eq:q9-centralizer-det}
-\end{equation}
-The divisor $T$ is the degeneracy divisor of the integral orbit form; it
-vanishes exactly when $\operatorname{im}(\ad_m)$ is saturated in
-$Z^\perp\otimes L$.
-Indeed, under the trace identification
-$Z^\perp\simeq(E/Z)^\vee$, the determinant of
-\[
- \overline{\ad}_m:E/Z\longrightarrow Z^\perp\otimes L
-\]
-is the square of the displayed Pfaffian.  Its divisor is therefore $2T$,
-and it is a unit at every point exactly when the image is saturated.
-
-Suppose first that the generic element is semisimple of type $(2,1)$.  Then
-the generic line normalizer equals the centralizer.  More intrinsically,
-bracket with $M$ defines a global grading morphism
-\[
- \lambda:K\longrightarrow\Ocal_C,
- \qquad [x,m]=\lambda(x)m,
-\]
-whose kernel is $Z/M$.  At the generic point
-$\operatorname{tr}(m^2)\ne0$, while trace invariance gives
-$\lambda(x)\operatorname{tr}(m^2)=0$.  Thus $\lambda$ vanishes generically
-and hence identically.  Consequently the equality extends across every
-degeneration point and
-\[
- K=Z/M,
- \qquad \det K\simeq M\otimes\Ocal_C(T).
-\]
-The inclusion $\Ocal_C^3\subset K$ has full generic rank.  Since $K$ is a
-rank-three subsheaf of the stable bundle $G$ of rank seven and degree one,
-$\deg K\le0$.  Taking determinants of the inclusion gives $\deg K\ge0$.
-Thus $\deg K=0$, $\deg T=1$, and a nonzero section trivializes $\det K$.
-Equation~\eqref{eq:q9-centralizer-det} then gives
-$L\simeq\Ocal_C(T)$, so $L$ is effective.
-
-Now suppose the generic element is minimal nilpotent.  Minimal nilpotence holds
-on every fibre: the equations $m^2=0$ and $\rk m\le1$ define a closed locus,
-and the saturated line never vanishes.  Let
-\[
- \lambda:K\longrightarrow\Ocal_C,
- \qquad [x,m]=\lambda(x)m,
-\]
-be the grading character and let $Z_\lambda$ be the effective divisor defined
-by $\operatorname{im}\lambda=\Ocal_C(-Z_\lambda)$.  Its kernel is
-$Z/M$, and \eqref{eq:q9-centralizer-det} gives
-\begin{equation}
- \det K\simeq M\otimes\Ocal_C(T-Z_\lambda).
- \label{eq:q9-kernel-det}
-\end{equation}
-
-If $\lambda$ vanishes on $\Ocal_C^3$, then
-$\Ocal_C^3\subset Z/M$ has full generic rank.  Stability again gives
-$\deg(Z/M)\le0$, while the determinant of the inclusion gives
-$\deg(Z/M)\ge0$.  Hence $\det(Z/M)\simeq\Ocal_C$, and
-\eqref{eq:q9-centralizer-det} yields $\deg T=1$ and
-$L\simeq\Ocal_C(T)$.
-
-If $\lambda$ is nonzero on $\Ocal_C^3$, its restriction is a nonzero map
-from a trivial bundle to $\Ocal_C(-Z_\lambda)$.  Since $Z_\lambda$ is
-effective and $C$ is projective, this forces $Z_\lambda=0$ and makes the
-restriction surjective.  The integral determinant theorem of
-\cref{sec:deligne} gives a nonzero morphism $\det K\to M$.  Combining it
-with \eqref{eq:q9-kernel-det} produces a nonzero morphism
-$\Ocal_C(T)\to\Ocal_C$, and hence $T=0$.  Thus the adjoint image is
-saturated, and alternative (ii) holds.
-\end{proof}
-
-In alternative (i), \cref{prop:relative-hodge-line} gives a section of the
-universal curve over the finite cover of $\Mcal_g$ supplied above,
-contradicting Chen--Salter.  It remains only to eliminate alternative (ii).
-
-\begin{proposition}[Spectral-projector obstruction]\label{prop:q9-spectral}
-Suppose the Hodge line is minimal nilpotent on every fibre, $K$ has rank
-four, and the grading character
-\[
- \lambda:K\longrightarrow\Ocal_C,
- \qquad [x,m]=\lambda(x)m,
-\]
-is surjective and nonzero on the displayed $\Ocal_C^3\subset K$.  Then the
-configuration is impossible.
-\end{proposition}
-
-\begin{proof}
-Put $C_0=\ker\lambda$.  Then $C_0$ is the quotient centralizer
-$\mathfrak z(m)/M$, of rank three, and
-\[
- 0\longrightarrow C_0\longrightarrow K\longrightarrow\Ocal_C\longrightarrow0.
-\]
-The determinant morphism gives $\deg C_0=\deg K\le-1$.  Etale-locally a
-generator of the saturated minimal-nilpotent line is $m=E_{12}$.  Modulo
-$M$, the centralizer then has the basis
-\[
- E_{13},\quad E_{32},\quad
- H=\operatorname{diag}(1/2,1/2,-1).
-\]
-Its derived algebra is the span of $E_{13},E_{32}$, a saturated rank-two
-subbundle.  The trace form has precisely this radical and
-$\operatorname{tr}(H^2)=3/2$, so it descends perfectly to the quotient line.
-Thus the derived algebra
-\[
- R_0=[C_0,C_0]
-\]
-has rank two, and for $T=C_0/R_0$ one has
-$T^{\otimes2}\simeq\Ocal_C$ and $\deg T=0$.
-
-Let
-\[
- U=\Ocal_C^3\cap C_0\simeq\Ocal_C^2.
-\]
-If the projection $U\to T$ vanishes, then $U\subset R_0$ and determinants
-give a nonzero map $\Ocal_C\to\det R_0$, contradicting
-$\deg\det R_0=\deg C_0\le-1$.  Otherwise $T\simeq\Ocal_C$.  Choose a global
-section $u\in H^0(C,U)$ mapping to a generator of $T$ and a global section
-$x\in H^0(C,\Ocal_C^3)$ with $\lambda(x)=1$.  Set $x_t=x+tu$.
-
-Choose locally a generator $m$ of $M$ and a lift $X_t$ of $x_t$ to $E$.
-Then $[X_t,m]=m$.  Any other lift is $X_t+fm$, and
-\[
- X_t+fm=\exp(-fm)X_t\exp(fm)
-\]
-because $m^2=0$.  Hence the characteristic polynomial of $X_t$ is
-independent of the lift and has global holomorphic, therefore constant,
-coefficients.
-
-In a frame with $m=E_{12}$, every lift has the form
-\[
- \operatorname{diag}(1/2,-1/2,0)+aE_{12}+bE_{13}+cE_{32}
- +d\operatorname{diag}(1/2,1/2,-1).
-\]
-The section $u$ changes $d$ by a nonzero affine function of $t$.  Fix one
-point of $C$ and choose $t$ so that its value $D$ is zero there.  The
-three eigenvalues are
-\[
- \frac{D+1}{2},\qquad \frac{D-1}{2},\qquad -D,
-\]
-At the chosen point the spectrum is therefore
-$\{1/2,-1/2,0\}$.  Since the characteristic coefficients are global
-holomorphic functions, this is the spectrum at every point; in particular,
-$1/2,-1/2$ are the unique ordered pair differing by one.
-
-Let $\alpha=1/2$, $\beta=-1/2$, and $\gamma=0$.  The projector onto the
-$\gamma$-eigenspace is
-\[
- P_\gamma=
- \frac{(X_t-\alpha I)(X_t-\beta I)}
-      {(\gamma-\alpha)(\gamma-\beta)}.
-\]
-It satisfies $P_\gamma m=mP_\gamma=0$.  The conjugacy formula above makes it
-independent of the choice of lift, while ordinary frame changes conjugate
-it as an endomorphism.  The local projectors therefore glue to a global
-rank-one idempotent in the Azumaya algebra associated with $\bar V$.  Its
-trace-free part is a nonzero section of the adjoint bundle $E$, contradicting
-$H^0(C,E)=0$.
-\end{proof}
-
-This completes the independent $h=2$ reconstruction.
-
-\subsection{Fixed-part Hodge section and relative degree-one contradiction}
+\subsection{Global Hodge line and relative degree-one closure}
 \label{subsec:picard}
 
-\begin{lemma}[Fixed-part rank-zero Hodge section]
+The weighted branches require a global construction, rather than the
+pointwise choice used above.
+
+\begin{lemma}[Global algebraic rank-zero Hodge section]
 \label{lem:fixed-part-hodge}
-Let $\pi^\circ:\mathcal C^\circ\to B$ be a punctured versal family over a
-smooth quasi-projective complex base whose classifying map is etale, and let
-$\Ucal$ be unitary.  If
-\[
- H^0(B,R^1\pi_*^\circ\Ucal)\ne0,
-\]
-then, after complex conjugation if necessary, there is a global fibrewise
-nonzero section
+Let $\pi^\circ:X^\circ\to B$ be a punctured versal family over a smooth
+quasi-projective base with etale classifying map.  Let $\Ucal$ be unitary,
+let $\Ecal$ be its relative canonical extension to the compact family,
+and assume $H^0(X_b,\Ecal_b)=0$ for every $b$.  If
+$H^0(B,R^1\pi^\circ_*\Ucal)\ne0$, then, after conjugating $\Ucal$ if
+necessary, there is a global algebraic section
 \[
  v\in H^0\!\left(B,\pi_*(\Ecal\otimes\omega_\pi(D))\right)
 \]
-whose Landesman--Litt multiplication map has rank zero on every fibre.
-Equivalently, adjunction gives a global map
+which is nonzero on every fibre and has zero multiplication on every
+fibre.  Equivalently, it gives an algebraic map
+$\omega_\pi(D)^{-1}\to\Ecal$ on the whole compact family.
+\end{lemma}
+
+\begin{proof}
+Apply the fixed-part theorem to the real cohomological variation associated
+to $\Ucal\oplus\overline{\Ucal}$, using
+\cite[Theorems 4.1.1 and 4.2.1]{LLCan}.  Its fixed mixed Hodge structure is
+nonzero, has weights one and two, and has types only
+$(1,0),(0,1),(1,1)$.  Its complexification has a nonzero $F^1$ vector:
+the weight-one types are conjugate and the weight-two type is $(1,1)$;
+strictness of the weight filtration gives the same conclusion for a mixed
+structure.  Fixed-part evaluation is a morphism of variations, so this
+vector defines a global horizontal section lying in $F^1$ everywhere.
+At least one projection to the $\Ucal$ or $\overline{\Ucal}$ summand
+is nonzero and still lies in $F^1$.  Make that choice before choosing a
+Hodge line.  The resulting flat section is nonzero at every point of $B$.
+
+Its algebraicity is not a consequence of GAGA on $B$, which need not be
+proper.  Take the regular algebraic connection corresponding to the
+coefficient.  Its Gauss--Manin connection is regular by
+\cite[II, Theorem 7.9]{DeligneEDP}, applied to the smooth punctured family
+and its smooth proper relative normal-crossings compactification.
+Full faithfulness of regular Riemann--Hilbert
+\cite[II, Theorem 5.9]{DeligneEDP} makes the horizontal analytic map from
+the trivial connection algebraic.  The logarithmic de Rham construction
+makes the Hodge filtration algebraic.  Since the section lies in $F^1$
+analytically, its algebraic composite to the quotient vanishes, so it
+factors algebraically through $F^1$.
+
+The hypothesis $H^0(\Ecal_b)=0$ and logarithmic Hodge--de Rham
+degeneration identify
+$F^1=\pi_*(\Ecal\otimes\omega_\pi(D))$.  Adjunction gives the asserted
+map.  Horizontality makes the second fundamental form zero, and the
+etale period-derivative identification of
+\cite[Theorem 5.1.6]{LLCan} gives zero multiplication on each fibre.
+\end{proof}
+
+\begin{proposition}[Relative line closure]\label{prop:relative-hodge-line}
+Let $\pi:X\to B$ be a smooth proper family of connected positive-genus
+curves, with $X$ and $B$ regular and integral, and let an algebraic
+rank-one image in a vector bundle $\Ecal$ be generically nonzero.  If
+$\Scal$ is its saturation in $\Ecal$ and $\Mcal=\Scal^{**}$, then
+$\Mcal$ is invertible and injects into $\Ecal$.  On the generic curve
+it is the saturated image line, and its fibre degree is constant on $B$.
+Moreover, any line bundle $\mathcal J$ on $X$ whose generic fibre is effective
+of degree one determines a section of $\pi$ over all of $B$.
+\end{proposition}
+
+\begin{proof}
+A rank-one reflexive sheaf on a regular scheme is invertible.
+Double dualizing $\Scal\hookrightarrow\Ecal$ gives
+$\Mcal\to\Ecal$, generically injective and therefore injective because
+its kernel would be torsion in a line bundle.  The quotient
+$\Mcal/\Scal$ is supported in codimension at least two, so it misses the
+generic curve: a closed point of that curve has codimension one in $X$.
+Thus the generic restrictions coincide and are saturated.
+The fibre degree of a line bundle is constant in a connected smooth proper
+family.  After deleting a proper closed subset of $B$, the inclusion
+$\Mcal\to\Ecal$ is a subbundle inclusion; the line bundle itself remains
+defined over the full base.
+
+For $\mathcal J$, the degree is one on every fibre.  Upper semicontinuity
+makes the locus $h^0(\mathcal J_b)\ge1$ closed, and it contains the generic
+point, hence all of $B$.  A degree-one line on a positive-genus curve has
+at most one section.  Therefore $h^0(\mathcal J_b)=1$ and
+$h^1(\mathcal J_b)=g-1$ everywhere.  Cohomology and base change makes
+$\pi_*\mathcal J$ a line bundle with the expected fibres.  Its evaluation
 \[
- \omega_\pi(D)^{-1}\longrightarrow\Ecal.
+ \pi^*\pi_*\mathcal J\longrightarrow\mathcal J
+\]
+cuts out a relative effective Cartier divisor of fibre degree one.
+Indeed the section is nonzero on every smooth integral fibre, hence is a
+relative nonzerodivisor.  The divisor is proper and has finite fibres, so
+it is finite; relative Cartier flatness makes it finite locally free of
+degree one.  It is therefore isomorphic to $B$ and defines the section.
+\end{proof}
+
+In the applications, $B$ is a full connected finite-etale moduli cover.
+The preceding construction is performed before passing to the open subset
+where the generic HN branch is represented by fibrewise subbundles.
+A degree-one line may acquire a tensor factor pulled back from $B$; this
+does not affect any fibrewise divisor identity.
+
+\begin{lemma}[A simultaneous pointed good locus]\label{lem:marked-good-locus}
+In genus five, for a fixed marked label $p$, there is a nonempty open
+nonhyperelliptic pointed locus on which $p$ is non-Weierstrass and, for
+every marked label $r$, including $r=p$,
+\[
+ h^0(\Ocal_C(2p))=h^0(\Ocal_C(3p))
+ =h^0(\Ocal_C(2p+r))=h^0(\Ocal_C(2p+2r))=1.
 \]
 \end{lemma}
 
 \begin{proof}
-A nonzero fixed vector spans a trivial irreducible rank-one local system
-$\mathbb L\subset R^1\pi_*^\circ\Ucal$.  For a general complex unitary
-coefficient, apply \cite[Proposition 4.2.2]{LLCan} to
-$\mathbb W=R^1\pi_*^\circ\widetilde{\Ucal}$ and
-$\widetilde{\mathbb L}=\mathbb L$; the trivial line has its natural real
-structure.  The proof of
-\cite[Lemma 6.1.1]{LLCan} then splits into two cases.  Its second case would
-give the real rank-one system $\widetilde{\mathbb L}=\mathbb L$ two conjugate
-Hodge types, which is impossible in rank one.  Thus, after conjugating
-$\Ucal$ if necessary, the first case gives a global morphism of variations
-from a constant line into $F^1R^1\pi_*^\circ\Ucal$.  Its period map is
-identically zero.
-
-The filtered de Rham description and Hodge--de Rham degeneration in
-\cite[Theorem 4.1.1]{LLCan} give
-\[
- F^1R^1\pi_*^\circ\Ucal\simeq
- \pi_*(\Ecal\otimes\omega_\pi(D)),
-\]
-Because the classifying map is etale, the cotangent map $c_b^*$ in
-\cite[Theorem 5.1.6]{LLCan} is an isomorphism, so the factorization in that
-theorem identifies zero second fundamental form with zero multiplication
-map.  Thus the corresponding global section has
-rank-zero multiplication on every fibre.  The nonzero map from the
-irreducible local system $\mathbb L$ is injective, so its Hodge-bundle image is
-fibrewise nonzero.
+The conditions are open by semicontinuity, since each displayed effective
+divisor already has a section.  Choose a nonhyperelliptic genus-five curve
+and a non-Weierstrass point $p$.  Then
+$h^0(\Ocal_C(kp))=1$ for $1\le k\le5$, which handles $r=p$.
+For a distinct point $r$, the space
+$V=H^0(\omega_C(-2p))$ has dimension three.  After removing its base
+divisor, it gives a nonconstant morphism to projective space.  In
+characteristic zero its derivative is nonzero at a general point.
+At such an $r$, value and first-jet evaluation impose two independent
+conditions on $V$.  Hence
+$h^0(\omega_C(-2p-2r))=1$, and Riemann--Roch gives
+$h^0(\Ocal_C(2p+2r))=1$.  The smaller divisors have the same
+one-section bound.  Choose the finitely many other marks distinctly in
+this nonempty open set.  This proves nonemptiness and all the simultaneous
+conditions.
 \end{proof}
-
-\begin{proposition}[Relative Hodge-line closure]
-\label{prop:relative-hodge-line}
-Let $\pi:X\to B$ be the pullback of the universal curve to a connected
-finite-etale scheme cover, with $B$ integral and regular.  Let $\Ecal$ be a
-vector bundle on $X$, and suppose a line bundle $\Hcal$ on $B$ gives a
-generically nonzero morphism
-\[
- \pi^*\Hcal\otimes\omega_\pi(D)^{-1}\longrightarrow\Ecal.
-\]
-Let $\Scal$ be the saturation of its rank-one image in $\Ecal$ and put
-$\Mcal=\Scal^{**}$.  Then:
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $\Mcal$ is invertible and the induced map
-$\Mcal\hookrightarrow\Ecal$ is injective;
-\item on the generic fibre, $\Mcal_\eta$ is exactly the saturated line
-generated by the Hodge vector;
-\item if $\deg(\Mcal_\eta)=-1$, then $\Lcal=\Mcal^{-1}$ has relative degree
-one on all of $B$;
-\item if $\Lcal_\eta$ is effective, then $\pi$ admits a section.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-The total space $X$ is regular.  The sheaf $\Mcal$ is coherent reflexive of
-rank one.  Since every regular local ring is a UFD, a rank-one reflexive
-module on $X$ is invertible.  Double dualizing the inclusion
-$\Scal\hookrightarrow\Ecal$ gives $\Mcal\to\Ecal$; it is generically
-injective, and its kernel would be a torsion subsheaf of the line bundle
-$\Mcal$, hence is zero.
-
-The quotient $\Mcal/\Scal$ is supported in codimension at least two.  It does
-not meet the generic fibre: a closed point of the generic curve has
-codimension one in $X$.  Therefore
-\[
- \Mcal_\eta=\Scal_\eta,
-\]
-and the right side is saturated by construction.  Fibre degree of a line
-bundle is locally constant in a connected smooth proper family, proving
-(iii).  The base twist $\Hcal$ has fibre degree zero.
-
-Assume now that $\Lcal_\eta$ is effective.  Upper semicontinuity makes
-\[
- \{b\in B:h^0(X_b,\Lcal_b)\ge1\}
-\]
-a closed subset containing the generic point, hence all of $B$.  A degree-one
-line bundle on a positive-genus smooth curve has at most one independent
-section, so $h^0(X_b,\Lcal_b)=1$ for every $b$; Riemann--Roch also makes
-$h^1(X_b,\Lcal_b)=g-1$ constant.  Cohomology and base change therefore makes
-$\pi_*\Lcal$ invertible and identifies its fibres with
-$H^0(X_b,\Lcal_b)$.
-
-The evaluation
-\[
- \pi^*\pi_*\Lcal\longrightarrow\Lcal
-\]
-is nonzero on every fibre.  It cuts out an effective Cartier divisor
-$Z\subset X$.  Its restriction to each fibre is the unique degree-one zero
-divisor.  Since the section remains a nonzerodivisor on every smooth integral
-fibre, $Z$ is a relative effective Cartier divisor and is flat over $B$.
-It is proper with zero-dimensional fibres, hence finite.  Thus $Z\to B$ is
-finite locally free of degree one, therefore an isomorphism.  Its inverse is a
-section of $\pi$.
-\end{proof}
-
-Apply the proposition on the connected finite-etale base on which the fixed
-part has been globalized.  Lemma~\ref{lem:fixed-part-hodge} supplies the global
-evaluation, and its generic saturation is the line $M$ from the fibre
-calculation.  Thus a fibrewise proof that $M^{-1}$ is effective produces an
-actual section of that universal curve.  In the zero-weight effective
-subcases of \cref{subsec:q9},
-\cref{lem:zero-weight-closed-descent} first replaces the pointed base by a
-finite cover of $\Mcal_g$; only there does the resulting section contradict
-Chen--Salter's non-virtual-splitting theorem for $g\ge4$
-\cite{ChenSalter}.  No line defined only on an HN stratum is being extended,
-and no arbitrary pointed section is declared contradictory.
-
-For a nontrivial rank-one sub-local system rather than an actual fixed vector,
-\cite[Proposition 4.2.2 and Lemma 6.1.1]{LLCan} supply the same evaluation
-with a flat line bundle pulled back from the base.  In pointed branches a
-section is not itself contradictory; Earle--Kra identifies it with one of
-the tautological marked sections \cite{EarleKra}.
 
 \section{Punctured no-high branches}\label{sec:punctured-no-high}
 
+Assume the actual fibre adjoint is irreducible, $S>0$, and its fixed part
+is nonzero.  Work first on the full connected finite-etale moduli cover.
+Apply \cref{lem:fixed-part-hodge} and \cref{prop:relative-hodge-line},
+choosing the coefficient or its conjugate before taking the generic
+saturated line $\Mcal$.  The hypothesis $H^0(\Ecal_b)=0$ follows from
+parabolic stability: a section would saturate to a line of nonnegative
+ordinary degree, and its canonical weights are nonnegative.  Keep
+$\Mcal$ on the whole compact family, and only then restrict to a dense
+open where its quotient and the generic HN configuration are bundles.
+This open meets the good pointed locus of \cref{lem:marked-good-locus}.
+The high-HN alternative is treated in the next section.  In the no-high
+alternative, \cref{sec:hn5} leaves precisely
+\[
+ (S,q)=(2,11),\quad(3,11),\quad(2,10).
+\]
+For each test fibre put $M=\Mcal_b$, $G=E/M$ and $L=M^{-1}$.
+The quotient bracket will be denoted by
+\[
+ \beta:G\longrightarrow G\otimes L,\qquad
+ \beta(\bar x)(m)=[x,m]\pmod M .
+\]
+It is regular by \cref{lem:coefficient-unitarity}.
+
+We record the local determinant and bracket conventions.  Choose a
+projective lift of the puncture monodromy with eigenweights
+$0\le a_1\le a_2\le a_3<1$.  In the local endomorphism frame $E_{ij}$
+the adjoint residue is $a_i-a_j$.  Its canonical root frame is therefore
+$f_{ij}=zE_{ij}$ if $a_i<a_j$, and $f_{ij}=E_{ij}$ if
+$a_i\ge a_j$; the Cartan frame is unchanged.  We use the convention
+$\nabla=d+A\,dz/z$, so multiplication by $z$ increases the residue by one.
+Every unordered
+pair of distinct eigenweights contributes exactly one to its vanishing
+order.  Since the flat adjoint determinant is trivial, on the compact
+curve
+\[
+ \det E\simeq\Ocal_C\Bigl(-\sum_p S_p p\Bigr),
+ \qquad S_p\in\{0,2,3\}.
+\]
+In particular $S=2$ has one $2+1$ puncture with determinant
+$\Ocal_C(-2p)$, and $S=3$ has one full-flag puncture with determinant
+$\Ocal_C(-3p)$.  No nondegeneracy of the trace form at such a puncture is
+asserted.
+
 \subsection{The branch \texorpdfstring{$(S,q)=(2,11)$}{(S,q)=(2,11)}}
 
-Let $p$ be the unique $2+1$ puncture.  Here $G$ has rank seven,
-degree one, seven sections, and nonnegative HN slopes.  The degree-one BPGN
-bound shows that equality is possible only with a positive degree-one HN line
-$J$ and a rank-six degree-zero quotient carrying six sections.  The quotient
-is $\Ocal_C^6$, every quotient section lifts, and the extension splits.  Thus
+Here $G$ has rank seven, degree one, seven sections and nonnegative HN
+slopes.  Its positive-degree HN part has degree one.  If that part had
+rank $r\ge2$, \cref{lem:low-slope-evaluation} would bound its sections
+by $r-1$, while the remaining degree-zero part has at most $7-r$
+sections.  The total would be at most six.  Thus the positive part is
+a line $J$ of degree one, with one section, and its degree-zero rank-six
+quotient has six sections.  The quotient is trivial by the same lemma,
+and all its sections lift.  Lifting a basis splits the extension, so
 \[
- G\simeq J\oplus\Ocal_C^6,
- \qquad
- \deg J=1,
- \qquad h^0(J)=1,
- \qquad \deg L=3.
+ G\simeq J\oplus\Ocal_C^6,\qquad
+ \deg J=1,\quad h^0(J)=1,\quad\deg L=3.
 \]
-The degree-one line globalizes on the full finite cover: intrinsically
-$J=\det G$, because the complementary evaluation summand has trivial
-determinant.  Generic effectivity and the degree-one Abel closed immersion
-give a global section, and Earle--Kra forces
-$J\simeq\Ocal_C(r)$ for a marked point $r$.  Since
-$\det E\simeq\Ocal_C(-2p)$,
+
+The line used to globalize this assertion is defined intrinsically on
+the full family:
+\[
+ \mathcal J=\det\Ecal\otimes\Mcal^{-1}.
+\]
+On the generic curve it equals $\det G=J$, hence is effective of degree
+one.  By \cref{prop:relative-hodge-line}, it defines a section over all
+of $B$.  Pull that section back to the full Teichmuller space of ordered
+pointed curves.  The theorem of \cite[\S2.2]{EarleKra} says that in
+genus at least three such a section is one of the marked sections.
+Consequently, on each fibre, $J\simeq\Ocal_C(r)$ for one fixed marked
+label $r$, allowed to equal $p$.  A possible line pulled back from $B$
+does not affect this fibrewise identity.  The determinant formula gives
 \[
  L\simeq\Ocal_C(2p+r).
 \]
-The four blocks of the quotient bracket have coefficients in
+The four blocks of $\beta$ relative to $J\oplus\Ocal_C^6$ have
+coefficients in
 \[
- \Ocal(2p+r),\quad \Ocal(2p),\quad
- \Ocal(2p+2r),\quad \Ocal(2p+r).
+ H^0(L),\quad H^0(LJ^{-1}),\quad H^0(LJ),\quad H^0(L),
 \]
-Choose a test fibre in the pointed nonspecial-divisor locus of
-Remark~\ref{rem:general-fibre}.  Each indicated section space is then
-one-dimensional and every unique section vanishes at $p$.  Hence the bracket
-vanishes at $p$, making $M_p$ a one-dimensional ideal of
+that is, sections of $\Ocal(2p+r)$, $\Ocal(2p)$,
+$\Ocal(2p+2r)$ and $\Ocal(2p+r)$.  Choose the test fibre in the
+intersection of the generic-configuration open and the good locus of
+\cref{lem:marked-good-locus}.  Each space is one-dimensional and its
+generator vanishes at $p$.  Thus $\beta_p=0$, and $M_p$ is a
+one-dimensional ideal of the contracted fibre Lie algebra.
+
+\begin{lemma}[The two-block contracted adjoint]\label{lem:two-block-no-line-ideal}
+The canonical adjoint fibre at a $2+1$ puncture has no
+one-dimensional Lie ideal.
+\end{lemma}
+
+\begin{proof}
+In the $2+1$ block frame
+the canonical lattice consists of
 \[
- \mathfrak{gl}_2\ltimes(\C^2\oplus(\C^2)^\vee),
+ \begin{pmatrix}A&zb\\c&d\end{pmatrix},\qquad \tr A+d=0.
 \]
-which has no such ideal.
+Modulo $z$ it is
+$\mathfrak{gl}_2\ltimes(\C^2\oplus(\C^2)^\vee)$, with abelian radical.
+The semisimple part $\mathfrak{sl}_2$ acts on the two radical summands
+by the standard two-dimensional representation and its dual, so the
+radical contains no one-dimensional submodule.  The image of a line
+ideal in $\mathfrak{gl}_2$ would have to be central.  A nonzero central
+element acts nontrivially on the radical (with opposite nonzero scalar
+weights on the two summands); its brackets with the radical cannot lie
+in that one line.  The central image is therefore zero, reducing to
+the already excluded radical case.
+\end{proof}
+
+The lemma contradicts the line ideal $M_p$ and excludes $(S,q)=(2,11)$.
 
 \subsection{The branch \texorpdfstring{$(S,q)=(3,11)$}{(S,q)=(3,11)}}
 
-Here $G\simeq\Ocal_C^7$ and there is one full-flag puncture $p$.
-The canonical adjoint lattice has determinant $\Ocal_C(-3p)$, while
-$\det G=\det E\otimes L$ is trivial.  Hence
+Here $G$ has degree zero, seven sections and nonnegative HN slopes, so
+it is semistable of degree zero and \cref{lem:low-slope-evaluation} gives
+$G\simeq\Ocal_C^7$.  There is one full-flag puncture $p$.  The determinant
+formula and $\det G\simeq\Ocal_C$ give
 \[
  L\simeq\Ocal_C(3p).
 \]
-Choose the test fibre with $p$ non-Weierstrass as permitted by
-Remark~\ref{rem:general-fibre}; then
-$h^0(\Ocal_C(3p))=1$, and every bracket coefficient vanishes to order at
-least three at $p$.
+On the good locus $h^0(\Ocal_C(3p))=1$, so every coefficient of
+$\beta$ vanishes to order at least three at $p$.
 
-The full-flag contracted fibre has exactly three line ideals:
+Order the three distinct local eigenweights increasingly.  The canonical
+root frames are
 \[
- \C E_{12},\qquad \C E_{23},\qquad \C E_{31}.
+ f_{12}=zE_{12},\quad f_{13}=zE_{13},\quad f_{23}=zE_{23},
+ \qquad f_{21}=E_{21},\quad f_{31}=E_{31},\quad f_{32}=E_{32}.
 \]
-For each, the bracket with the opposite root has exact order one:
+The contracted fibre has precisely the line ideals
+$\C f_{12}$, $\C f_{23}$ and $\C f_{31}$.
+To see this directly, its Cartan acts diagonally with six distinct
+nonzero root weights.  A Cartan-stable line is therefore either a root
+line or a line in the Cartan.  A nonzero Cartan line is not an ideal
+because some root has nonzero value on it.  The other three root lines
+are excluded by the nonzero contracted brackets
+$[f_{13},f_{21}]=-f_{23}$,
+$[f_{21},f_{32}]=-f_{31}$ and
+$[f_{32},f_{13}]=-f_{12}$; direct substitution shows that the three
+listed lines are ideals.
+Since $\beta_p=0$, $M_p$ must be one of these lines.
+
+For a listed root $\alpha$ and its opposite root, the canonical lattice
+satisfies
 \[
- [E_{12},E_{21}]=zH_1,
- \quad [E_{23},E_{32}]=zH_2,
- \quad [E_{31},E_{13}]=-z(H_1+H_2).
+ [f_\alpha,f_{-\alpha}]=zH_\alpha,\qquad H_\alpha\ne0.
 \]
-These pure-root equalities also control an arbitrary saturated lift.  Let
-$e_\alpha$ be the canonical root frame of one of the three ideals and
-$e_{-\alpha}$ its opposite frame.  A primitive generator has the form
-$m=e_\alpha+zr+O(z^2)$; multiplying by a unit removes the
-$e_\alpha$ component of $r$.  Since
-$[e_\alpha,e_{-\alpha}]=zH_\alpha$, while a bracket with
-$e_{-\alpha}$ has Cartan component only from the $e_\alpha$ component, one
-gets
+This includes $H_\alpha=H_1,H_2,-(H_1+H_2)$ for
+$\alpha=12,23,31$, respectively.  Normalize a primitive generator of
+$M$ to have its $f_\alpha$ coordinate exactly one:
 \[
- \operatorname{pr}_{\mathfrak t}[m,e_{-\alpha}]
- =zH_\alpha\pmod {z^2\mathfrak t_R}.
+ m=f_\alpha+zr+O(z^2),\qquad r_\alpha=0.
 \]
-Thus the order-one Cartan term cannot cancel for any saturated lift.
-A matrix of sections of $\Ocal(3p)$ would vanish to order at least three.
-Contradiction.
+Only an $f_\alpha$ component can contribute to the Cartan component
+of a bracket with $f_{-\alpha}$.  Hence
+$y=[m,f_{-\alpha}]$ has Cartan component
+$zH_\alpha\bmod z^2$, while its $f_\alpha$ coordinate $y_\alpha$ is
+divisible by $z$.  Passing to $E/M$ uses the representative
+$y-y_\alpha m$.  The Cartan component of $m$ is itself divisible by
+$z$, so this subtraction changes the Cartan component only modulo
+$z^2$.  Thus a nonzero term of exact order one survives in $E/M$.
+Up to sign it is a value of $\beta$, contradicting the order-at-least-three
+vanishing of every coefficient.  This excludes the branch for every
+saturated lift of the possible special-fibre ideals.
 
 \subsection{The branch \texorpdfstring{$(S,q)=(2,10)$}{(S,q)=(2,10)}}
 
-Here
+Here $G$ has degree zero, six sections and nonnegative HN slopes.
+It is semistable of degree zero, so evaluation gives an exact sequence
+of bundles
 \[
- 0\to\Ocal_C^6\to G\to D\to0,
- \qquad \deg D=0,
- \qquad \deg L=2,
+ 0\longrightarrow W\otimes\Ocal_C\longrightarrow G
+ \longrightarrow Q\longrightarrow0,\qquad
+ \dim W=6,\quad \rk Q=1,\quad\deg Q=0,\quad\deg L=2.
 \]
-and $D=L(-2p)$.  If $h^0(L)=0$, then $h^0(G\otimes L)\le1$, whereas the
-ordinary quotient-adjoint map has rank at least three and restricts to rank
-at least two on a hyperplane.  Thus $L$ is effective.  On the
-nonhyperelliptic test fibre of Remark~\ref{rem:general-fibre}, one has
-$h^0(L)=1$.  Let $s$ span $H^0(L)$ and write $Z=(s)$, so
-$\operatorname{length}Z=2$.
+On a nonhyperelliptic curve every degree-two line has at most one
+section.  Projecting $\beta$ to $Q\otimes L$ on the constant sections
+therefore gives a map
+\[
+ \phi:W\longrightarrow H^0(Q\otimes L),\qquad
+ W_0=\ker\phi,\quad\dim W_0\ge5.
+\]
+It follows on the sheaf level that
+$\beta|_{W_0}:W_0\otimes\Ocal_C\to W\otimes L$.
+If $H^0(L)=0$, this map is zero, giving at least five generically
+independent sections in $\ker\beta=N_E(M)/M$.
+Their actual-character boundary relation contradicts
+\cref{prop:normalizer-boundary}.
 
-Put $W=\C^6$, and let $P\subset E$ be the inverse image of
-$W\otimes\Ocal_C\subset G$.  Parabolic stability gives $H^0(E)=0$, hence
-$H^0(P)=0$.  Since $M=L^{-1}$ has degree $-2$, Riemann--Roch gives
-$h^1(M)=6$.  The boundary of
-\[
- 0\longrightarrow M\longrightarrow P
- \longrightarrow W\otimes\Ocal_C\longrightarrow0
-\]
-is therefore an isomorphism
-\[
- e:W\xrightarrow{\sim}H^1(M).
-\]
-
-Let $Q=G/(W\otimes\Ocal_C)=D$.  The line $Q\otimes L=L^2(-2p)$ has
-degree two, so nonhyperellipticity gives $h^0(Q\otimes L)\le1$.  For the
-quotient component
-\[
- \phi:W\longrightarrow H^0(Q\otimes L)
-\]
-of bracket with $M$, put $W_0=\ker\phi$.  Then $\dim W_0\ge5$.
-On $W_0\otimes\Ocal_C$ the bracket lands in
-$W\otimes L$.  Since $H^0(L)=\C s$, it has the form
-\[
- \beta|_{W_0}=sA
- \qquad\text{for a constant map}\qquad A:W_0\longrightarrow W.
-\]
-
-The compatibility assertion is a literal morphism of extensions.  Let
-$P_0\subset P$ be the inverse image of $W_0\otimes\Ocal_C$.  Bracket with
-$M$, twisted by $L=M^{-1}$, gives the commutative diagram
+Otherwise $H^0(L)=\C s$ and
+$\beta|_{W_0}=sT$ for a constant map $T:W_0\to W$.
+Let $P$ and $P_0$ be the inverse images in $E$ of
+$W\otimes\Ocal_C$ and $W_0\otimes\Ocal_C$, respectively.
+The boundary
+$e:W\to H^1(M)$ of $0\to M\to P\to W\otimes\Ocal_C\to0$
+is injective because $H^0(P)\subset H^0(E)=0$.
+Bracket with $M$, viewed as a map to $E\otimes L$, gives the diagram
 \[
 \begin{array}{ccccccccc}
 0&\longrightarrow&M&\longrightarrow&P_0&\longrightarrow
  &W_0\otimes\Ocal_C&\longrightarrow&0\\
-&&\downarrow 0&&\downarrow\widetilde\beta&&\downarrow sA\\
+&&\downarrow 0&&\downarrow\widetilde\beta&&\downarrow sT\\
 0&\longrightarrow&\Ocal_C&\longrightarrow&P\otimes L&\longrightarrow
- &W\otimes L&\longrightarrow&0.
+ &W\otimes L&\longrightarrow&0 .
 \end{array}
 \]
-Indeed, $\phi|_{W_0}=0$ puts the middle image in $P\otimes L$, while
-$[M,M]=0$ makes the left vertical map zero.  Pulling back the lower
-extension by $sA$ and pushing out the upper extension by zero shows that its
-class vanishes.  In terms of the boundary map this is exactly
+The middle map lands in $P\otimes L$ because $\phi$ vanishes on
+$W_0$; the left map is zero because $[M,M]=0$.
+Naturality of the two boundary maps, also using multiplication by $s$,
+gives
 \[
- s_*\circ e\circ A=0:
- W_0\longrightarrow H^1(\Ocal_C).
+ s_*\circ e\circ T=0:W_0\longrightarrow H^1(\Ocal_C).
 \]
-
+The zero scheme $Z$ of $s$ has length two, possibly nonreduced.
 The divisor sequence
 \[
-0\longrightarrow M\xrightarrow{s}\Ocal_C
-\longrightarrow\Ocal_Z\longrightarrow0
+ 0\longrightarrow M\xrightarrow{s}\Ocal_C
+ \longrightarrow\Ocal_Z\longrightarrow0
 \]
-shows that
-\[
-\dim\ker\bigl(s_*:H^1(M)\longrightarrow H^1(\Ocal_C)\bigr)=1:
-\]
-the kernel is the cokernel of the constants
-$H^0(\Ocal_C)\to H^0(\Ocal_Z)$, whose dimensions are one and two.
-Since $e$ is an isomorphism, $\operatorname{rank}A\le1$, and hence
-\[
- \dim\ker A\ge4.
-\]
-The corresponding constant sections are generically independent in
-$W\otimes\Ocal_C\subset G$ and lie in
-\[
- \ker\beta=N_E(M)/M.
-\]
-Thus $N_E(M)/M$ contains a generically rank-four trivial subbundle.  The
-full boundary $H^0(G)\to H^1(M)$ is injective because $H^0(E)=0$, so
-Proposition~\ref{prop:normalizer-boundary} gives a contradiction.  This
-eliminates $(S,q)=(2,10)$ without identifying the divisor of $L$ with $2p$
-and without a local jet calculation.
+identifies $\ker(s_*:H^1(M)\to H^1(\Ocal_C))$ with the cokernel of
+the constants in $H^0(\Ocal_Z)$, of dimension $2-1=1$.
+Injectivity of $e$ yields $\rk T\le1$, so $\dim\ker T\ge4$.
+These constant sections are generically independent, since the
+evaluation subbundle is actual, and lie in $N_E(M)/M$.
+The injective full boundary $H^0(G)\to H^1(M)$ and
+\cref{prop:normalizer-boundary} again give a contradiction.
+No identification of the divisor of $L$ with $2p$ is required.
 
 \section{The final high-HN branch}\label{sec:high}
 
-The sole remaining branch is
+We eliminate the family \eqref{eq:highres} using only the irreducible
+actual-adjoint hypotheses of Remark~\ref{rem:actual-adjoint-hypotheses}.
+In particular the canonical bracket is regular and $H^0(E)=0$.
+Neither projective density nor exclusion of full-flag punctures is needed.
+The branch data are
 \[
- t=2,\quad q=9,\quad\deg N=S+15,\quad S\ge2,
- \quad(A/N)^\vee\otimes\omega_C\simeq\Ocal_C^5.
+ t=2,\quad q=9,\quad \deg N=S+15,\quad S\ge2,
+ \quad \mu_{\min}(N)>8,
+ \quad (A/N)^\vee\otimes\omega_C\simeq\Ocal_C^5.
 \]
-Put
+Set $G=E/M$ and $L=M^{-1}$.  Dualizing the HN sequence of $A$ gives an
+actual subbundle sequence
 \[
- G=E/M,
- \qquad L=M^{-1},
- \qquad W=\Ocal_C^5\subset G,
- \qquad Q=G/W.
+ 0\longrightarrow W\otimes\Ocal_C\longrightarrow G
+ \longrightarrow Q\longrightarrow0,
+ \qquad \dim W=5,\qquad Q=N^\vee\otimes\omega_C.
 \]
-Then
+Here
 \[
- \deg M=-1,
- \quad \deg L=1,
- \quad \rk Q=2,
- \quad \deg Q=1-S,
- \quad h^0(Q\otimes L)\le1.
+ \deg M=-1,\qquad \deg L=1,\qquad
+ \rk Q=2,\qquad \deg Q=1-S.
 \]
+Let $P\subset E$ be the inverse image of $W\otimes\Ocal_C$; then
+$H^0(P)=0$ because $P\subset E$.
 
-\subsection{Exclusion of full-flag punctures}
+\subsection{The sufficient section bound}
 
-Let $P\subset E$ be the inverse image of $W$.  Then $\rk P=6$ and
-$\deg P=-1$.  At a full-flag puncture, write the cyclic gaps as
-$x,y,z>0$ with $x+y+z=1$.  The adjoint weights are two zeros and
+The strict high slope gives
 \[
- x,y,z,1-x,1-y,1-z.
+ \mu_{\max}(Q\otimes L)=9-\mu_{\min}(N)<1.
 \]
-Any rank-six induced fibre has weight at least the sum of the four smallest
-root weights.  The six root weights total three, while each of the two
-largest is strictly less than one, so the four-smallest sum is $>1$.
-Therefore $\degp(P)>0$, contradicting parabolic stability.  Every non-scalar
-puncture in this branch is of type $2+1$.
-
-\subsection{Universal-extension obstruction}
-
-Let $P\subset E$ be the inverse image of $W=\Ocal_C^5$.  The
-section-vanishing bookkeeping in Remark~\ref{rem:stability-bookkeeping} gives $H^0(P)=0$,
-and the branch data give
-$h^0(Q\otimes L)\le1$.  Proposition~\ref{prop:adjoint-universal}, with
-$g=5$ and $h=1$, yields
+Every nonzero section of $Q\otimes L$ is therefore nowhere zero: otherwise
+its saturated image would be a line of degree at least one, contrary to
+the maximum-slope bound.  Evaluation at any point is injective on the
+space of global sections, since a nonzero linear combination in its
+kernel would be a section vanishing there.  As the fibre has dimension
+two, this proves
 \[
- \Ocal_C^4\subset\ker\beta.
+ h^0(Q\otimes L)\le2.
 \]
-Parabolic stability also gives $H^0(C,E)=0$: a nonzero holomorphic section
-would generate a saturated parabolic line of nonnegative parabolic degree
-inside the stable parabolic degree-zero bundle $E$.  Thus the full boundary
-map $H^0(C,G)\to H^1(C,M)$ is injective, and
-Proposition~\ref{prop:normalizer-boundary} contradicts the displayed
-rank-four trivial subbundle.  Hence the final high-HN branch is impossible.
+No semistability of $Q\otimes L$ is asserted or needed.  In particular
+the argument includes the possible numerical case $S=3$ and degree zero;
+the stronger bound by one does not follow from the displayed branch data
+alone.
+
+\subsection{Extension naturality and three actual normalizer sections}
+
+Use the bracket convention $b(x)(m)=[x,m]$.  The regular bracket defines
+$b:E\to E\otimes L$, zero on $M$, and a quotient map
+\[
+ \beta:G\longrightarrow G\otimes L.
+\]
+Let $\phi:W\to H^0(Q\otimes L)$ be its quotient component on the
+constant sections of $W\otimes\Ocal_C$, and set $W_0=\ker\phi$.
+Then $\dim W_0\ge3$.  Its vanishing quotient component gives a sheaf map
+\[
+ B_0:W_0\otimes\Ocal_C\longrightarrow W\otimes L.
+\]
+Let $P_0$ be the inverse image of $W_0\otimes\Ocal_C$ in $P$.
+The bracket restricts to a morphism of extensions
+\[
+\begin{array}{ccccccccc}
+0&\longrightarrow&M&\longrightarrow&P_0&\longrightarrow&W_0\otimes\Ocal_C&\longrightarrow&0\\
+&&\downarrow\!0&&\downarrow\!b&&\downarrow\!B_0&&\\
+0&\longrightarrow&\Ocal_C&\longrightarrow&P\otimes L&\longrightarrow&W\otimes L&\longrightarrow&0.
+\end{array}
+\]
+The middle map lands in $P\otimes L$ precisely because the component in
+$Q\otimes L$ vanishes, and the left map is zero because $[M,M]=0$.
+
+Let $e:W\to H^1(M)$ be the boundary map for
+$0\to M\to P\to W\otimes\Ocal_C\to0$.
+It is injective because $H^0(P)=0$; in fact both spaces have dimension
+five by Riemann--Roch.  A degree-one line on a positive-genus curve has
+at most one section.  If $H^0(L)=0$, then $B_0=0$ immediately.
+Otherwise $L\simeq\Ocal_C(r)$ for a point $r$, and with $s$ its unique
+section up to scale we may write $B_0=sA_0$ for a constant linear map
+$A_0:W_0\to W$.
+Naturality of the boundary maps in the diagram gives
+\[
+ s_*\circ e\circ A_0=0.
+\]
+The sequence
+$0\to\Ocal_C(-r)\xrightarrow{s}\Ocal_C\to k(r)\to0$
+shows that $s_*:H^1(M)\to H^1(\Ocal_C)$ is injective: constants map
+isomorphically to $k(r)$.  Thus $A_0=0$, and in both cases
+\[
+ W_0\otimes\Ocal_C\subset\Kcal:=\ker\beta,
+ \qquad \dim W_0\ge3.
+\]
+This is a subbundle of the original trivial subbundle in $G$, so its
+sections stay independent over the function field.  Abstract independence
+in $H^0(G)$ alone would not suffice.
+
+\subsection{The actual boundary character gives the contradiction}
+
+The kernel $\Kcal$ is the line-normalizer quotient $N_E(M)/M$.
+Its normalizer is a Lie subalgebra, and $M$ is an abelian ideal.
+The action on $M$ gives the actual character
+\[
+ \lambda:\Kcal\longrightarrow\operatorname{End}(M)=\Ocal_C,
+ \qquad [x,m]=\lambda(x)m.
+\]
+For a global section, $\lambda(x)$ is constant.  The full boundary map
+$\delta:H^0(G)\to H^1(M)$ is injective since $H^0(E)=0$.
+For global sections $x,y$ of $\Kcal$, choose local normalizer lifts
+$X_i,Y_i$.  On overlaps write $a_{ij}=X_j-X_i$ and
+$b_{ij}=Y_j-Y_i$, both in $M$.  Since $[M,M]=0$,
+\[
+ [X_j,Y_j]-[X_i,Y_i]
+   =\lambda(x)b_{ij}-\lambda(y)a_{ij}.
+\]
+Consequently
+\[
+ \delta([x,y])=\lambda(x)\delta(y)-\lambda(y)\delta(x),
+ \qquad [x,y]=\lambda(x)y-\lambda(y)x.
+\]
+Choose a three-dimensional subspace of $W_0$.  Its actual trivial
+subbundle stays three-dimensional at the generic point, where the last
+identity extends bilinearly over $\C(C)$.  If necessary extend scalars
+to split the generic inner form of $\mathfrak{sl}_3$; independence and
+the identity are preserved.  Proposition~\ref{prop:normalizer-boundary}
+excludes precisely such a three-space in the actual line-normalizer
+quotient with its actual character.  This contradiction eliminates the
+final high-HN family.
+
+The proof uses three sections, not four.  It is independent of the
+determinant reconstruction in the next section and requires no
+restriction on contact orders at the marked points.
 
 \section{Independent canonical-Deligne determinant reconstruction}
 \label{sec:deligne}
 
 The preceding boundary-cocycle obstruction makes the determinant character
-unnecessary for the main proof.  We retain its integral construction and its
-second elimination of the former minimal-nilpotent endpoint as an independent
-reconstruction.
+unnecessary for the main proof.  We retain its integral construction as a
+separate local-to-global statement.  Its four-section consequence below is
+conditional; the high-HN proof uses only three independent sections and
+does not invoke it.
 
 At a $2+1$ puncture, a scalar twist lets us choose canonical residue
 \[
@@ -2265,29 +2425,79 @@ so the preceding condition is equivalent to $[m,x]\in Km$, i.e. to
 $x\in N_{\mathfrak{sl}_r(K)}(Km)\cap\mathfrak p_R$.
 \end{proof}
 
-In the final high-HN branch, $r=3$ and the universal-extension argument gives
-$\Ocal_C^4\subset\Kcal_{\mathrm{glob}}$, generically an equality.  Taking
-determinants and applying
-\cref{cor:global-integral-det,prop:kernel-compatibility}
-gives
+\begin{corollary}[Conditional four-section obstruction]
+Under the lattice hypotheses above, suppose $r=3$, $\deg M<0$, and
+$\Kcal_{\mathrm{glob}}$ contains four generically independent global
+sections.  Then this configuration is impossible.
+\end{corollary}
+
+\begin{proof}
+The generic quotient-normalizer dimension is at most four; dimension four
+occurs only for a minimal-nilpotent line, by the classification in
+\cref{prop:normalizer-boundary}.  Thus $M$ is generically minimal nilpotent,
+and the four sections give a nonzero determinant map
 \[
  \Ocal_C\longrightarrow\det\Kcal_{\mathrm{glob}}
- \longrightarrow M.
+ \longrightarrow M,
 \]
-This is impossible because $\deg M=-1$.  Thus the determinant argument
-independently recovers the elimination of the final high-HN branch for
-arbitrary contact order.
+where the second map is supplied by
+\cref{cor:global-integral-det,prop:kernel-compatibility}.
+This contradicts $\deg M<0$.
+\end{proof}
+
+This conditional consequence is separate from the three-section
+boundary-cocycle argument used in \cref{sec:high}.
 
 \section{Propagation to all rank-three representations}\label{sec:propagation}
 
-For an irreducible unitary rank-three system, the preceding arguments supply
+Throughout this section, $\pi^\circ$ denotes the punctured family, and
+$\ad$ denotes trace-zero endomorphisms.  In particular its rank for a
+rank-three coefficient is eight.
+
+\begin{proposition}[Adjoint fixed-part vanishing on finite covers]
+\label{prop:adjoint-fixed-part-vanishing}
+Let $g\ge5$ and let $\rho$ be an irreducible unitary MCG-finite rank-three
+fibre representation.  Let $B\to\Mcal_{g,n}$ be a connected finite-etale
+scheme cover carrying its canonical projective globalization, and let
+$\Ucal_B=\ad(\mathbb P\rho_B)$.  Then, on every connected finite-etale
+cover $B'\to B$,
 \[
- H^0(B,R^1\pi_*\ad\Vcal)=0
+ H^0(B',R^1\pi_*^\circ\Ucal_{B'})=0.
 \]
-on every finite etale moduli cover $B$ in every genus $g\ge5$.  The smaller
-actual adjoint constituents lie in the published strict range or in the
-endpoint lemma.  The Leray argument of
-\cite[Proposition 8.2.1]{LLCan} gives strong cohomological rigidity.
+\end{proposition}
+
+\begin{proof}
+First suppose the projective fibre image is infinite.  After a further
+finite-etale cover, \cref{prop:closure,lem:coefficient-unitarity} split the
+adjoint into its actual unitary coefficients.  Coefficient ranks less than
+$g$ have no fixed part by \cite[Theorem 1.7.1]{LLCan}.  Rank $g$ is covered
+by \cref{cor:endpoint}.  The monomial rank-six coefficient in genus five
+is excluded by \cref{sec:monomial5}, and the rank-eight coefficient in
+genera seven and six by \cref{sec:rank8-g76}.  The genus-five rank-eight
+cases are exhausted and eliminated in
+\cref{sec:hn5,sec:zero-weight5,sec:punctured-no-high,sec:high}.
+
+If the projective image is finite,
+\cref{lem:finite-projective-coefficients} supplies, after a finite base
+cover, global individual irreducible coefficients, even when copies are
+repeated.  The nonmonomial possibilities are $8$, $5+3$ and $4+4$.
+Ranks at most five are covered by the published bound or
+\cref{cor:endpoint}.  The irreducible rank-eight adjoint has all the
+structures listed in \cref{rem:actual-adjoint-hypotheses}.  For $g\ge9$
+the published cohomological bound applies, and for $g=8$ the endpoint
+\cref{cor:endpoint} applies.  In genera $5,6,7$ the same rank-eight
+geometric proofs used above apply.  For a finite monomial image, an
+irreducible off-diagonal rank-six coefficient uses the published bound
+for $g\ge7$, the endpoint for $g=6$, and its exact local weight calculation
+with \cref{prop:first-super} for $g=5$.  If it is reducible, it
+splits into coefficients of rank at most five.  The diagonal coefficient
+has rank two.  This also excludes every fixed part.
+
+These arguments apply after any initial finite-etale base cover: the fibre
+representation and its structures are unchanged.  Moreover a nonzero flat
+section stays nonzero under any further connected cover, so the covers
+used to split coefficients do not weaken the conclusion.
+\end{proof}
 
 The formal constancy step needs vanishing on the dominant etale versal base
 used for a linear lift.  The following proposition separates that issue from
@@ -2304,14 +2514,14 @@ rank-three representation, and let
 be its honest adjoint local system.  Suppose that for every connected finite
 etale $B'\to B$,
 \[
- H^0(B',R^1\pi_*\Ucal_{B'})=0.
+ H^0(B',R^1\pi_*^\circ\Ucal_{B'})=0.
  \tag{\ref{prop:finite-index-descent}.1}
 \]
 Let $M\to\Mcal_{g,n}$ be connected, dominant and etale, and let $\gamma_0$
 be a complex local system on the punctured total curve whose fibral
 restriction is the same irreducible representation.  Then
 \[
- H^0(M,R^1\pi_*\ad\gamma_0)=0.
+ H^0(M,R^1\pi_*^\circ\ad\gamma_0)=0.
 \]
 \end{proposition}
 
@@ -2338,7 +2548,11 @@ The image
 \[
  \Gamma=\operatorname{im}(\pi_1(X_0)\to\pi_1(B))
 \]
-has finite index by \cite[Lemma 2.1.4]{LLCan}.  A global section is therefore
+has finite index by the scheme-level dominant-etale argument in
+\cite[Lemma 2.1.4]{LLCan}: restrict to dense opens on which the map is finite
+etale and use surjectivity of fundamental groups from dense opens.  The
+cohomology local system on $X_0$ is the pullback of that on $B$, by
+topological local triviality of the pointed family.  A global section is therefore
 a vector fixed by $\Gamma$.  It becomes a nonzero global section on the
 connected finite topological cover corresponding to $\Gamma$, which is a
 finite etale algebraic cover $B_\Gamma\to B$ by Riemann existence,
@@ -2350,15 +2564,15 @@ Let $A$ be a local Artin $\C$-algebra and let $\Wcal_A$ be a local system of
 free $A$-modules on a punctured family.  Put
 $\Wcal_0=\Wcal_A\otimes_A\C$.  If
 \[
- R^0\pi_*\Wcal_0=0,
+ R^0\pi_*^\circ\Wcal_0=0,
  \qquad
- H^0(M,R^1\pi_*\Wcal_0)=0,
+ H^0(M,R^1\pi_*^\circ\Wcal_0)=0,
 \]
 then
 \[
- R^0\pi_*\Wcal_A=0,
+ R^0\pi_*^\circ\Wcal_A=0,
  \qquad
- H^0(M,R^1\pi_*\Wcal_A)=0.
+ H^0(M,R^1\pi_*^\circ\Wcal_A)=0.
 \]
 \end{lemma}
 
@@ -2373,12 +2587,12 @@ freeness gives
  0\to I\otimes_\C\Wcal_0\to\Wcal_A\to\Wcal_{A'}\to0.
 \]
 The action on the kernel is residual.  The long exact sequence of higher
-direct images and induction first give $R^0\pi_*\Wcal_A=0$, and then an exact
+direct images and induction first give $R^0\pi_*^\circ\Wcal_A=0$, and then an exact
 segment
 \[
- 0\to I\otimes R^1\pi_*\Wcal_0
- \to R^1\pi_*\Wcal_A
- \to R^1\pi_*\Wcal_{A'}.
+ 0\to I\otimes R^1\pi_*^\circ\Wcal_0
+ \to R^1\pi_*^\circ\Wcal_A
+ \to R^1\pi_*^\circ\Wcal_{A'}.
 \]
 Taking global sections proves the claim.
 \end{proof}
@@ -2423,17 +2637,27 @@ In particular, for $g\ge5$ one has $w_i<2g-2u_i$.
 
 \begin{proof}
 For three characters, $\ad R$ is the two-dimensional diagonal part together
-with the six ratios $\chi_i\chi_j^{-1}$.  If two characters agree, the
-trivial coefficient has multiplicity four and each cross character has
-multiplicity two; if all three are distinct, every multiplicity is at most
-three.
+with the six ratios $\chi_i\chi_j^{-1}$.  If exactly two characters agree,
+write $R=\chi\oplus\chi\oplus\psi$ and $\epsilon=\chi\psi^{-1}\ne1$.
+Then
+\[
+ \ad R=\mathbf1^{\oplus4}\oplus\epsilon^{\oplus2}
+             \oplus(\epsilon^{-1})^{\oplus2}.
+\]
+If $\epsilon$ has order two, the cross terms coincide and have multiplicity
+four; otherwise each has multiplicity two.  If all three characters are
+distinct, a fixed nontrivial ratio occurs at most three times, since each
+source character has at most one target with that ratio.  The trivial
+coefficient then has multiplicity two.
 
 For $R=T\oplus\chi$, with $T$ irreducible of rank two,
 \[
  \ad R\simeq\mathbf1\oplus\ad T
  \oplus(T\otimes\chi^{-1})\oplus(T^\vee\otimes\chi).
 \]
-A rank-one constituent can occur at most three times inside $\ad T$; a
+A nontrivial rank-one constituent can occur at most three times inside
+$\ad T$, whereas the trivial constituent occurs only in the separately
+displayed copy by Schur's lemma.  A
 rank-two constituent can occur in the two cross terms and at most once in
 $\ad T$; and a rank-three constituent occurs at most once.  At genus five
 the corresponding fixed-part lower bounds are $8,6,4$, respectively, and
@@ -2442,9 +2666,9 @@ the inequalities improve with genus.
 
 \begin{proposition}[Rank-three formal propagation]
 \label{prop:formal-propagation}
-Assume $g\ge5$, and assume the finite-cover adjoint fixed-part vanishing
-proved above for every irreducible unitary MCG-finite rank-three fibre.  Let
-$\gamma$ be any free Artin deformation on a dominant etale versal base whose
+Assume $g\ge5$, and let $A$ be a local Artin $\C$-algebra.  Let
+$\gamma$ be a local system of free rank-three $A$-modules on the total
+punctured curve over a dominant etale versal base, whose
 fibral restriction is the constant deformation of a unitary rank-three
 system $R$.  Then
 \[
@@ -2453,19 +2677,36 @@ system $R$.  Then
 \end{proposition}
 
 \begin{proof}
-If $R$ is irreducible, Schur gives $R^0\pi_*^\circ\ad R=0$,
-Proposition~\ref{prop:finite-index-descent} gives residual fixed-part
-vanishing, and Lemma~\ref{lem:artin-devissage} propagates it through every
-small extension.
+Put $\gamma_0=\gamma\otimes_A\C$.  Its fibre $R$ is MCG-finite by
+\cite[Proposition 2.1.3]{LLCan}.  If $R$ is irreducible, Schur gives
+$R^0\pi_*^\circ\ad\gamma_0=0$.
+\Cref{prop:adjoint-fixed-part-vanishing,prop:finite-index-descent} give
+residual fixed-part vanishing, including when the projective image of $R$
+is finite.  \Cref{lem:artin-devissage} propagates it through every small
+extension.  The adjoint is free of rank eight over $A$, since trace-zero
+matrices split off from all matrices over a $\C$-algebra.
 
 Suppose $R$ is reducible and non-scalar.  After the dominant etale base
 change of \cite[Lemma 2.4.2]{LLCan}, write
 \[
- \ad\gamma\simeq\bigoplus_i U_i\otimes\pi^*W_i,
+ \ad\gamma\simeq\bigoplus_i U_i\otimes(\pi^\circ)^*W_i,
 \]
-where $W_i$ is free of rank $w_i$.  The maximal-ideal filtration on $W_i$
-has graded pieces that are direct sums of copies of
-$W_i^0=W_i\otimes_A\C$.  A first nonzero invariant therefore produces a
+where $U_i$ is unitary on the total space and irreducible on the fibre, and
+$W_i$ is free of rank $w_i$ over $A$.  The hypothesis of
+\cite[Lemma 2.4.2]{LLCan} holds because the fibre deformation of
+$\ad\gamma$ is constant and unitary.  The base change remains dominant
+and etale over moduli; a nonzero flat section remains nonzero after its
+pullback.  By the projection formula, each direct-image summand is
+$(R^1\pi_*^\circ U_i)\otimes W_i$.  The maximal-ideal filtration has
+graded pieces
+\[
+ \mathfrak m_A^kW_i/\mathfrak m_A^{k+1}W_i
+ \simeq(\mathfrak m_A^k/\mathfrak m_A^{k+1})\otimes_\C W_i^0,
+ \qquad W_i^0=W_i\otimes_A\C,
+\]
+where the first tensor factor has constant action.  A nonzero invariant
+has a nonzero image in some associated graded piece.  Taking a nonzero
+coordinate in its constant multiplicity space produces a
 nonzero complex map
 \[
  (W_i^0)^\vee\longrightarrow R^1\pi_*^\circ U_i
@@ -2473,13 +2714,12 @@ nonzero complex map
 whose image has rank at most $w_i$.  Lemma~\ref{lem:reducible-multiplicity}
 gives $w_i<2g-2u_i$, contradicting \cite[Theorem 1.7.1]{LLCan}.
 
-Finally suppose $R=\chi^{\oplus3}$.  Then $\ad R$ is eight copies of the
-trivial fibral coefficient.  In the decomposition of
-\cite[Lemma 2.4.2]{LLCan}, any rank-one unitary factor that is trivial on
-the fibres is pulled back from the base and is absorbed into the coefficient
-module.  Write the result as $\ad\gamma\simeq\pi^*W$, where $W$ is free of
-rank eight, and put $W^0=W\otimes_A\C$.  A first nonzero Artin graded piece
-then gives a nonzero map
+Finally suppose $R=\chi^{\oplus3}$.  Since the fibre deformation of
+$\gamma$ is constant, $\ad\gamma$ is exactly trivial on the fibre group
+over $A$, not merely trivial after reduction.  The fundamental-group exact
+sequence therefore gives $\ad\gamma\simeq(\pi^\circ)^*W$, where $W$ is a
+free rank-eight $A$-local system on the base.  Put $W^0=W\otimes_A\C$.
+A nonzero associated graded piece of an invariant then gives a nonzero map
 \[
  (W^0)^\vee\longrightarrow R^1\pi_*^\circ\C
 \]
@@ -2487,10 +2727,49 @@ whose image is a sub-local system of rank at most eight.  This contradicts
 Lemma~\ref{lem:constant-gap}, since $8<2g$ for $g\ge5$.
 \end{proof}
 
-Proposition~\ref{prop:formal-propagation} supplies exactly the hypothesis of
-\cite[Proposition 3.2.1]{LLCan} for every Artin truncation.  It does not
-assume that a finite-cover geometric contradiction persists on an arbitrary
-dominant etale base.
+\begin{corollary}[Constant-determinant formal and algebraic families]
+\label{cor:rank3-formal-constancy}
+Let $g\ge5$ and let $\pi^\circ:X^\circ\to M$ be a punctured versal
+family with dominant-etale classifying map.  A representation of
+$\pi_1(X^\circ)$ over $\C[[t]]$ with constant determinant and unitary
+residual fibre representation has fibre restriction conjugate over
+$\C[[t]]$ to a constant representation.
+
+In a constant-determinant algebraic family of representations of
+$\pi_1(X^\circ)$ parametrized by a connected finite-type complex scheme,
+if one closed-point fibre restriction is unitary, all closed-point fibre
+restrictions are conjugate to it.
+\end{corollary}
+
+\begin{proof}
+Apply \cite[Proposition 3.2.1]{LLCan} to the exact sequence
+\[
+ 1\longrightarrow\pi_1(C^\circ)
+ \longrightarrow\pi_1(X^\circ)
+ \longrightarrow\pi_1(M)\longrightarrow1.
+\]
+For every Artin truncation whose fibre is constant,
+\cref{prop:formal-propagation} supplies precisely the invariant-vanishing
+hypothesis of that proposition.  Its successive-approximation argument
+therefore gives formal constancy.  The determinant assumption belongs to
+this application and is essential: adjoint cohomology cannot detect scalar
+determinant deformations.
+
+For the algebraic assertion, connect closed points to the unitary point by
+connected reduced curves in the parameter scheme and normalize their
+irreducible components, as in \cite[Lemma 8.5.2]{LLCan}.  On a smooth
+irreducible parameter curve through a unitary point, complete the local
+ring to $\C[[t]]$.  Formal constancy makes the formal image lie in the
+conjugacy orbit of the unitary fibre representation.  That orbit is closed
+because the representation is semisimple.  Every equation of this closed
+orbit pulls back to a function vanishing in the completed local ring.  The
+local ring of the smooth curve injects into its completion, so the function
+vanishes near the point and hence on the irreducible curve.  The whole curve
+therefore maps into that orbit.  At intersections of components the same
+unitary anchor is available, so induction over the connected curve gives
+the assertion for all its points, and hence for the original connected
+parameter scheme.
+\end{proof}
 
 \paragraph{Published propagation map.}
 For clarity, the remaining uses of the strict Landesman--Litt rank bound are
@@ -2528,25 +2807,60 @@ image.
 
 \begin{proof}
 If the representation is reducible, its irreducible summands have rank at
-most two and have finite image by the published strict theorem.  Assume it is
-irreducible.  If its projective image is finite, then its image is finite:
-the scalar kernel has finite image because the determinant has finite image,
-and the kernel of $z\mapsto z^3$ is finite.  We may therefore assume the
-projective image is infinite.  The specialized adjoint fixed-part vanishing and the Leray
-argument of \cite[Proposition 8.2.1]{LLCan} give strong cohomological
-rigidity.  The proofs of \cite[Lemmas 8.3.3 and 8.3.4]{LLCan} use the
-numerical rank hypothesis only through that rigidity; their remaining inputs
-are $g\ge3$, finite determinant, and quasi-unipotent boundary monodromy.
-Thus the representation is integral.
+most two, are MCG-finite, and have finite image by the published strict
+theorem.  Assume henceforth that $\rho$ is irreducible.  Its determinant
+is an MCG-finite rank-one representation, so has finite image by the same
+published theorem.  If the projective image is finite, every element in
+the scalar kernel is $zI$ with $z^3$ in a fixed finite group.  The scalar
+kernel, and therefore the whole image, is finite.  We may assume the
+projective image is infinite.
 
-Strong rigidity is preserved under every complex embedding of its number
-field of definition.  Lemma~\cite[Lemma 4.3.2]{LLCan} makes every conjugate
-total-space representation a complex PVHS.  The isomonodromy input used in
-\cite[Proposition 8.4.1]{LLCan} applies in the larger range
-$3<2\sqrt{g+1}$, automatic here, so every conjugate fibre representation is
-unitary.  In the current arXiv version of \cite{LLGeo} this input is
-Theorem~1.2.13; \cite{LLCan} cites an earlier numbering, Theorem~1.2.12.  The arithmetic unitary criterion at the end of that proposition
-then gives finite image.
+First consider the canonical projective globalization on a finite-etale
+moduli cover.  Fibre irreducibility gives
+$R^0\pi_*^\circ\ad(\mathbb P\rho_B)=0$.  The low-degree Leray sequence
+and \cref{prop:adjoint-fixed-part-vanishing} give
+\[
+ H^1(X^\circ,\ad(\mathbb P\rho_B))=0.
+\]
+Thus the total projective representation is strongly cohomologically
+rigid.  The boundary argument in the proof of
+\cite[Lemma 8.3.3]{LLCan} applies on this finite cover when $g\ge3$:
+boundary monodromies are products of commuting powers of the relevant
+Dehn-twist images and are quasi-unipotent.  The same lemma's projective
+integrality argument now applies.  Its original numerical hypothesis was
+used through strong rigidity, which has just been supplied here.
+The proof of \cite[Lemma 8.3.4]{LLCan} lifts projective integrality to
+linear integrality using finite determinant.  Explicitly, if the
+determinant values lie in $\mu_m$, the map
+$\det^{-1}(\mu_m)\to\PGL_3$ is finite, so an inverse image of an integral
+point is integral.  After enlarging a number field for finitely many
+generators, $\rho$ is defined over its ring of integers $\Ocal_K$.
+
+Choose a finite-determinant linear globalization $\gamma$ on a dominant
+etale base by \cite[Corollary 2.3.5]{LLCan}.  Its fibre is irreducible,
+so $\gamma$ is irreducible.  The same Leray argument, now using
+\cref{prop:finite-index-descent}, makes $\gamma$ strongly cohomologically
+rigid.  Given an embedding $\tau:K\hookrightarrow\C$, extend it to an
+automorphism of $\C$ and apply that automorphism to $\gamma$.  Irreducibility
+and finite determinant persist.  Strong rigidity also persists: cohomology
+is computed by a finite cellular complex, and the ranks of its coefficient
+matrices are unchanged by a field automorphism.  Therefore
+\cite[Lemma 4.3.2]{LLCan} makes the conjugate total-space representation a
+complex PVHS.
+
+This PVHS is defined on the total punctured versal family, so its restrictions
+supply the required isomonodromic variations on nearby fibres.  The
+applicable inequality is
+\[
+ 3<2\sqrt{g+1},
+\]
+which holds for every $g\ge5$.  By \cite[Theorem 1.2.13]{LLGeo}, each
+conjugate fibre representation is unitary.  This is the theorem cited under
+the earlier number 1.2.12 in \cite[Proposition 8.4.1]{LLCan}.
+Under all embeddings of $K$, the integral image therefore lies in a bounded
+set of matrices.  The diagonal embedding of integral matrices is discrete,
+so its intersection with this bounded set is finite, as in
+\cite[Lemma 7.2.1]{LLGeo}.  Hence $\rho$ has finite image.
 \end{proof}
 
 \begin{proposition}[Semisimple rank-three finite image]
@@ -2556,19 +2870,24 @@ finite image.
 \end{proposition}
 
 \begin{proof}
-The reducible case has rank-one and rank-two summands and is published.  For
-an irreducible system, use the finite-determinant linear globalization and
-the constant-determinant nonabelian-Hodge deformation of
-\cite[Theorem 4.3.1]{LLCan}.  Its PVHS endpoint is unitary because
-$3<2\sqrt{g+1}$ and is MCG-finite by \cite[Proposition 2.1.3]{LLCan}.
-Proposition~\ref{prop:unitary-rank3} makes the endpoint finite.
-Proposition~\ref{prop:formal-propagation} is precisely the replacement for
-\cite[Theorem 6.2.1]{LLCan} in \cite[Lemma 8.5.1]{LLCan}; hence the formal
-restriction is constant.  In the proof of \cite[Lemma 8.5.2]{LLCan}, the
-numerical rank hypothesis is used only through Lemma 8.5.1.  The remaining
-argument spreads formal constancy to a dense open and then uses closedness of
-the semisimple conjugacy orbit.  It therefore shows that the original fibre
-is conjugate to the unitary endpoint.
+The reducible case has rank-one and rank-two summands and follows from the
+published strict theorem.  For an irreducible $\rho$, use
+\cite[Corollary 2.3.5]{LLCan} to obtain a finite-determinant linear
+globalization on a dominant etale versal base.  Apply the
+constant-determinant nonabelian-Hodge deformation of
+\cite[Theorem 4.3.1]{LLCan}, in the connected algebraic parameter family
+used in the proof of \cite[Theorem 8.5.3]{LLCan}.  Its PVHS endpoint has
+unitary fibre by \cite[Theorem 1.2.13]{LLGeo}, since
+$3<2\sqrt{g+1}$.  That fibre is MCG-finite by
+\cite[Proposition 2.1.3]{LLCan}, and \cref{prop:unitary-rank3} makes it
+finite-image.
+
+The endpoint need not be irreducible.  Nevertheless
+\cref{prop:formal-propagation} covers every unitary residual type, and
+\cref{cor:rank3-formal-constancy} applies to the entire
+constant-determinant parameter family.  The original fibre is conjugate to
+the unitary endpoint and hence has finite image.  No preservation of fibre
+irreducibility along the deformation is assumed.
 \end{proof}
 
 \begin{proposition}[Rank-three characteristic extensions]
@@ -2593,11 +2912,16 @@ an equivariant homology map
  H_1(\Sigma'_{g',n'};\C)\longrightarrow
  \rho_2^\vee\otimes\rho_1.
 \]
-Because the subrepresentation is characteristic, the argument of
-\cite[Lemma 8.6.1]{LLCan} makes each projected isotypic quotient stable under
-a finite-index mapping-class subgroup.  Its dimension is at most
-$n_id_i\le2$.  Equivariant duality gives a stable subrepresentation of the
-same dimension.  By \cite[Theorem 7.2.1]{LLCan}, every nonzero such
+Pass to a finite-index mapping-class subgroup fixing the representation,
+the finite cover, the factor types and the finitely many isotypic labels.
+As in the proof of \cite[Lemma 8.6.1]{LLCan}, characteristicness makes the
+intertwiners preserve the subobject defining the extension.  Hence the
+kernel of each projected homology map is invariant.  Its image is an actual
+quotient of homology of dimension at most $n_id_i\le2$.  Vector-space
+duality embeds the dual of this image into the corresponding cohomology
+isotypic component.  If its label is dualized, its dimension remains $d_i$.
+Thus one obtains an actual invariant subrepresentation, not merely a
+subquotient.  By \cite[Theorem 7.2.1]{LLCan}, every nonzero such
 subrepresentation has dimension at least
 \[
  2g-2d_i\ge6.
@@ -2607,25 +2931,32 @@ is trivial.  Thus the original image is finite; over $\C$ the extension
 then splits.
 \end{proof}
 
-The semisimplification of an arbitrary MCG-finite rank-three representation
-is MCG-finite and finite by Proposition~\ref{prop:semisimple-rank3}.
-Applying Proposition~\ref{prop:rank3-socle} inductively to the characteristic
-socle filtration, exactly as in \cite[Section 8.7]{LLCan}, proves
-\cref{thm:main}.
+We can now finish \cref{thm:main} with one extension step.  If $\rho$ is
+semisimple, apply \cref{prop:semisimple-rank3}.  Otherwise its socle $S$
+is a nonzero proper characteristic subrepresentation.  Both $S$ and
+$\rho/S$ have rank at most two and are MCG-finite: every intertwiner of
+$\rho$ with a mapping-class conjugate carries its canonical socle to the
+socle of that conjugate, so it induces intertwiners on both factors, as in
+\cite[Section 8.7]{LLCan}.  This does not assume the quotient semisimple
+in advance.  The published strict theorem
+gives finite image for both; in particular $\rho/S$ is semisimple even if
+this was not initially known.  Apply \cref{prop:rank3-socle} to
+$0\to S\to\rho\to\rho/S\to0$ to obtain finite image for $\rho$.
 
 \section*{Status of the argument}
 
-The theorem is new and unrefereed.  The endpoint and coparabolic convention,
-the genus-five branch reconstruction, the normalizer boundary-cocycle
-obstruction, and the formal-propagation interfaces are derived explicitly in
-the manuscript and cited companion notes.  The spectral-projector closure
-and periodic-chain determinant theorem are retained as separate checks,
-not as load-bearing inputs.  The included scripts verify finite arithmetic
-and fibrewise linear algebra; they do not verify the Hodge, parabolic, or
-deformation interfaces imported from Landesman--Litt.
+This is an internally reviewed written candidate proof relative to the
+published inputs cited above.  It remains unrefereed and has not received
+external specialist validation.  The endpoint estimates, genus-five branch
+arguments, finite-projective anchor analysis and propagation interfaces are
+included explicitly; their assembly is not an end-to-end Lean
+formalization.  The verification scripts check finite arithmetic and
+fibrewise linear algebra, not the imported Hodge, parabolic, arithmetic or
+deformation theorems.  No novelty or priority conclusion follows merely
+from these internal checks.
 
 \paragraph{Assistance disclosure.}
-OpenAI Codex (GPT-5.6) was used during proof search, drafting, and internal
+OpenAI Codex was used during proof search, drafting, and internal
 error checking, including exploration and testing of the
 Harder--Narasimhan branch eliminations, the normalizer boundary-cocycle
 argument, and the formal-propagation interfaces.  The author formulated the
@@ -2644,6 +2975,11 @@ J. Algebraic Geom. \textbf{6} (1997), 645--669.
 L.~Chen and N.~Salter,
 \emph{The Birman exact sequence does not virtually split},
 Math. Res. Lett. \textbf{28} (2021), 383--413.
+
+\bibitem{DeligneEDP}
+P.~Deligne,
+\emph{Equations differentielles a points singuliers reguliers},
+Lecture Notes in Mathematics \textbf{163}, Springer-Verlag, 1970.
 
 \bibitem{EarleKra}
 C.~J. Earle and I.~Kra,

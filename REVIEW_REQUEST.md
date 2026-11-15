@@ -26,30 +26,37 @@ A focused review of the following interfaces would be especially useful:
    `[x, y] = λ(x)y − λ(y)x` when the full extension boundary is
    injective? Does the displayed `sl₃` normalizer calculation
    then exclude every generically rank-three space of global sections? In
-   both genus-five applications, does `H⁰(C, E) = 0` give exactly the required
+   these genus-five applications, does `H⁰(C, E) = 0` give exactly the required
    injectivity of `H⁰(C, E/M) → H¹(C, M)`?
 2. **Degree-two extension naturality:** Section 11. In the
    `(S, q) = (2, 10)` branch, does the displayed morphism of extensions give
    `s_* e A = 0` with zero on the kernel line? Does the degree-two divisor
    sequence make `ker s_*` one-dimensional, leaving a generically rank-four
    trivial subbundle in the quotient normalizer?
-3. **Fixed part, boundary descent, and full finite cover:** Section 4 and the
-   fixed-part Hodge-section subsection of Section 10. Does the rank-one fixed
-   part give a global rank-zero Hodge line on
-   every connected finite-etale cover? In the dense `S = 0` branch, does the
-   point-pushing calculation kill the boundary summands and descend that line
-   to a finite cover of the unpointed moduli space before Chen--Salter is used?
-   Does generic degree-one effectivity then produce a section without
-   shrinking the base? Does the general-fibre remark justify every later
-   nonhyperelliptic, non-Weierstrass, and pointed nonspecial-divisor test?
-4. **Formal propagation:** Section 14. Does finite-cover adjoint vanishing
+3. **Actual coefficients and HN reductions:** Sections 3, 7--9, and 12. Are
+   finite-projective anchors covered, including repeated constituent copies
+   after a finite base cover? Do the actual evaluation-kernel construction
+   and generation prove an exhaustive branch list? Does the final high-HN
+   branch produce three actual normalizer sections under the stated
+   rank-two section bound?
+4. **Pointed fixed part and full finite cover:** Sections 4, 10, and 11. Do
+   the zero-weight `q = 9,10` arguments work directly with the pointed
+   logarithmic section? Does the real fixed part and regular algebraic
+   Gauss--Manin connection produce an algebraic Hodge line over the full
+   finite cover? Do saturation, semicontinuity, and base change give a
+   degree-one section before applying the marked-section theorem? Does the
+   weighted first-jet calculation account for variation of the line and
+   coincident marked points?
+5. **Formal propagation:** Section 14. Does finite-cover adjoint vanishing
    pass correctly to the dominant-etale Artin base for irreducible, reducible
-   nonscalar, and scalar residual systems, and do the cited downstream
-   Landesman--Litt arguments use no additional strict-rank hypothesis?
-5. **Optional separate reconstructions:** In the non-load-bearing `q = 9` and
-   canonical-Deligne sections, do the Pfaffian/spectral-projector and
-   periodic-chain no-pole arguments separately recover their former
-   endpoint contradictions?
+   nonscalar, and scalar residual systems, with constant determinant imposed
+   on the formal family? Does the final single extension by the canonical
+   socle follow from the actual cohomology subrepresentation, and do the
+   cited downstream arguments use no additional strict-rank hypothesis?
+
+The periodic-chain no-pole determinant argument in Section 13 is available
+for separate review. Its conditional four-section consequence is not used
+in the main three-section high-HN proof.
 
 The finite branch review should also use the explicit parabolic-stability
 bookkeeping in Section 2 when checking the genus-six and genus-five HN tables.
@@ -67,9 +74,11 @@ Run:
 make verify-math
 ```
 
-This replays the displayed genus-six and genus-five HN arithmetic and checks
-the `q = 9` fibrewise linear algebra. It also retains the former `q = 10`
-local jet calculation as a non-load-bearing diagnostic. Passing scripts do
+This checks the no-high-HN arithmetic and historical relaxed high-HN
+supersets, together with the historical `q = 9` spectral algebra and `q = 10`
+local jet diagnostic. It does not verify the current actual-kernel
+generation, strict high-HN pruning, or revised piecewise section bounds.
+The spectral and jet checks are non-load-bearing. Passing scripts also do
 not certify extension naturality, Hodge theory, parabolic geometry,
 saturation, moduli descent, or mapping-class-group propagation.
 

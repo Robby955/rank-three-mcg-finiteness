@@ -64,6 +64,23 @@ covered by their strict-range theorem, of ranks eight, six, and five.  The
 assistance disclosure now identifies the affected proof-search areas and the
 author's responsibility without publishing prompts or private process logs.
 
+The `0.1.7-candidate` review version integrates the revised genus-five
+argument. It explicitly includes finite-projective unitary anchors, replaces
+the earlier closed-descent route by a pointed zero-weight argument, and states
+the full-base Hodge-line and weighted local constructions. The high-HN
+elimination uses the sufficient three-section normalizer obstruction. The
+finite-index and representation-extension propagation now records the needed
+hypotheses. The obsolete optional q=9 spectral route is removed; the
+conditional determinant reconstruction remains separate. The target rank,
+genus range, punctures and `CANDIDATE` status are unchanged.
+
+The accompanying Lean addition proves the kernel formula for the actual
+scalar-divisor map H¹(L∨) → H¹(O_X), including empty, function-dimension-one
+and function-dimension-two cases. It does not formalize the complete
+representation theorem. This edition adds only that module to the previously
+published Lean package; the other candidate manuscripts and historical PDFs
+are unchanged.
+
 The standalone `0.1.0-candidate` square-endpoint note extracts the
 general-rank equality argument already recorded in the manuscript and expands
 its terminal duality and finite-image splitting steps. It is a separate
@@ -79,10 +96,11 @@ not as an established theorem. It does not make a genus-three claim.
 
 | Artifact | Pages | SHA-256 |
 |---|---:|---|
-| `manuscript/rank3_genus5_reader.tex` | -- | `2cc61289a02074c4bd42cdbe337ca5dca922bc83299ccf56ca485d6b65f2d6c3` |
+| `manuscript/rank3_genus5_reader.tex` | -- | `1a3ae6f8ad95ad991359a7275d050ca46db895a6eaf75dcd6987c8d706372d73` |
 | `output/pdf/rank3_genus5_reader-v0.1.4-candidate.pdf` | 35 | `9466b90ea13d51f7e3cb1203603c25170b4639ec2d41fc1b25224b7959191a25` |
 | `output/pdf/rank3_genus5_reader-v0.1.5-candidate.pdf` | 35 | `a51aa0ca10c138f186f24d72c8df1c62b507f7dce30558114c7ca71baf492faf` |
 | `output/pdf/rank3_genus5_reader-v0.1.6-candidate.pdf` | 35 | `2141f8c9c5a40577a39c338a29b964a67470efd82726e11e29a5f8179021c090` |
+| `output/pdf/rank3_genus5_reader-v0.1.7-candidate.pdf` | 40 | `88e95bfd61d12b477ac99f25c0b3333b1c58d2088f55cffb96de91de7a49dce4` |
 | `manuscript/rank3_genus4_extension.tex` | -- | `e6719763c5fa10f0912d87f19f11ea9f440d03d60822112a4682e0084eee9736` |
 | `output/pdf/rank3_genus4_extension.pdf` | 30 | `c9280e8f7e26c7c859101b3568199c5c1d0c872358d21153fa1520faa99788bc` |
 | `manuscript/general_rank_square_endpoint.tex` | -- | `868391dd70d39b7d3a78194cf46df4ef3c522bfb7102ca6cb7ffcaa428c84f04` |

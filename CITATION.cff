@@ -6,8 +6,8 @@ authors:
     given-names: Robert
 repository-code: "https://github.com/Robby955/rank-three-mcg-finiteness"
 url: "https://github.com/Robby955/rank-three-mcg-finiteness"
-version: "0.1.6-candidate"
-date-released: "2026-08-25"
+version: "0.1.7-candidate"
+date-released: "2026-11-14"
 license: CC-BY-4.0
 abstract: >-
   A new, unrefereed candidate proof that mapping-class-finite complex
@@ -27,6 +27,6 @@ preferred-citation:
   authors:
     - family-names: Sneiderman
       given-names: Robert
-  version: "0.1.6-candidate"
+  version: "0.1.7-candidate"
   year: 2026
   url: "https://github.com/Robby955/rank-three-mcg-finiteness"

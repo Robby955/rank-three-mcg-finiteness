@@ -14,16 +14,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEX = ROOT / "manuscript/rank3_genus5_reader.tex"
-PDF = ROOT / "output/pdf/rank3_genus5_reader-v0.1.6-candidate.pdf"
+PDF = ROOT / "output/pdf/rank3_genus5_reader-v0.1.7-candidate.pdf"
 LICENSE = ROOT / "LICENSE"
 CITATION = ROOT / "CITATION.cff"
 REVIEW_REQUEST = ROOT / "REVIEW_REQUEST.md"
-EXPECTED_PAGES = 35
-EXPECTED_SOURCE_DATE_EPOCH = "1787616000"
-EXPECTED_ISO_DATE = "2026-08-25T00:00:00Z"
+EXPECTED_PAGES = 40
+EXPECTED_SOURCE_DATE_EPOCH = "1794614400"
+EXPECTED_ISO_DATE = "2026-11-14T00:00:00Z"
 EXPECTED_HASHES = {
-    TEX: "2cc61289a02074c4bd42cdbe337ca5dca922bc83299ccf56ca485d6b65f2d6c3",
-    PDF: "2141f8c9c5a40577a39c338a29b964a67470efd82726e11e29a5f8179021c090",
+    TEX: "1a3ae6f8ad95ad991359a7275d050ca46db895a6eaf75dcd6987c8d706372d73",
+    PDF: "88e95bfd61d12b477ac99f25c0b3333b1c58d2088f55cffb96de91de7a49dce4",
 }
 
 
@@ -70,18 +70,13 @@ def pdf_text(pdf: Path, pdftotext: str) -> str:
     return " ".join(output.split())
 
 
-def verify_claim_boundaries() -> None:
-    source = TEX.read_text(encoding="utf-8")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    license_text = LICENSE.read_text(encoding="utf-8")
-    citation = CITATION.read_text(encoding="utf-8")
-    review_request = REVIEW_REQUEST.read_text(encoding="utf-8")
-    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    math_readme = (ROOT / "verification/math/README.md").read_text(encoding="utf-8")
+def verify_manuscript_claims(source: str) -> None:
+    # These are omission and claim-scope guards, not proof verification.
+    # Normalize prose wrapping; retain the exact mathematical expressions.
+    prose = " ".join(source.split())
     require(r"\author{Robert Sneiderman}" in source, "manuscript author is missing")
     require(
-        r"Version 0.1.6-candidate\\25 August 2026" in source,
+        r"Version 0.1.7-candidate\\14 November 2026" in source,
         "manuscript candidate version is missing",
     )
 
@@ -90,10 +85,10 @@ def verify_claim_boundaries() -> None:
         "manuscript candidate status is missing",
     )
     require(
-        "OpenAI Codex (GPT-5.6)" in source
-        and "rank-three projective-closure reduction" in source
-        and "responsible for all statements, proofs,\ncitations, and errors"
-        in source,
+        "OpenAI Codex was used during proof search, drafting, and internal error checking"
+        in prose
+        and "rank-three projective-closure reduction" in prose
+        and "responsible for all statements, proofs, citations, and errors" in prose,
         "concise assistance disclosure is missing",
     )
     require(
@@ -101,16 +96,20 @@ def verify_claim_boundaries() -> None:
         "main theorem boundary is not g >= 5",
     )
     require(
-        "No claim is\nmade in genus three or four" in source,
+        "No claim is made in genus three or four" in prose,
         "genus-three/four disclaimer is missing",
     )
     require(
-        "quotient normalizer has dimension one" in source,
-        "q=9 orbit classification is missing",
+        "normalizer of a nonzero element" in prose
+        and "dimension $1,2,3,$ or $4$ in the regular nonnilpotent, regular nilpotent,"
+        in prose
+        and "Extend scalars to an algebraic closure" in prose,
+        "split-field normalizer classification is missing",
     )
     require(
-        "remaining nonzero orbit types are the semisimple type $(2,1)$" in source,
-        "q=9 semisimple case is missing",
+        "In the semisimple $(2,1)$ case" in prose
+        and r"K_F\simeq\mathfrak{sl}_2(F),\qquad \lambda=0" in prose,
+        "normalizer semisimple case is missing",
     )
     require(
         r"\begin{proposition}[Normalizer boundary-cocycle obstruction]" in source
@@ -120,24 +119,40 @@ def verify_claim_boundaries() -> None:
         "normalizer boundary-cocycle proposition is missing",
     )
     require(
-        "This eliminates the\nzero-weight $q=9$ branch" in source
-        and "Hence the final high-HN branch is impossible" in source,
-        "normalizer boundary-cocycle applications are missing",
+        r"\label{eq:q9-large-kernel}" in source
+        and r"\Ocal_C^3\subset\ker" in source
+        and "These sections are generically independent because they lie in the actual trivial subbundle"
+        in prose,
+        "pointed q=9 normalizer application is missing",
     )
     require(
-        r"y\in\{9,10\}" in source
-        and r"q+y\ge20" in source
+        r"h^0(Q\otimes L)\le2" in source
+        and r"s_*\circ e\circ A_0=0" in source
+        and r"\dim W_0\ge3" in source
+        and "This contradiction eliminates the final high-HN family" in prose
+        and "The proof uses three sections, not four" in prose,
+        "high-HN section bound and boundary-naturality application are missing",
+    )
+    require(
+        r"\label{sec:rank8-g76}" in source
+        and r"40+h\le6r" in source
+        and r"32+h\le5r" in source
+        and r"T=A,\qquad \mu_{\min}(A)\ge0" in source
+        and r"(S,q)=(0,11),(0,12),(0,13),(0,14),(2,12)" in source
+        and r"(t,y)=(1,6),(1,7),(2,15)" in source
         and r"q+y\ge16" in source
-        and r"\text{allowed }q" in source,
-        "expanded genus-six/five HN tables are missing",
+        and r"\text{allowed }q" in source
+        and r"(S,q)=(0,9),(0,10),(2,10),(2,11),(3,11)" in source,
+        "actual-kernel generation or exhaustive genus-six/five HN lists are missing",
     )
     require(
-        r"s_*\circ e\circ A=0" in source
-        and r"\operatorname{rank}A\le1" in source
-        and "generically rank-four trivial subbundle" in source
-        and "without identifying the divisor of $L$ with $2p$" in source
+        r"\Omega:\Lambda^2G\longrightarrow L" in source
+        and "An isotropic subspace has dimension at most five at every point" in prose
+        and r"P\simeq J\oplus\Ocal_C^5" in source
+        and "At the zero of $t$ all coefficients vanish" in prose
+        and "six-dimensional fibre of $P$ is isotropic" in prose
         and "can be supported only at the sole" not in source,
-        "repaired q=10 normalizer-naturality proof is missing",
+        "pointwise q=10 alternating-form proof is missing",
     )
     require(
         r"\paragraph{Published propagation map.}" in source
@@ -150,20 +165,56 @@ def verify_claim_boundaries() -> None:
         r"\paragraph{Load-bearing dependency roadmap.}" in source
         and r"\label{rem:general-fibre}" in source
         and r"\label{rem:stability-bookkeeping}" in source
-        and r"\degp(P)=(y-8)+(S-\beta)<0" in source,
-        "v0.1.4 referee-proofing blocks are missing",
+        and r"\deg P=y-8t<0" in source,
+        "dependency roadmap or stability bookkeeping is missing",
     )
     require(
-        r"\cite[Proposition 4.2.2]{LLCan}" in source
-        and "real rank-one system" in source
-        and "two conjugate\nHodge types" in source,
-        "complex fixed-part rank-one route is missing",
+        r"\label{lem:fixedpart-rankzero}" in source
+        and r"\cite[Lemma 6.1.1]{LLCan}" in source
+        and "Neither vanishing of residue fixed parts nor descent to unpointed moduli is required"
+        in prose
+        and r"\label{lem:fixed-part-hodge}" in source
+        and r"\Ucal\oplus\overline{\Ucal}" in source
+        and r"\cite[Theorems 4.1.1 and 4.2.1]{LLCan}" in source
+        and r"\cite[II, Theorem 5.9]{DeligneEDP}" in source
+        and r"\label{prop:relative-hodge-line}" in source,
+        "pointed fixed-part and full-base algebraic Hodge-line routes are missing",
     )
     require(
         r"H^1(\Ocal_C)=0" not in source
-        and "The morphism-of-extensions identity\nsays that the composite" in source,
+        and "The morphism-of-extensions identity says that the composite" in prose,
         "universal-extension composite is misstated",
     )
+    require(
+        r"\label{lem:adjoint-small-invariants}" in source
+        and r"\label{lem:finite-projective-coefficients}" in source
+        and r"\label{prop:adjoint-fixed-part-vanishing}" in source
+        and r"\label{prop:finite-index-descent}" in source
+        and r"\label{lem:artin-devissage}" in source
+        and r"\label{lem:reducible-multiplicity}" in source
+        and r"\label{prop:formal-propagation}" in source
+        and r"Finally suppose $R=\chi^{\oplus3}$" in source
+        and r"\label{cor:rank3-formal-constancy}" in source
+        and "The determinant assumption belongs to this application and is essential" in prose,
+        "finite, reducible or scalar anchor propagation is missing",
+    )
+    require(
+        "Its four-section consequence below is conditional" in prose
+        and "does not invoke it" in prose,
+        "determinant appendix is no longer separated from the three-section proof",
+    )
+
+
+def verify_claim_boundaries() -> None:
+    source = TEX.read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
+    license_text = LICENSE.read_text(encoding="utf-8")
+    citation = CITATION.read_text(encoding="utf-8")
+    review_request = REVIEW_REQUEST.read_text(encoding="utf-8")
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    math_readme = (ROOT / "verification/math/README.md").read_text(encoding="utf-8")
+    verify_manuscript_claims(source)
     require(
         "status-candidate" in readme
         and "The manuscripts are unrefereed" in readme
@@ -180,9 +231,9 @@ def verify_claim_boundaries() -> None:
         and "https://arxiv.org/abs/2202.00039v3" in readme
         and "releases/tag/v0.1.5-candidate" in readme
         and "predates the Lean package" in readme
-        and "v0.1.6-candidate" in readme
+        and "v0.1.7-candidate" in readme
         and "Release tags preserve their original files" in readme
-        and "rank3_genus5_reader-v0.1.6-candidate.pdf" in readme
+        and "rank3_genus5_reader-v0.1.7-candidate.pdf" in readme
         and "rank3_genus4_extension.pdf" in readme,
         "README claim boundary is missing",
     )
@@ -199,10 +250,10 @@ def verify_claim_boundaries() -> None:
         "dual-license terms are incomplete",
     )
     require(
-        'version: "0.1.6-candidate"' in citation
+        'version: "0.1.7-candidate"' in citation
         and "family-names: Sneiderman" in citation
         and "given-names: Robert" in citation
-        and 'date-released: "2026-08-25"' in citation
+        and 'date-released: "2026-11-14"' in citation
         and not any(line.startswith("type:") for line in citation.splitlines()),
         "candidate citation metadata is incomplete",
     )

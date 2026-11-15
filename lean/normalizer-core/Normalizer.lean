@@ -141,3 +141,4 @@ import Normalizer.FiniteMapLaurent
 import Normalizer.FiniteMapH1
 import Normalizer.CurveMapExistence
 import Normalizer.CurveMapSingular
+import Normalizer.ScalarDivisorCohomology

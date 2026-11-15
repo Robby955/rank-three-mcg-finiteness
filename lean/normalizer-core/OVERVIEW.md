@@ -64,6 +64,8 @@ flowchart TD
   T --> V
   Q --> W[Restricted-line and cokernel section dimensions: proved]
   S --> Y[Actual cohomology scalars and linear connecting map: proved]
+  R --> SD[Actual dual-evaluation H1 kernel dimension: proved]
+  Q --> SD
   W --> V[Finite H1 kernel and exact H0 dimension balance: proved]
   V --> AF[Actual affine H1 vanishing: proved]
   AF --> AO[Actual geometric affine-open H1 with scalar comparison: proved]
@@ -117,6 +119,7 @@ completed Lean composition. The following module groups supply the pieces:
 | `ProperLineSectionsFinite` | Genuine pointwise line charts on a proper integral curve over an algebraically closed field give finite-dimensional sections and actual H⁰, without assuming a nonzero section or H¹ finiteness. |
 | `OverAbelianExtension`, `OverSheafCohomology` | Constructed exact adjoints give the natural additive comparison of actual cohomology-presheaf evaluation with actual slice-site cohomology, with degree-zero generator evaluation. |
 | `SectionCohomologyDimension` | Actual finite H¹ kernel, equivalence of H¹ finiteness, and exact H⁰/kernel dimension balance without either absolute H¹ finiteness assumption. |
+| `ScalarDivisorCohomology` | Actual dual-evaluation H¹ kernel formula; function-dimension-one injectivity, function-dimension-two kernel dimension, and separate empty-zero-scheme injectivity. The line-degree comparison and actual normalizer-extension application remain separate. |
 | `AffinePrincipalLocalization`, `AffineCechOne` | Actual principal-open restriction is module localization; every degree-one cocycle on a finite principal cover is a coboundary by two denominator clearings. |
 | `AffineSheafLifting`, `AffineH1Vanishing` | Arbitrary abelian-sheaf extensions with a localizing kernel are surjective on global sections. The canonical injective presentation gives actual H¹(Spec R, tilde M) = 0 for all rings and modules, and the quasicoherent-sheaf corollary. |
 | `SheafCohomologyTerminal` | Natural general-site H' at a terminal object versus actual H comparison, with degree-zero identity-generator evaluation. |
@@ -139,7 +142,10 @@ completed Lean composition. The following module groups supply the pieces:
    gluing theorem provides a route once the geometric inputs are supplied.
    The alternative general injective-boundary route requires the actual
    connecting map and its Čech comparison. These are different routes;
-   neither may assume its desired bracket identity.
+   neither may assume its desired bracket identity. The scalar-divisor
+   H¹ map now has its exact kernel dimension from the actual short exact
+   sequence. This does not construct the normalizer extension or identify
+   its naturality square with that scalar sequence.
 4. **Required generic section subspace.** Actual generic evaluation,
    scalar extension, bracket/character compatibility and exhaustive
    algebraic reduction are proved. Dimension preservation is proved given

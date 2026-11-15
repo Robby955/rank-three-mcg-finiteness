@@ -1,23 +1,26 @@
 # Supplementary notes on proof interfaces
 
-Snapshot: 10 August 2026.
+Snapshot: 14 November 2026, v0.1.7-candidate.
 
 ## Scope
 
-This note expands three interfaces that merit specialist scrutiny:
+This note expands the following interfaces that merit specialist scrutiny:
 
 1. the normalizer boundary cocycle directly excludes a generically
    rank-three trivial subbundle once the full extension boundary is injective;
 2. the fixed-part argument produces a global rank-zero Hodge line on every
    connected finite-etale cover where the coefficient is defined;
-3. finite-cover adjoint vanishing propagates to the dominant-etale Artin base
+3. actual adjoint constituents cover finite as well as infinite projective
+   images, including repeated copies after a finite base cover;
+4. finite-cover adjoint vanishing propagates to the dominant-etale Artin base
    after treating irreducible, reducible nonscalar, and scalar residual types
    separately.
 
 The coparabolic convention remains part of the HN input. The canonical
-adjoint Deligne lattice, no-pole determinant character, and `q = 9`
-spectral-projector route are included as separate reconstructions rather than
-dependencies of the main elimination. These notes record the proposed
+adjoint Deligne lattice and no-pole determinant character are included as a
+separate reconstruction rather than a dependency of the main elimination.
+The old `q = 9` spectral route is not part of the current manuscript.
+These notes record the proposed
 deductions and their exact published inputs; they do not constitute
 independent referee acceptance. The genus-at-least-five theorem remains
 `CANDIDATE`.
@@ -26,13 +29,18 @@ Primary sources checked:
 
 - Landesman--Litt, [*Canonical representations of surface
   groups*](https://annals.math.princeton.edu/2024/199-2/p06), especially
-  Proposition 4.2.2, Theorems 4.1.1 and 5.1.6, Lemma 6.1.1, Theorem 1.7.1,
+  Proposition 4.2.2, Theorems 4.1.1, 4.2.1, and 5.1.6, Lemma 6.1.1, Theorem 1.7.1,
   and Sections 8.2--8.7;
 - Landesman--Litt, [*Geometric local systems on very general curves and
   isomonodromy*](https://doi.org/10.1090/jams/1038)
   ([arXiv:2202.00039v3](https://arxiv.org/abs/2202.00039v3)), especially the
   definitions of parabolic duality and coparabolic bundles and Proposition
-  6.3.6.
+  6.3.6;
+- Deligne, *Équations différentielles à points singuliers réguliers*,
+  II, Theorems 5.9 and 7.9, for regular Riemann--Hilbert and Gauss--Manin
+  regularity;
+- Earle--Kra, *On sections of some holomorphic families of closed Riemann
+  surfaces*, for the marked sections of the full pointed Teichmüller family.
 
 ## 1. Normalizer boundary cocycle
 
@@ -85,14 +93,16 @@ The two application hypotheses are explicit. The trivial subbundle must have
 generic rank at least three; three abstract sections are not enough. The
 boundary must be the full boundary for `0 → M → E → G → 0`; injectivity
 only on the original universal-extension subspace is not enough. In the
-closed `q = 9` branch, stability gives `H⁰(C,E) = 0`. In the punctured high-HN
+pointed zero-weight `q = 9` branch, stability gives `H⁰(C,E) = 0`. In the punctured high-HN
 branch, parabolic stability gives the same vanishing. Thus the full boundary
 is injective in both cases, and their displayed trivial subbundles of ranks at
 least three give the contradiction directly.
 
-Audit result: the Cech identity, the two normalizer calculations, and both
-application hypotheses pass. No no-pole determinant or spectral projector is
-used in these eliminations.
+Internal review found the Cech identity, the two normalizer calculations,
+and both application hypotheses consistent. The final high-HN argument uses
+the sufficient rank-two section bound of two to produce three actual
+normalizer sections; it does not require the former four-section premise.
+No no-pole determinant or spectral projector is used in these eliminations.
 
 ### Degree-two application in `(S, q) = (2, 10)`
 
@@ -126,102 +136,105 @@ and at least four independent constant sections lie in `N_E(M)/M`. The full
 boundary is injective because `H0(E) = 0`, so the normalizer obstruction
 above eliminates the branch with one dimension to spare.
 
-Audit result: this replacement uses neither `L = O(2p)` nor the former local
+This replacement uses neither `L = O(2p)` nor the former local
 jet matrices. The finite jet checker is retained only as a local diagnostic.
+
+The Lean scalar-divisor bridge now proves the actual cohomology kernel
+formula from `0 -> L⁻¹ -> O -> O_Z -> 0`. Its dimension-two consequence
+is the kernel bound above once the geometric length is supplied. Identifying
+that length with the degree of `L`, and instantiating the complete sheaf
+extension argument, are not yet formalized.
 
 ## 2. Fixed part and the full-cover Hodge line
 
-Let a nonzero fixed vector span the trivial irreducible rank-one local system
-`𝕃` inside `R¹π_*^∘𝕌`. Proposition 4.2.2 supplies a constant Hodge
-structure `Q` and a morphism of variations
+The pointwise rank-zero calculation and the global weighted construction
+serve different purposes. Lemma 6.1.1 supplies a logarithmic rank-zero
+Hodge vector on a general pointed fibre. The zero-weight `q = 9,10`
+arguments use that vector directly, with the actual adjoint bracket and
+trace pairing. A nonhyperelliptic fibre is chosen before analyzing these
+branches. No residue vanishing or descent to unpointed moduli is required.
+
+The weighted branches need a line over the full base. For a nonzero fixed
+part of `R¹π_*^∘𝕌`, apply the fixed-part theorem to the real variation
+associated to `𝕌 ⊕ conjugate(𝕌)`. Its fixed mixed Hodge structure has
+types `(1,0)`, `(0,1)`, and `(1,1)`. Conjugacy and strictness give a
+nonzero `F¹` vector, and one of its two projections is nonzero. After
+choosing that coefficient, it gives a horizontal section in `F¹` on the
+whole base, nonzero at every point.
+
+The base need not be proper. Algebraicity therefore comes from regular
+Gauss--Manin and the full faithfulness of regular Riemann--Hilbert
+(Deligne II, Theorems 7.9 and 5.9), not from GAGA on the base. The Hodge
+filtration is algebraic, so the horizontal algebraic section factors through
+`F¹`. Logarithmic degeneration and `H⁰(𝓔_b)=0` identify
 
 ```text
-Q ⊗ 𝕃̃ → R¹π_*^∘𝕌̃.
+F¹ = π_*(𝓔 ⊗ ω_π(D)).
 ```
 
-The proof of Lemma 6.1.1 has two Hodge-type cases. For the real rank-one
-trivial system, the case supported in both types `(1,0)` and `(0,1)` is
-impossible. After conjugating the coefficient if necessary, a nonzero
-one-dimensional Hodge component of `Q` therefore gives a global constant line
-inside `F¹`. Its second fundamental form vanishes identically. This is
-stronger than choosing a favourable vector on one fibre.
+Adjunction gives an algebraic map `ω_π(D)⁻¹ -> 𝓔` on the full compact
+family. Theorem 5.1.6 and the etale classifying map turn horizontality into
+zero multiplication on each fibre. Global coefficient unitarity follows
+from the actual constituent decomposition, finite determinant, and
+irreducible unitary fibre restriction; for finite total image it is immediate.
+These hypotheses persist under every further connected finite-etale cover.
 
-Theorem 4.1.1 and Hodge--de Rham degeneration identify the Hodge filtration
-with the relative logarithmic de Rham term. On the finite-etale moduli cover,
-the Kodaira--Spencer map, equivalently the cotangent map `c_b^*` in Theorem
-5.1.6, is an isomorphism. The factorization in that theorem therefore turns
-zero second fundamental form into zero multiplication map. The resulting
-adjoint map
+On the regular total space, take the double dual of the saturated rank-one
+image. This is an invertible sheaf `𝓜` injecting into `𝓔`. Its difference
+from the saturated image is supported in codimension at least two and misses
+the generic curve, so the fibre degree is constant. For the weighted
+application the line `𝓙 = det(𝓔) ⊗ 𝓜⁻¹` is generically effective of
+degree one. Upper semicontinuity gives effectivity on every fibre; on a
+positive-genus curve its space of sections has dimension one. Cohomology and
+base change then give an evaluation divisor finite flat of degree one over
+the full base, hence a section. This construction precedes restriction to
+the open HN branch locus.
 
-```text
-π^*𝓗 ⊗ ω_π(D)⁻¹ → 𝓔
-```
+Pullback to the full pointed Teichmüller family permits the Earle--Kra
+classification: the section is a marked section `r`. In the weighted
+branches this gives the required fibrewise divisor identity, including
+`L = O(2p+r)`. The simultaneous good locus includes `r=p`. The subsequent
+first-jet argument accounts for variation of the line rather than freezing
+its representative. The existence of a pointed section alone is never
+treated as a contradiction.
 
-is fibrewise nonzero and has multiplication rank zero on every fibre.
-For the rank `8`, `6`, and `5` coefficients used in the new cases, the
-projective-closure decomposition makes the coefficient globally defined after
-a finite-etale cover; finite determinant and irreducible unitary fibral
-monodromy make it unitary on the total family. The argument is unchanged after
-every further connected finite-etale cover.
+Dependency boundary: this construction uses the stated regular algebraic
+Hodge and full-base hypotheses. It replaces the former dense point-pushing
+descent argument and applies to actual irreducible adjoints with finite as
+well as infinite projective image.
 
-On the regular total space, double dualizing the saturated rank-one image
-produces an invertible sheaf. The double-dual correction is supported in
-codimension at least two and therefore misses the generic curve. Relative
-degree is constant. If the inverse line has generic degree one and is
-effective generically, upper semicontinuity, cohomology and base change, and
-the evaluation divisor produce a finite flat degree-one divisor over the full
-base, hence a section. No shrink to a generic open is used.
+### Actual coefficient coverage, including finite anchors
 
-For a pointed universal curve, the existence of a section is not by itself a
-contradiction: the marked points give tautological sections. The use of
-Chen--Salter therefore requires moving the fixed part and its Hodge line to a
-closed universal family before constructing the degree-one section. The
-manuscript's boundary-descent lemma verifies this only when `S = 0` and the
-projective image is Zariski dense in `PGL₃`; this audit does not
-assert a general pointed-section exclusion for any other branch.
+Infinite projective image gives the closure types listed in Section 3:
+the dense rank-eight adjoint, the orthogonal `5+3` decomposition, or
+the two monomial alternatives. Finite projective image needs a separate
+argument because it can occur as a unitary anchor in formal propagation.
 
-The exact mechanism is the relative residue sequence
+An invariant line in `sl(V)` is spanned by an invertible character
+intertwiner. Its character has order three, giving three permuted eigenlines.
+An invariant plane either brackets to an invariant line or generates,
+together with the identity, a commutative algebra. Its nilpotent radical
+annihilates a nonzero invariant subspace, hence all of irreducible `V`.
+The algebra is therefore `C³`, again giving three permuted lines. Thus a
+nonmonomial adjoint has constituent dimensions `8`, `5+3`, or `4+4`.
 
-```text
-0 → R¹π̄_*𝕌 → R¹π_*^∘𝕌 → ⊕ᵢ s_i^*𝕌(−1) → R²π̄_*𝕌.
-```
+For finite fibre projective image `H`, its projective centralizer has zero
+Lie algebra by Schur's lemma and is finite; its normalizer is finite because
+the quotient embeds in `Aut(H)`. The total projective image lies in that
+normalizer. A chosen constituent decomposition has a finite orbit, and its
+stabilizer contains the fibre image. A finite base cover therefore fixes
+each chosen summand, even two isomorphic rank-four copies. The same argument
+fixes a chosen monomial line system and its diagonal/off-diagonal split.
 
-For the `i`th Birman point-pushing subgroup, a direct diagonal/filling
-calculation shows that the canonical projective globalization acts on
-`s_i^*𝕌` by `Ad(ρ̄(ev_i(α)))`. After filling, the
-point-push is the corresponding inner automorphism, and the proof of
-Landesman--Litt Lemma 2.2.2 identifies its unique projective intertwiner.
-This calculation is not attributed to the geometric existence statement in
-Lemma 2.2.3. Its intersection with the finite-cover subgroup evaluates to a
-finite-index subgroup of the filled surface group.
-Zariski density in connected `PGL₃` is unchanged after finite
-index, so the adjoint boundary term has no fixed vectors. The fixed part is
-therefore in closed cohomology. The forgotten point-pushing kernel acts there
-by inner automorphisms with coefficient conjugation and hence trivially on
-group cohomology, so the fixed vector factors through a finite-index subgroup
-of `Mod_g`. No linear filling is assumed: density makes the
-centralizer of the closed projective representation in `PGL₃`
-trivial, so the uniqueness argument constructing the canonical projective
-globalization works directly in `PGL₃`. After passage to a common
-finite cover, the unique projective intertwiners in the proof of
-Landesman--Litt Lemma 2.2.2 identify its pullback with the pointed
-globalization. Lemma 2.1.5 makes the fibre group normal. The closed adjoint
-has trivial determinant and irreducible unitary fibral restriction, so Lemma
-2.4.1 makes it unitary on the total space. Apply Theorem 4.1.1 to
-`𝕌 ⊕ 𝕌∨`, which has its natural real structure, and then take the
-`𝕌`-summand; this avoids assuming an unstated compact
-real form for the total globalization. Applying the theorem once more with
-empty boundary identifies the closed `F¹` term with ordinary holomorphic
-one-forms. With trivial puncture monodromy, closed cohomology is the
-weight-one term, and strictness gives
-`F¹_open ∩ W₁ = F¹_closed`. This comparison is what
-transports the variation of mixed Hodge structure and its Hodge filtration;
-flat factorization alone would not suffice.
-
-Dependency boundary: the fixed-part and closure construction uses the cited
-Landesman--Litt fixed-part and period-map theorems. Its contradiction with
-Chen--Salter additionally depends on the stated `S = 0` dense-adjoint boundary
-descent in pointed applications.
+The geometric rank-eight arguments require an actual irreducible adjoint,
+not projective density: its stable canonical bundle, bracket, trace pairing,
+and puncture weights are available in both cases. Rank eight is covered by
+the published strict range for `g ≥ 9`, the endpoint for `g=8`, and the
+geometric arguments for `g=5,6,7`. The irreducible monomial rank-six case uses
+the published range for `g ≥ 7`, the endpoint for `g=6`, and the first
+super-endpoint at `g=5`. Rank five uses the endpoint at genus five; smaller
+constituents are in the published range. Repeated copies do not introduce
+uncontrolled base multiplicity after the specified cover.
 
 ## 3. Coparabolic and canonical Deligne lattices
 
@@ -309,16 +322,18 @@ reconstruction, not a dependency of the main proof.
 
 For an irreducible residual representation, pull a dominant-etale linear
 globalization back to the finite-etale projective-globalization cover.
-Schur's lemma identifies its adjoint with the pullback of the canonical
-projective adjoint. The image of the pullback fundamental group in the
+Exact linear intertwiners, unique up to scalars by Schur's lemma, identify
+its adjoint with the pullback of the canonical projective adjoint. This
+does not assume uniqueness of arbitrary projective intertwiners. The image
+of the pullback fundamental group in the
 finite-cover fundamental group has finite index. A hypothetical invariant on
 the dominant-etale base would therefore become an invariant on a further
 connected finite-etale cover, contradicting the assumed vanishing there.
 
 For a free Artin coefficient with irreducible residual fibre, Schur gives
-`R⁰π_* ad R = 0`. Induction over a small extension
+`R⁰π_*^∘ ad R = 0`. Induction over a small extension
 `0 → I → A → A′ → 0` and the long exact sequence then propagates both
-`R⁰` vanishing and global `R¹` fixed-part vanishing.
+`R⁰` vanishing and global `R¹` fixed-part vanishing for the punctured family.
 
 For a reducible nonscalar unitary residual fibre, the Landesman--Litt
 fibral-unitary decomposition gives summands `U_i ⊗ π⁎W_i`. Passing to
@@ -336,18 +351,36 @@ rank-three residual table gives
 ```
 
 whereas the published fixed-part lower bounds at genus five are respectively
-`8`, `6`, and `4`.
+`8`, `6`, and `4`. In particular, when `R = χ ⊕ χ ⊕ ψ` and
+`χψ⁻¹` has order two, the adjoint is `1⁴ ⊕ (χψ⁻¹)⁴`, consistent with
+the rank-one multiplicity bound of four.
 
-For a scalar residual fibre, the adjoint has eight copies of the trivial
-fibral coefficient. Any unitary base-line twist can be removed without
-changing ranks. Multiplication by a nonzero logarithmic one-form is injective
+For a scalar residual fibre, the actual adjoint over the Artin algebra is
+trivial on the fibre, so it factors through a free base coefficient of rank
+eight. Its first nonzero graded piece would give a cohomology subsystem of
+rank at most eight. Multiplication by a nonzero logarithmic one-form is injective
 on `H⁰(ω_C)`, so Lemma 6.1.1 gives the sharper lower bound `2g` for a
 nonzero fixed sub-local system. This excludes rank at most eight when
 `g ≥ 5`.
 
-These three cases provide exactly the Artin vanishing substituted into Lemma
-8.5.1. The source audit in [PIPELINE_AUDIT.md](PIPELINE_AUDIT.md) records the
-remaining rigidity, integrality, isomonodromy, constancy, and socle steps.
+These three cases provide the Artin vanishing substituted into Lemma 8.5.1.
+The subsequent formal family has constant determinant, so adjoint rigidity
+controls the relevant deformations. The unitary anchors include finite
+projective image. The cited arithmetic and PVHS arguments then give the
+semisimple conclusion.
+
+For a nonsemisimple rank-three representation, take its canonical socle
+once. The socle and quotient have smaller rank and are MCG-finite, so the
+published strict theorem gives finite image for both; in particular the
+quotient is semisimple. A nonzero component of the characteristic extension gives an actual
+cohomology subrepresentation, via the dual of a quotient, of dimension at
+most two. For a coefficient of rank at most two the published lower bound
+is at least six in genus five, a contradiction. Thus no further
+uncontrolled induction on extension data is needed.
+
+The source audit in [PIPELINE_AUDIT.md](PIPELINE_AUDIT.md) records the
+rigidity, integrality, isomonodromy, constancy, and characteristic-extension
+steps.
 
 Dependency boundary: this interface uses the named Landesman--Litt
 decomposition, fixed-part, deformation, and socle results.
@@ -356,8 +389,10 @@ decomposition, fixed-part, deformation, and socle results.
 
 These notes isolate the specialist-review boundary in genus five. They do not
 provide independent verification of the assembled theorem. The deterministic
-verifiers under [`verification/math`](verification/math) check only the finite
-HN arithmetic and `q = 9` fibre algebra.
+verifiers under [`verification/math`](verification/math) check the no-high-HN
+arithmetic, historical relaxed high-HN supersets, and historical `q = 9`
+fibre algebra. They do not verify actual-kernel generation, strict high-HN
+pruning, or the global geometric constructions.
 
 These genus-five notes do not establish a lower-genus theorem. The separate
 genus-four candidate manuscript uses additional no-high, high-HN,

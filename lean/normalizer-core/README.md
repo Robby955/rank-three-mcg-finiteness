@@ -2,7 +2,7 @@
 
 Lean 4 proofs of a dimension obstruction for line normalizers in $\mathfrak{sl}_3$, and
 algebraic geometry used in its proposed application to surface-group
-representations. The package contains 875 named theorems and 84 examples.
+representations. The package contains 886 named theorems and 84 examples.
 
 ## Normalizer obstruction
 
@@ -63,10 +63,30 @@ vanishing of positive-degree cohomology of the section cokernel.
 [Construction details](DEGREE_NONVANISHING_GAP.md) ·
 [Complete declaration correspondence](CORRESPONDENCE.md).
 
+## Scalar-divisor cohomology
+
+For a nonzero section of a line bundle $L$ on a proper integral curve over
+an algebraically closed field, let $D$ be its actual zero scheme. The scalar
+sequence $0\to L^\vee\to\mathcal O_X\to i_*\mathcal O_D\to0$ gives
+
+$$
+\dim\ker\bigl(H^1(L^\vee)\to H^1(\mathcal O_X)\bigr)+1
+=\dim\Gamma(D,\mathcal O_D)
+$$
+
+when $D$ is nonempty. Function dimension one gives injectivity; dimension
+two gives kernel dimension one, including nonreduced zero schemes. Empty
+$D$ gives injectivity separately. These statements use the specified
+dual-evaluation map and do not assume finiteness of either entire $H^1$
+space. The degree-to-length identification and the application to the
+normalizer extension remain separate.
+[`properCurve_sectionScalarH1_kernel_finrank`](Normalizer/ScalarDivisorCohomology.lean#L221).
+
 ## Remaining application
 
-The determinant degree/nonvanishing implication and the complete geometric
-bound $h^0(E/M)\le4$ remain unformalized. The unrestricted singular-curve case
+The determinant degree/nonvanishing implication, the actual normalizer
+extension and its naturality square, and the complete geometric section
+bounds remain unformalized. The unrestricted singular-curve case
 still requires a construction yielding $H^1$ finiteness. Higher curve vanishing
 and the Euler-characteristic comparison with line-bundle degree are also
 unfinished.
@@ -90,9 +110,11 @@ python3 scripts/check_correspondence.py
 The package pins Lean `4.34.0-rc2` and mathlib commit
 `7974e751bece493b6ff508039423ca9fa2452fa8`. The verifier builds the library
 and examples, generates `AxiomAudit.lean`, and checks every named declaration.
-All 1,230 declarations pass; the only axioms used are `propext`,
+All 1,243 declarations pass; the only axioms used are `propext`,
 `Classical.choice`, and `Quot.sound`. There are no proof placeholders or
-custom axioms. [Successful public build](https://github.com/Robby955/rank-three-mcg-finiteness/actions/runs/34649596032).
+custom axioms. [The preceding public build](https://github.com/Robby955/rank-three-mcg-finiteness/actions/runs/34732143411)
+covers the September snapshot. Local verification of this update is recorded
+below; hosted verification of the new source remains pending.
 
 Build logs, axiom output and source hashes are written to `receipts/`.
 Check the distribution with `sha256sum -c SHA256SUMS` on Linux or

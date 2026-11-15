@@ -1,10 +1,11 @@
 # Public manuscript-to-Lean correspondence
 
 All declaration names have the prefix `Normalizer.`. This table covers all
-855 named theorems and 355 named constructions;
-all 1210 declarations are included in `AxiomAudit.lean`.
+886 named theorems and 357 named constructions;
+all 1243 declarations are included in `AxiomAudit.lean`.
 
-The source is the public repository at commit
+The historical manuscript labels P, A, E1 and E2 below refer to the public
+repository at commit
 `12f81e2852e0a8e71f16777d9eb9c7bc8916e6df`:
 
 - **P**: [genus-five manuscript](https://github.com/Robby955/rank-three-mcg-finiteness/blob/12f81e2852e0a8e71f16777d9eb9c7bc8916e6df/manuscript/rank3_genus5_reader.tex#L915-L1036), proposition `prop:normalizer-boundary`, lines 915–1036. Line numbers elsewhere prefixed P refer to the same file.
@@ -26,7 +27,11 @@ The complete section-bound and representation application remain unformalized.
 The [overview](OVERVIEW.md) records the current geometric gaps; no finite
 arithmetic script serves as a proof in this package.
 
-Source SHA-256 values:
+These historical line references remain pinned when the current manuscript
+is revised. The scalar-divisor addition is identified separately at the end
+of this file; its exact hypotheses are in the linked Lean declarations.
+
+Historical source SHA-256 values:
 
 ```text
 2cc61289a02074c4bd42cdbe337ca5dca922bc83299ccf56ca485d6b65f2d6c3  manuscript/rank3_genus5_reader.tex
@@ -2256,3 +2261,26 @@ Supporting cohomology construction for P 1434–1443. The Euler/degree implicati
 | Finite-map existence supporting P 1434–1443 | [`properCurve_exists_finite_projectiveLine_of_normalOutsideAffine`](Normalizer/CurveMapSingular.lean#L38) | theorem | A proper integral curve admits a finite projective-line map if an actual nontrivial affine open contains all its nonnormal points. The map, its extension across the complementary points, and nonconstancy are derived. |
 | Finite-map existence supporting P 1434–1443 | [`properCurve_exists_finite_projectiveLine_of_normalAwayPoint`](Normalizer/CurveMapSingular.lean#L64) | theorem | A proper integral curve normal away from one specified point has an actual finite projective-line map. No normality at that point or affine neighborhood containing it is assumed. |
 | Finite-map existence supporting P 1434–1443 | [`properCurve_unit_H1_finite_of_normalAwayPoint`](Normalizer/CurveMapSingular.lean#L88) | theorem | Actual structure-sheaf H1 finiteness when the proper integral curve is normal away from one point. The exceptional point may be singular. |
+
+## ScalarDivisorCohomology
+
+This module supports the scalar-divisor step in the genus-five manuscript's
+degree-one and degree-two extension arguments. The historical line references
+above do not describe this addition. The complete genus-five application
+remains unformalized.
+
+| Source / mathematical role | Lean declaration | Kind | Exact coverage |
+|---|---|---|---|
+| Scalar-divisor cohomology support | [`schemeSectionScalarAbelianComplex_shortExact`](Normalizer/ScalarDivisorCohomology.lean#L41) | theorem | The actual dual-evaluation and structure-quotient sequence remains short exact after forgetting module structure. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarCohomologyδLinear`](Normalizer/ScalarDivisorCohomology.lean#L48) | def | Constructs the actual Ext-class connecting map with the structure-field scalar actions. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH1_ker_eq_rangeδ`](Normalizer/ScalarDivisorCohomology.lean#L72) | theorem | The actual dual-evaluation H¹ kernel is the range of that connecting map. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarδ_ker_eq_range`](Normalizer/ScalarDivisorCohomology.lean#L95) | theorem | The connecting-map kernel is the range of the actual restriction on H⁰. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH0FunctionsEquiv`](Normalizer/ScalarDivisorCohomology.lean#L120) | def | Identifies H⁰ of the pushed-forward structure sheaf with actual functions on D, linearly for the structural scalar actions. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH0FunctionsEquiv_map`](Normalizer/ScalarDivisorCohomology.lean#L133) | theorem | The comparison carries the actual quotient map to restriction of actual global functions. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH1_injective_of_empty`](Normalizer/ScalarDivisorCohomology.lean#L148) | theorem | An empty actual zero scheme makes the dual-evaluation H¹ map injective; no properness or H¹ finiteness is needed. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH0_finite`](Normalizer/ScalarDivisorCohomology.lean#L171) | theorem | The proper integral curve and nonzero section produce finite-dimensional H⁰ of the actual zero-scheme structure sheaf. |
+| Scalar-divisor cohomology support | [`schemeSectionScalarH1_kernel_finite`](Normalizer/ScalarDivisorCohomology.lean#L183) | theorem | Derives finiteness of the actual dual-evaluation H¹ kernel without assuming either entire H¹ space finite. |
+| Scalar-divisor cohomology support | [`properCurve_sectionScalarH0_injective`](Normalizer/ScalarDivisorCohomology.lean#L198) | theorem | Over an algebraically closed field, proper integral constants restrict injectively to the specified nonempty zero scheme. |
+| Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_kernel_finrank`](Normalizer/ScalarDivisorCohomology.lean#L221) | theorem | For nonempty D, proves dim ker[H¹(L∨)→H¹(O_X)] + 1 = dim Γ(D,O_D); no degree-length comparison is supplied. |
+| Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_injective_of_length_one`](Normalizer/ScalarDivisorCohomology.lean#L244) | theorem | Function dimension one makes the actual dual-evaluation H¹ map injective. |
+| Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_kernel_finrank_of_length_two`](Normalizer/ScalarDivisorCohomology.lean#L260) | theorem | Function dimension two gives exact kernel dimension one, without requiring D reduced. |

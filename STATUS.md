@@ -1,6 +1,6 @@
 # Status
 
-Snapshot: 19 August 2026.
+Snapshot: 14 November 2026, v0.1.7-candidate.
 
 Status vocabulary in this repository:
 
@@ -20,7 +20,7 @@ Status vocabulary in this repository:
 | Finite image for MCG-finite rank `r` when `r < √(g + 1)` | `PUBLISHED` | Landesman--Litt, Theorem 1.2.1 |
 | Finite image for MCG-finite rank `r` when `r² ≤ g + 1` | `CANDIDATE` | The new equality case `r² = g + 1` is a complete unrefereed standalone note |
 | Proposed sharper range `g ≥ r² − 4` | `OPEN` | No proof or counterexample is claimed here |
-| Rank-three finite image for `g ≥ 5`, all `n ≥ 0` | `CANDIDATE` | Complete unrefereed manuscript |
+| Rank-three finite image for `g ≥ 5`, all `n ≥ 0` | `CANDIDATE` | Assembled, internally reviewed written argument; external specialist review and end-to-end Lean proof remain outstanding |
 | Rank-three finite image for `g = 4`, all `n ≥ 0` | `CANDIDATE` | Separate unrefereed manuscript, conditional on its explicitly listed interfaces B1--B5 |
 | Rank-three finite image for `g = 3` | `OPEN` | No theorem or counterexample is claimed; explicit residual walls remain |
 
@@ -50,40 +50,48 @@ not an established result. Genus three remains `OPEN`.
 The current manuscript explicitly addresses the following proof interfaces:
 
 - a compact load-bearing dependency roadmap that separates the main proof
-  from the two independent reconstructions;
+  from the independent canonical-Deligne determinant reconstruction;
+- infinite and finite projective-image cases, including individual copies of
+  repeated adjoint constituents after a finite base cover;
 - the legitimacy of testing generic branches on the required open loci in
   moduli;
 - the ordinary-degree and induced-weight bookkeeping at each punctured
   stability contradiction;
-- the normalizer boundary-cocycle identity and its direct application to all
-  `q = 9` cases, the repaired `(S, q) = (2, 10)` branch, and the final
-  high-HN branch;
+- the generation of the actual evaluation kernel and the exhaustive no-high
+  and high-HN branch reductions;
+- the normalizer boundary-cocycle identity and its application to the pointed
+  zero-weight `q = 9` case, the weighted `(S, q) = (2, 10)` branch, and the
+  three-section final high-HN branch;
 - the explicit morphism-of-extensions square in `(S, q) = (2, 10)`, which
   bounds the effective degree-two self-block by rank one and produces four
   independent quotient-normalizer sections without identifying its divisor
   with the marked point;
-- the residue and point-pushing descent that moves the dense `S = 0` fixed part
-  from a pointed family to a finite cover of the unpointed moduli space;
-- the full `q = 9`, `h = 2` Pfaffian, determinant, and spectral-projector
-  reconstruction, retained as an independent second argument;
-- the complex rank-one fixed-part route through the cited
-  Landesman--Litt interfaces;
-- saturation and generic effectivity on the full finite-etale cover;
+- the pointed logarithmic treatment of both zero-weight branches `q = 9,10`,
+  without descent to unpointed moduli;
+- the global Hodge line via the real fixed part, regular algebraic
+  Gauss--Manin connection, and regular Riemann--Hilbert correspondence;
+- saturation and degree-one effectivity on the full finite-etale cover,
+  followed by the marked-section theorem and the weighted first-jet argument;
 - the periodic-chain determinant calculation, canonical generic determinant
   character, and local-global kernel identity, retained as an independent
   reconstruction;
-- the formal propagation and characteristic-socle steps.
+- the constant-determinant formal propagation, all unitary residual types,
+  and a single characteristic extension by the canonical socle.
 
 The boundary-cocycle, degree-two extension-naturality, fixed-part/full-cover,
 and Artin-propagation interfaces,
 together with the independent canonical-Deligne reconstruction, are recorded
-in [LOAD_BEARING_AUDIT.md](LOAD_BEARING_AUDIT.md). The finite HN and `q = 9`
-calculations are replayable with `make verify-math`; the retained `q = 10`
-jet script is a non-load-bearing local diagnostic.
+in [LOAD_BEARING_AUDIT.md](LOAD_BEARING_AUDIT.md). The `make verify-math`
+checks cover the no-high-HN arithmetic and historical relaxed high-HN
+supersets, not the current actual-kernel generation or strict high-HN
+pruning. The retained `q = 9` spectral algebra and `q = 10` jet scripts are
+non-load-bearing diagnostics.
 
-These interfaces are stated in full in the current source. Independent
-verification of the assembled argument remains outstanding, so the theorem
-remains `CANDIDATE`.
+These interfaces are stated in full in the current source and have received
+internal review. External specialist verification of the assembled argument
+remains outstanding, so the theorem remains `CANDIDATE`. The Lean package
+proves supporting results, including the actual scalar zero-divisor H¹
+kernel formula; it does not formalize the complete representation theorem.
 
 The genus-four manuscript separately states B1--B5 as hypotheses of its main
 candidate theorem and identifies the new geometric steps requiring review.

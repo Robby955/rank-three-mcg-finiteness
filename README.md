@@ -61,13 +61,32 @@ construct the zero scheme and sheaf exact sequence of a nonzero line-bundle
 section. [Proof guide](lean/normalizer-core/README.md) ·
 [Theorem correspondence](lean/normalizer-core/CORRESPONDENCE.md).
 
+### The scalar zero-divisor cohomology map
+
+For a nonzero section of a line bundle $L$ on a proper integral curve over an
+algebraically closed field, let $D$ be its actual zero subscheme. When $D$ is
+nonempty, the package proves
+
+$$
+\dim\ker\bigl(H^1(L^{-1})\longrightarrow H^1(\mathcal O_X)\bigr)+1
+=\dim\Gamma(D,\mathcal O_D).
+$$
+
+The map is induced by evaluation against the section. In particular, function
+algebra dimension one gives injectivity, and dimension two gives a
+one-dimensional kernel, including for a nonreduced zero scheme. The empty
+case separately gives injectivity. Identifying the function-algebra dimension
+with the degree of $L$ remains outside this formal result.
+[Kernel formula and consequences](lean/normalizer-core/Normalizer/ScalarDivisorCohomology.lean#L221).
+
 ## Check the proofs
 
-The public package contains **875 named theorems and 84 examples**. Its build
-and axiom audit passed [GitHub Actions](https://github.com/Robby955/rank-three-mcg-finiteness/actions/runs/34649596032).
-Every one of its 1,230 named declarations is audited; the only axioms used are
+The v0.1.7-candidate package contains **886 named theorems and 84 examples**.
+Every one of its 1,243 named declarations is audited; the only axioms used are
 `propext`, `Classical.choice`, and `Quot.sound`. There are no `sorry`, `admit`,
-or custom axioms.
+or custom axioms. The candidate has a local build and axiom-audit receipt;
+the linked [GitHub Actions run](https://github.com/Robby955/rank-three-mcg-finiteness/actions/runs/34649596032)
+verified the preceding 875-theorem package, not this update.
 
 With [elan](https://github.com/leanprover/elan#installation), Git and Python 3.10+
 installed, run:
@@ -100,21 +119,23 @@ argument for genus four.
 | Proposed range | Status | Qualification |
 |---|---|---|
 | General rank, $r^2\le g+1$ | **Candidate** | Equality endpoint beyond the published strict bound |
-| Rank three, $5\le g\le8$ | **Candidate** | Full geometric and representation arguments remain to be established |
+| Rank three, $5\le g\le8$ | **Candidate** | Assembled written argument; external specialist review remains outstanding |
 | Genus four | **Candidate** | Rank-three extension conditional on B1–B5 |
 | Genus three | **Open** | No finite-image theorem claimed |
 | General rank, $g\ge r^2-4$ | **Open** | No theorem claimed |
 
 The complete candidate representation theorems are not formalized in Lean.
-The remaining steps include the determinant degree argument, the geometric
+Remaining formalization includes the determinant degree argument, the geometric
 bound $h^0(E/M)\le4$, and the representation-theoretic and finiteness arguments.
+Internal review of the written manuscript does not replace specialist review
+or an end-to-end Lean proof.
 [Roadmap](PUBLICATION_ROADMAP.md) · [Detailed status](STATUS.md).
 
 ## Manuscripts and references
 
 | Manuscript | PDF | Source |
 |---|---|---|
-| Rank three, genus at least five | [Genus-five PDF](output/pdf/rank3_genus5_reader-v0.1.6-candidate.pdf) | [Genus-five source](manuscript/rank3_genus5_reader.tex) |
+| Rank three, genus at least five | [Genus-five PDF](output/pdf/rank3_genus5_reader-v0.1.7-candidate.pdf) | [Genus-five source](manuscript/rank3_genus5_reader.tex) |
 | General-rank square endpoint | [Square-endpoint note PDF](output/pdf/general_rank_square_endpoint.pdf) | [Square-endpoint note source](manuscript/general_rank_square_endpoint.tex) |
 | Conditional genus-four extension | [Genus-four candidate PDF](output/pdf/rank3_genus4_extension.pdf) | [Genus-four candidate source](manuscript/rank3_genus4_extension.tex) |
 
@@ -135,8 +156,8 @@ The published foundation is:
 
 The [v0.1.5-candidate release](https://github.com/Robby955/rank-three-mcg-finiteness/releases/tag/v0.1.5-candidate)
 is an August 2026 manuscript snapshot and predates the Lean package. The
-repository contains the later v0.1.6-candidate genus-five manuscript and the
-Lean sources described above. Release tags preserve their original files.
+repository contains the v0.1.7-candidate genus-five manuscript dated
+14 November 2026 and the Lean sources described above. Release tags preserve their original files.
 
 For manuscript reproduction, `make verify-release` checks the PDFs and
 sources; `make verify-math` checks the finite arithmetic calculations.
