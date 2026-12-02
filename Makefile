@@ -8,8 +8,12 @@ GENUS4_SOURCE_DATE_EPOCH ?= 1786838400
 SQUARE_TEX := manuscript/general_rank_square_endpoint.tex
 SQUARE_BUILD_DIR := build/square-endpoint
 SQUARE_SOURCE_DATE_EPOCH ?= 1786320000
+GENUS8_TEX := manuscript/genus8-endpoint-review.tex
+GENUS8_BUILD_DIR := build/genus8
+GENUS8_SOURCE_DATE_EPOCH ?= 1796169600
 
 .PHONY: build build-genus4 build-square-endpoint verify verify-math verify-release verify-genus4-candidate verify-square-endpoint clean clean-genus4 clean-square-endpoint
+.PHONY: build-genus8 verify-genus8
 
 build:
 	mkdir -p $(BUILD_DIR)
@@ -29,6 +33,12 @@ build-square-endpoint:
 		latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
 		-outdir=$(SQUARE_BUILD_DIR) $(SQUARE_TEX)
 
+build-genus8:
+	mkdir -p $(GENUS8_BUILD_DIR)
+	SOURCE_DATE_EPOCH=$(GENUS8_SOURCE_DATE_EPOCH) FORCE_SOURCE_DATE=1 \
+		latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+		-outdir=$(GENUS8_BUILD_DIR) $(GENUS8_TEX)
+
 verify:
 	$(PYTHON) verification/verify_release.py
 
@@ -42,6 +52,10 @@ verify-release:
 	$(PYTHON) verification/verify_release.py --compile --pixels
 	$(PYTHON) verification/verify_square_endpoint_packet.py --compile
 	$(PYTHON) verification/verify_genus4_candidate.py --compile
+	$(MAKE) verify-genus8
+
+verify-genus8: build-genus8
+	$(PYTHON) verification/verify_genus8.py $(GENUS8_BUILD_DIR)/genus8-endpoint-review.pdf
 
 verify-genus4-candidate:
 	$(PYTHON) verification/verify_genus4_candidate.py --compile

@@ -33,3 +33,5 @@ jobs:
         run: make verify-square-endpoint
       - name: Verify genus-four candidate
         run: make verify-genus4-candidate
+      - name: Verify genus-eight working paper
+        run: make verify-genus8

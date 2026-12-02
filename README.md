@@ -5,6 +5,23 @@ classes have finite mapping class group orbits. It contains Lean 4 proofs of
 normalizer obstructions and curve cohomology, together with candidate
 manuscripts on finite-image bounds.
 
+## Rank three at the genus-eight endpoint
+
+Robert Sneiderman and OpenAI GPT-6.2 Astra, 2 December 2026.
+This five-page, unrefereed working paper gives an argument that every complex
+rank-three representation of a genus-eight surface group with finite mapping
+class group orbit has finite image, for any number of punctures.
+[Paper (PDF)](output/pdf/genus8-endpoint-review.pdf) ·
+[TeX source](manuscript/genus8-endpoint-review.tex) ·
+[BibTeX](manuscript/genus8-endpoint-review.bib)
+
+The accompanying Lean proof establishes Proposition 2 under its geometric
+hypotheses, including generation of the canonical line and Serre duality.
+It also proves that equality for a semistable bundle gives a proper subbundle
+of the same parabolic slope. The comparison on the actual fibre on page 3 and
+the full finite-image theorem remain manuscript arguments.
+[Lean statements and proofs](lean/normalizer-core/Normalizer/SquareEndpointStableSection.lean#L43)
+
 ## Proved in Lean
 
 ### A normalizer dimension obstruction
@@ -81,12 +98,10 @@ with the degree of $L$ remains outside this formal result.
 
 ## Check the proofs
 
-The v0.1.7-candidate package contains **886 named theorems and 84 examples**.
-Every one of its 1,243 named declarations is audited; the only axioms used are
-`propext`, `Classical.choice`, and `Quot.sound`. There are no `sorry`, `admit`,
-or custom axioms. The candidate has a local build and axiom-audit receipt;
-the linked [GitHub Actions run](https://github.com/Robby955/rank-three-mcg-finiteness/actions/runs/34649596032)
-verified the preceding 875-theorem package, not this update.
+To build the genus-eight strict section estimate separately, run
+`lake build Normalizer.SquareEndpointStableSection` in `lean/normalizer-core`.
+The full verifier checks the named declarations for dependencies on axioms
+and accepts `propext`, `Classical.choice` and `Quot.sound`.
 
 With [elan](https://github.com/leanprover/elan#installation), Git and Python 3.10+
 installed, run:
@@ -165,7 +180,9 @@ sources; `make verify-math` checks the finite arithmetic calculations.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) describes the candidate manuscript. The Lean
+[CITATION.cff](CITATION.cff) gives the preferred citation for the genus-five
+candidate. The [genus-eight citation](manuscript/genus8-endpoint-review.bib)
+records the two authors and the release of that paper. The Lean
 package is [Apache-2.0](lean/normalizer-core/LICENSE); manuscripts and
 documentation are CC BY 4.0, and other verification software is MIT.
 See [LICENSE](LICENSE) for the path-specific terms.

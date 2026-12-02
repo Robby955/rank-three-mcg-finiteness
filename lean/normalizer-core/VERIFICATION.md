@@ -1,5 +1,24 @@
 # Verification record
 
+## Genus-eight strict section estimate, 2 December 2026
+
+The package contains the source and imports of
+`schemeEndpoint_stable_section_strict` and
+`schemeEndpoint_semistable_equal_slope_subbundle`. From this directory:
+
+```sh
+lake exe cache get
+lake build Normalizer.SquareEndpointStableSection
+python3 scripts/verify.py
+python3 scripts/check_correspondence.py
+shasum -a 256 -c SHA256SUMS
+```
+
+The first build checks the geometric estimate and its dependencies. The package
+audit also checks the umbrella library, examples and the axioms of each named
+declaration. The two theorem statements specify the required curve geometry,
+canonical generation and Serre pairings.
+
 ## Scalar-divisor cohomology update — 14 November 2026
 
 This package update is based on public main

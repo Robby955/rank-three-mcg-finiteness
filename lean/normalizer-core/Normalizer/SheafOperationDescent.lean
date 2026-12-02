@@ -187,4 +187,37 @@ theorem descendSheafOperation_unique (V : Opens X) (x y z : B.val.obj (op V))
     (descendSheafOperation_local q hq operation operation_res operation_independent
       V p.1 p.2.1 x y _ _ p.2.2.property.1 p.2.2.property.2).symm
 
+include hq in
+/-- Glue values in a target sheaf from pairs of local lifts. Values on any two
+refinements must agree whenever both pairs represent the same two sections. -/
+theorem exists_section_on_pair_lifts (T : SheafOfModules.{u} R) (V : Opens X)
+    (x y : B.val.obj (op V))
+    (v : ∀ W : Opens X, A.val.obj (op W) → A.val.obj (op W) → T.val.obj (op W))
+    (hv : ∀ (W Z : Opens X) (h : Z ≤ W) (a b : A.val.obj (op W)),
+      res T h (v W a b) = v Z (res A h a) (res A h b))
+    (hi : ∀ W (a b c d : A.val.obj (op W)),
+      q.val.app (op W) a = q.val.app (op W) c → q.val.app (op W) b = q.val.app (op W) d →
+      v W a b = v W c d) :
+    ∃ z : T.val.obj (op V), ∀ (W : Opens X) (h : W ≤ V) (a b : A.val.obj (op W)),
+      q.val.app (op W) a = res B h x → q.val.app (op W) b = res B h y →
+      res T h z = v W a b := by
+  let P := liftPatch q V x y
+  let opens (i : P) := i.1
+  let vals (i : P) := v i.1 i.2.2.val.1 i.2.2.val.2
+  have proj {W Z : Opens X} (h : Z ≤ W) (l : W ≤ V) (a : A.val.obj (op W))
+      (t : B.val.obj (op V)) (ha : q.val.app (op W) a = res B l t) :
+      q.val.app (op Z) (res A h a) = res B (h.trans l) t := by
+    rw [q_res, ha, res_comp]
+  have compatible : TopCat.Presheaf.IsCompatible (targetSheaf (B := T)).obj opens vals := by
+    intro i j
+    change res T inf_le_left (v _ _ _) = res T inf_le_right (v _ _ _)
+    refine (hv i.1 (i.1 ⊓ j.1) inf_le_left _ _).trans (Eq.trans ?_
+      (hv j.1 (i.1 ⊓ j.1) inf_le_right _ _).symm)
+    apply hi
+    · exact (proj inf_le_left _ _ x i.2.2.property.1).trans (proj inf_le_right _ _ x j.2.2.property.1).symm
+    · exact (proj inf_le_left _ _ y i.2.2.property.2).trans (proj inf_le_right _ _ y j.2.2.property.2).symm
+  obtain ⟨z, hz, _⟩ := (targetSheaf (B := T)).existsUnique_gluing' opens V
+    (fun i => homOfLE i.2.1) (liftPatch_cover q hq V x y) vals compatible
+  exact ⟨z, fun W h a b ha hb => hz ⟨W, h, ⟨(a, b), ha, hb⟩⟩⟩
+
 end Normalizer

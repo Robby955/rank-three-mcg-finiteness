@@ -2,7 +2,13 @@
 
 Lean 4 proofs of a dimension obstruction for line normalizers in $\mathfrak{sl}_3$, and
 algebraic geometry used in its proposed application to surface-group
-representations. The package contains 886 named theorems and 84 examples.
+representations. The package contains 1482 named theorems and lemmas and 84 examples.
+
+## Genus-eight section estimate
+
+For a parabolically stable degree-zero bundle of rank at least two, the rank of the bundle plus the rank of contraction by a prescribed nonzero logarithmic section exceeds the genus. The theorem takes canonical generation and Serre pairings for vector bundles as inputs. At equality in the semistable estimate it gives a proper subbundle of the same parabolic slope. [Strict section estimate and equality case](Normalizer/SquareEndpointStableSection.lean#L43)
+
+To build this part of the package, run `lake build Normalizer.SquareEndpointStableSection`. The finite-image theorem for rank-three representations in genus eight remains a manuscript argument.
 
 ## Normalizer obstruction
 

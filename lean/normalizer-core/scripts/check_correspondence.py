@@ -4,24 +4,23 @@ from pathlib import Path
 import json
 import re
 
+from verify import NAME, scan_declarations
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
     declarations = json.loads((ROOT / "receipts/declarations.json").read_text())
     table = (ROOT / "CORRESPONDENCE.md").read_text()
-    links = re.findall(r"\[`(\w+)`\]\((Normalizer/\w+\.lean)#L(\d+)\)", table)
+    links = re.findall(r"\[`(" + NAME + r")`\]\((Normalizer/\w+\.lean)#L(\d+)\)", table)
+    if declarations != scan_declarations(ROOT):
+        raise SystemExit("Declaration audit differs from the current Lean sources.")
     expected = {
         (d["name"].removeprefix("Normalizer."), d["file"], str(d["line"]))
         for d in declarations
     }
     if len(links) != len(expected) or set(links) != expected:
         raise SystemExit("Correspondence must link each audited declaration exactly once.")
-    for name, file, line in links:
-        source_line = (ROOT / file).read_text().splitlines()[int(line) - 1]
-        if not re.match(r"^(?:noncomputable )?(?:theorem|def|abbrev) "
-                        + re.escape(name) + r"\b", source_line):
-            raise SystemExit(f"Stale declaration link: {file}#L{line}")
     for doc in ROOT.glob("*.md"):
         for target in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
             if "://" in target or target.startswith("#"):

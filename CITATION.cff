@@ -30,3 +30,13 @@ preferred-citation:
   version: "0.1.7-candidate"
   year: 2026
   url: "https://github.com/Robby955/rank-three-mcg-finiteness"
+references:
+  - type: unpublished
+    title: "Rank three at the genus-eight endpoint"
+    authors:
+      - family-names: Sneiderman
+        given-names: Robert
+      - name: "OpenAI GPT-6.2 Astra"
+    year: 2026
+    version: "0.1.0"
+    url: "https://github.com/Robby955/rank-three-mcg-finiteness/releases/tag/genus8-v0.1.0"

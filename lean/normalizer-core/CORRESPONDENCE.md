@@ -1,8 +1,8 @@
 # Public manuscript-to-Lean correspondence
 
 All declaration names have the prefix `Normalizer.`. This table covers all
-886 named theorems and 357 named constructions;
-all 1243 declarations are included in `AxiomAudit.lean`.
+1482 named theorems and lemmas and 576 other named declarations;
+all 2058 declarations are included in `AxiomAudit.lean`.
 
 The historical manuscript labels P, A, E1 and E2 below refer to the public
 repository at commit
@@ -1370,14 +1370,14 @@ API, divisor finiteness and degree comparison are not asserted here.
 | Source / mathematical role | Lean declaration | Kind | Exact coverage |
 |---|---|---|---|
 | Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualAt`](Normalizer/LineBidual.lean#L47) | def | The canonical bidual map on actual sections. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap`](Normalizer/LineBidual.lean#L85) | def | The canonical bidual sheaf morphism is evaluation of local functionals. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_eval`](Normalizer/LineBidual.lean#L109) | theorem | Exact evaluation formula for the canonical bidual image, on every smaller open. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_coordinate`](Normalizer/LineBidual.lean#L117) | theorem | In an actual line chart the bidual coordinate is precisely the original coordinate. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_bijective_of_chart`](Normalizer/LineBidual.lean#L139) | theorem | The canonical bidual map is bijective on every subopen of a genuine line chart. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_isIso`](Normalizer/LineBidual.lean#L172) | theorem | Genuine line charts covering the scheme prove canonical biduality globally. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeLineBidualIso`](Normalizer/LineBidual.lean#L180) | def | The canonical bidual equivalence of an actually locally trivial line sheaf. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeLineBidualIso_hom`](Normalizer/LineBidual.lean#L188) | theorem | The bidual equivalence uses the canonical map, independent of the covering choice. |
-| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_globalSection`](Normalizer/LineBidual.lean#L194) | theorem | The bidual image of a global section is the actual dual section of its evaluation morphism. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap`](Normalizer/LineBidual.lean#L86) | def | The canonical bidual sheaf morphism is evaluation of local functionals. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_eval`](Normalizer/LineBidual.lean#L110) | theorem | Exact evaluation formula for the canonical bidual image, on every smaller open. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_coordinate`](Normalizer/LineBidual.lean#L118) | theorem | In an actual line chart the bidual coordinate is precisely the original coordinate. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_bijective_of_chart`](Normalizer/LineBidual.lean#L140) | theorem | The canonical bidual map is bijective on every subopen of a genuine line chart. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_isIso`](Normalizer/LineBidual.lean#L174) | theorem | Genuine line charts covering the scheme prove canonical biduality globally. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeLineBidualIso`](Normalizer/LineBidual.lean#L182) | def | The canonical bidual equivalence of an actually locally trivial line sheaf. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeLineBidualIso_hom`](Normalizer/LineBidual.lean#L190) | theorem | The bidual equivalence uses the canonical map, independent of the covering choice. |
+| Support for the specified-section construction in [Stacks 31.15.10(2)](https://stacks.math.columbia.edu/tag/01X0) | [`schemeBidualMap_globalSection`](Normalizer/LineBidual.lean#L196) | theorem | The bidual image of a global section is the actual dual section of its evaluation morphism. |
 
 ## SectionZeroDivisor
 
@@ -2284,3 +2284,1278 @@ remains unformalized.
 | Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_kernel_finrank`](Normalizer/ScalarDivisorCohomology.lean#L221) | theorem | For nonempty D, proves dim ker[H¹(L∨)→H¹(O_X)] + 1 = dim Γ(D,O_D); no degree-length comparison is supplied. |
 | Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_injective_of_length_one`](Normalizer/ScalarDivisorCohomology.lean#L244) | theorem | Function dimension one makes the actual dual-evaluation H¹ map injective. |
 | Scalar-divisor cohomology support | [`properCurve_sectionScalarH1_kernel_finrank_of_length_two`](Normalizer/ScalarDivisorCohomology.lean#L260) | theorem | Function dimension two gives exact kernel dimension one, without requiring D reduced. |
+
+## Strict section estimate and supporting declarations
+
+The strict section estimate uses the curve-duality and canonical-generation hypotheses in its theorem statement. Its dependency modules and the additional named declarations in the package audit are listed below.
+
+### AcyclicCohomologyMatrix
+
+- [`schemeShortExact_cohomologyMatrix`](Normalizer/AcyclicCohomologyMatrix.lean#L19) — If the middle term of a short exact sequence has vanishing first cohomology, a matrix for the map on sections of its last two terms computes both H⁰ and H¹ of the first term. The kernel comparison takes a section to the coordinates of its image under the actual injection.
+
+### AcyclicDirectImageModel
+
+- [`schemePresentationFibreCoordinates`](Normalizer/AcyclicDirectImageModel.lean#L32) — Section coordinates for the two terms following the kernel in a presentation, including the differential and specialization of germs in those coordinates.
+- [`schemeAcyclicPresentationFibreData`](Normalizer/AcyclicDirectImageModel.lean#L49) — Fibre data for an acyclic presentation on an affine chart: exactness, vanishing for the middle term, and section coordinates for the last two terms with their specialization and differential formulas.
+- [`schemeNaturalDirectImageAt_of_acyclicPresentation`](Normalizer/AcyclicDirectImageModel.lean#L63) — A matrix for the map on sections of the middle and last terms of a presentation yields the local model for the first term. Exactness and vanishing are tested on the actual geometric fibres. Compatibility is needed only for coordinates in the middle term.
+- [`schemeHasNaturalAffineCohomologyModel_of_acyclicPresentation`](Normalizer/AcyclicDirectImageModel.lean#L84) — Produce the affine cohomology model from a short exact presentation. Only the direct images of its middle and last sheaves need free charts. Left exactness gives the chart for the first direct image and the fibre sequence gives its kernel and cokernel comparisons.
+
+### AffineFibreLineBaseChange
+
+- [`schemeFieldFibre_affineLine_tensorSections`](Normalizer/AffineFibreLineBaseChange.lean#L26) — Tensoring affine-chart line sections with the fibre field identifies them with all sections of the pulled-back line on the inverse-image chart. It specializes each original section by the pullback adjunction unit.
+
+### AffineFibreSectionSpan
+
+- [`schemeFibre_restrictChart_isPullback`](Normalizer/AffineFibreSectionSpan.lean#L18) — The actual inverse image of a total-space affine chart on the fibre, viewed over any base open through which both maps factor, is still a pullback square.
+- [`affinePushout_span_range`](Normalizer/AffineFibreSectionSpan.lean#L31) — An affine pushout of rings is spanned over one factor by the image of the other.
+- [`schemeFieldFibre_affineChart_isPushout`](Normalizer/AffineFibreSectionSpan.lean#L59) — The rings of functions on affine charts of a field-valued fibre form the actual pushout under the pullback of functions and the field's constant-function map.
+- [`schemeFieldFibre_affineChart_span`](Normalizer/AffineFibreSectionSpan.lean#L92) — On the inverse image of an affine chart, all fibre functions are field-linear combinations of pullbacks of ordinary functions on the chart.
+
+### AffineHigherVanishing
+
+- [`tilde_map_mono`](Normalizer/AffineHigherVanishing.lean#L20) — The associated-sheaf construction carries module injections to actual monomorphisms of scheme-module sheaves.
+- [`tilde_preservesMonomorphisms`](Normalizer/AffineHigherVanishing.lean#L34) — The actual associated-sheaf functor preserves monomorphisms.
+- [`tilde_preservesHomology`](Normalizer/AffineHigherVanishing.lean#L39) — The actual associated-sheaf functor preserves exactness.
+- [`tilde_positiveCohomology_of_injective_flasque`](Normalizer/AffineHigherVanishing.lean#L46) — An injective-module flasqueness theorem suffices to establish actual positive-degree cohomology vanishing for every associated module sheaf. The flasqueness input is separate from the cohomology conclusion.
+- [`quasicoherent_Spec_positiveCohomology_of_injective_flasque`](Normalizer/AffineHigherVanishing.lean#L74) — The associated-sheaf result transports through the actual affine quasicoherent presentation.
+- [`quasicoherent_affine_positiveCohomology_of_injective_flasque`](Normalizer/AffineHigherVanishing.lean#L88) — The conditional affine result on an actual affine scheme, transported through its canonical spectrum isomorphism.
+- [`quasicoherent_affineOpen_positiveCohomology_of_injective_flasque`](Normalizer/AffineHigherVanishing.lean#L106) — The conditional affine result for ambient-open actual cohomology.
+
+### AffineLineFibreLocalization
+
+- [`sectionBaseChangeTensorMap`](Normalizer/AffineLineFibreLocalization.lean#L25) — The scalar-extension comparison, written on the right tensor product so that the affine coordinate ring acts on the left factor.
+- [`sectionBaseChangeTensorMap_bijective_iff`](Normalizer/AffineLineFibreLocalization.lean#L39) — Bijectivity of the comparison in right-tensor coordinates is equivalent to base change for the original map.
+- [`schemeLineCharts_isFinitePresentation`](Normalizer/AffineLineFibreLocalization.lean#L47) — Local line frames give a finite presentation of the sheaf.
+- [`schemeBundleFibreSectionMap_affine_isBaseChange`](Normalizer/AffineLineFibreLocalization.lean#L63) — Field base change on an affine source chart for an arbitrary line bundle, including affine charts on which the line need not have a single frame.
+
+### AffineModuleSectionComparison
+
+- [`sectionScalars`](Normalizer/AffineModuleSectionComparison.lean#L13) — Scalar restriction for sections on a smaller open.
+- [`sectionRestriction`](Normalizer/AffineModuleSectionComparison.lean#L17) — Restriction of sections, linear over the ring of the larger open.
+- [`affineTopEquiv`](Normalizer/AffineModuleSectionComparison.lean#L63) — Sections on the affine coordinate spectrum identify linearly with sections on the open.
+- [`affineOpen_localizes_iff`](Normalizer/AffineModuleSectionComparison.lean#L73) — Localizing on an affine open can be tested on its coordinate spectrum.
+- [`affineOpen_localizes`](Normalizer/AffineModuleSectionComparison.lean#L101) — Quasicoherent sections localize on the principal subopens of every affine chart.
+
+### AffinePushforwardChart
+
+- [`affinePushforward_localizes`](Normalizer/AffinePushforwardChart.lean#L14) — The actual affine direct image localizes on principal opens of an affine base chart.
+- [`affinePushforward_chartIso`](Normalizer/AffinePushforwardChart.lean#L42) — On an affine chart, a quasicoherent sheaf pushed along an affine morphism is the sheaf associated to its actual module of sections on that chart.
+
+### AffineSectionFractions
+
+- [`tilde_section_finite_fractions`](Normalizer/AffineSectionFractions.lean#L21) — An actual section on a compact open has a finite principal cover and uniform-denominator representatives in the original module. Their overlap compatibility is expressed by honest annihilator powers in that module.
+- [`tilde_section_extends_of_fraction_patching`](Normalizer/AffineSectionFractions.lean#L99) — Finite compatible-fraction patching in the original module suffices to extend an actual section from any compact open to the whole spectrum.
+- [`tilde_isFlasque_of_fraction_patching`](Normalizer/AffineSectionFractions.lean#L138) — On a Noetherian affine spectrum, actual arbitrary-open restriction surjectivity follows from finite compatible-fraction patching. The patching condition is algebraic and remains an explicit premise here.
+
+### AmbientBracketLift
+
+- [`ambientSubsheafExtension`](Normalizer/AmbientBracketLift.lean#L25) — The original subsheaf and its actual ambient quotient form a short complex.
+- [`ambientSubsheafExtension_shortExact`](Normalizer/AmbientBracketLift.lean#L29) — The actual subsheaf inclusion and cokernel sequence is short exact.
+- [`ambientLineBracketMap`](Normalizer/AmbientBracketLift.lean#L65) — The original bracket with the subsheaf, before projection to E/I.
+- [`ambientLineBracketMap_apply`](Normalizer/AmbientBracketLift.lean#L101) — Evaluation recovers the prescribed commutator on every smaller open, with the same sign as the existing quotient bracket.
+- [`ambientLineBracketMap_kills_line`](Normalizer/AmbientBracketLift.lean#L110) — Abelianness of the actual subsheaf makes the unprojected bracket zero on it, providing the zero left arrow of the extension diagram.
+- [`ambientQuotientUnprojectedBracket`](Normalizer/AmbientBracketLift.lean#L126) — The unprojected bracket descends through the actual quotient because the line is abelian. This is not a chosen lift of the projected bracket.
+- [`ambientQuotientUnprojectedBracket_projection`](Normalizer/AmbientBracketLift.lean#L134) — The descended unprojected bracket recovers the original bracket on E.
+- [`ambientLineBracketMap_post_quotient`](Normalizer/AmbientBracketLift.lean#L144) — Projecting the genuine unprojected commutator recovers the existing normalizer bracket, including its sign on every smaller open.
+- [`ambientLineBracketMap_quotient_square`](Normalizer/AmbientBracketLift.lean#L158) — The actual ambient and quotient brackets commute with the quotient projection. This is the compatibility needed for the P₀-to-twisted-P lift.
+- [`schemeDualSectionPairing`](Normalizer/AmbientBracketLift.lean#L179) — The functional on M represented by the actual global section of M-dual. It is canonical biduality followed by the already defined dual evaluation.
+- [`schemeDualSectionPairing_apply`](Normalizer/AmbientBracketLift.lean#L185) — The pairing evaluates the original dual section on every open, so its identification with the scalar-divisor map does not change the functional.
+- [`schemeDualSectionPairing_dualSection`](Normalizer/AmbientBracketLift.lean#L205) — The functional reconstructed by canonical biduality represents exactly the original dual section on every open.
+- [`schemeDualSectionPairing_tensor`](Normalizer/AmbientBracketLift.lean#L218) — Multiplication in the bracket diagram is literally tensoring with the chosen dual section, followed by canonical tensor evaluation.
+
+### BracketCoefficientLines
+
+- [`schemeModuleHomFlip`](Normalizer/BracketCoefficientLines.lean#L84) — Transpose the two arguments of a section of an iterated internal Hom, on every open.
+- [`schemeModuleHomFlipIso`](Normalizer/BracketCoefficientLines.lean#L147) — Interchanging the arguments gives the symmetry of iterated internal Hom.
+- [`schemeUnitSourceHomIso`](Normalizer/BracketCoefficientLines.lean#L154) — Evaluation at one gives the natural global identification Hom(O,B) ≅ B.
+- [`schemeBracketDiagonalCoefficientIso`](Normalizer/BracketCoefficientLines.lean#L165) — In a diagonal bracket coefficient the two copies of a common line cancel.
+
+### BracketConstantMatrix
+
+- [`schemeBracketCoefficientMatrix`](Normalizer/BracketConstantMatrix.lean#L37) — The base-field matrix extracted from the actual bracket block and the actual source/target trivializations.
+- [`schemeBracketConstantMap`](Normalizer/BracketConstantMatrix.lean#L41) — The constant-matrix morphism between the specified actual bundles.
+- [`schemeBracketConstantMap_factorization`](Normalizer/BracketConstantMatrix.lean#L48) — The actual bracket block factors through its derived constant matrix and the selected dual section; no factorization hypothesis is supplied.
+- [`schemeBracketConstantMap_annihilated`](Normalizer/BracketConstantMatrix.lean#L63) — The constructed constant matrix satisfies the actual cohomology annihilation identity. Trivializations and the one-dimensional section space replace the earlier sheaf-level factorization premise.
+
+### BracketDegreeApplications
+
+- [`schemeBracketCoefficientMatrix_zero_of_degree_one`](Normalizer/BracketDegreeApplications.lean#L45) — For a dual line of degree one, the bracket coefficient matrix vanishes.
+- [`schemeBracketCoefficientMatrix_rank_le_one_of_degree_two`](Normalizer/BracketDegreeApplications.lean#L54) — For a dual line of degree two, the actual coefficient matrix has rank at most one.
+- [`schemeBracketCoefficientMatrix_nullity_of_degree_two`](Normalizer/BracketDegreeApplications.lean#L64) — The degree-two branch loses at most one source dimension. In particular, for a five-dimensional source there are at least four independent kernel vectors.
+
+### BracketScalarConsequences
+
+- [`schemeBracketConstantMap_H0_zero_of_length_one`](Normalizer/BracketScalarConsequences.lean#L69) — Function dimension one for the actual nonempty section zero scheme forces the derived bracket constant map on H⁰ to vanish. Canonical biduality provides the exact scalar comparison and the actual diagrams provide the factorization.
+- [`schemeBracketConstantMap_H0_range_of_length_two`](Normalizer/BracketScalarConsequences.lean#L99) — Function dimension two gives a finite H⁰ image of dimension at most one for the actual derived bracket map, without assuming either entire H¹ space finite.
+- [`schemeBracketCoefficientMatrix_zero_of_length_one`](Normalizer/BracketScalarConsequences.lean#L130) — The actual derived coefficient matrix itself is zero when the section zero scheme has function dimension one.
+- [`schemeBracketCoefficientMatrix_rank_le_one_of_length_two`](Normalizer/BracketScalarConsequences.lean#L142) — The actual derived coefficient matrix has rank at most one when the section zero scheme has function dimension two; the H⁰-to-matrix comparison is proved, not supplied.
+
+### BundleCohomologyFiniteness
+
+- [`schemeBundle_affineOpen_sections_finite`](Normalizer/BundleCohomologyFiniteness.lean#L18) — The module of sections of a finite-rank bundle over an affine open is finite.
+- [`finiteMap_projectiveLine_bundle_H1_finite`](Normalizer/BundleCohomologyFiniteness.lean#L118) — A finite map to the projective line gives finite first cohomology for any finite-rank vector bundle on its source.
+- [`properSmoothCurve_bundle_H1_finite`](Normalizer/BundleCohomologyFiniteness.lean#L167) — The actual first cohomology of any vector bundle on a proper smooth integral curve is finite over its specified base field.
+
+### BundlePushforwardChart
+
+- [`schemeBundle_sections_ext_generic`](Normalizer/BundlePushforwardChart.lean#L21) — A section of a vector bundle on an open of an integral scheme is determined by its germ at the generic point.
+- [`schemeBundle_clear_denominator`](Normalizer/BundlePushforwardChart.lean#L59) — On a compact open, multiplying a section on a principal subopen by a single power extends it over the original open.
+- [`schemeBundle_localizes_on_compact`](Normalizer/BundlePushforwardChart.lean#L101) — Over a compact open, the actual restriction map of a vector bundle to a principal subopen is the module localization at the defining function.
+- [`bundlePushforward_localizes`](Normalizer/BundlePushforwardChart.lean#L128) — The direct image of a bundle from an integral scheme localizes on principal subopens of each affine base chart of a quasi-compact morphism.
+- [`bundlePushforward_chartIso`](Normalizer/BundlePushforwardChart.lean#L155) — On every affine chart, the direct image is the sheaf associated to the actual section module.
+
+### BundleSectionsOverConstants
+
+- [`schemeModuleSheafOverScalars`](Normalizer/BundleSectionsOverConstants.lean#L16) — Giving compatible ring maps into functions on opens turns an actual bundle sheaf into an ordinary sheaf of modules over the fixed scalar ring.
+- [`schemeBundleSectionsOverBase`](Normalizer/BundleSectionsOverConstants.lean#L44) — Sections of a bundle as modules over the functions on the base.
+- [`schemeFieldFibreSections`](Normalizer/BundleSectionsOverConstants.lean#L49) — Fibre bundle sections on the inverse images of total-space opens, as a sheaf of vector spaces over the fibre field on that same total space.
+- [`schemeFieldPointScalar`](Normalizer/BundleSectionsOverConstants.lean#L57) — The structure morphism of a field-valued point gives the scalars for taking its fibre.
+- [`schemeBundleFibreSectionMap`](Normalizer/BundleSectionsOverConstants.lean#L76) — The canonical pullback of bundle sections on opens, linear over global base functions.
+- [`schemeGlobalBaseSectionEquiv`](Normalizer/BundleSectionsOverConstants.lean#L102) — At the top open the fixed-scalar sheaf has the global sections of the direct image.
+- [`schemeFieldFibreSectionEquiv`](Normalizer/BundleSectionsOverConstants.lean#L112) — Top sections of the fibre sheaf have the usual vector space of global sections on the fibre.
+
+### CanonicalBidualExtension
+
+- [`schemeBidualExtension`](Normalizer/CanonicalBidualExtension.lean#L20) — The actual short complex with first arrow equal to inverse canonical biduality followed by the original inclusion, and unchanged middle object, quotient and quotient arrow.
+- [`schemeBidualExtensionIso`](Normalizer/CanonicalBidualExtension.lean#L26) — The canonical short-complex isomorphism back to the original extension, with inverse biduality on the left and identity on the middle and right.
+- [`schemeBidualExtension_shortExact`](Normalizer/CanonicalBidualExtension.lean#L33) — The original short exactness implies short exactness of this actual transported complex.
+- [`schemeBidualExtensionHom`](Normalizer/CanonicalBidualExtension.lean#L44) — Transport of a supplied diagram by the canonical short-complex isomorphism, retaining the actual target with structure-sheaf kernel.
+- [`schemeBidualExtensionHom_left_eq`](Normalizer/CanonicalBidualExtension.lean#L49) — The transported left component is inverse canonical biduality composed with the original left map.
+- [`schemeBidualExtensionHom_middle`](Normalizer/CanonicalBidualExtension.lean#L54) — The transported middle component equals the original middle component.
+- [`schemeBidualExtensionHom_right`](Normalizer/CanonicalBidualExtension.lean#L60) — The transported right component equals the original right component.
+- [`schemeBidualExtensionHom_left`](Normalizer/CanonicalBidualExtension.lean#L67) — If the original left map is the canonical pairing with the selected dual section, transport yields exactly its dual-evaluation map. The section is unchanged.
+
+### CartesianH0BaseChangeSections
+
+- [`schemeCartesianPushforwardIso`](Normalizer/CartesianH0BaseChangeSections.lean#L19) — Pushforward around the two sides of a pullback square is canonically identified.
+- [`schemeH0BaseChangeMap_unit`](Normalizer/CartesianH0BaseChangeSections.lean#L56) — The Cartesian H⁰ comparison composed with the base morphism's adjunction unit sends a base section to its ordinary pullback to the total-space fibre.
+- [`schemeH0BaseChangeMap_unit_section`](Normalizer/CartesianH0BaseChangeSections.lean#L81) — On each base open, the comparison takes a pulled-back direct-image section to the ordinary pullback of the same section on its inverse image in the total space.
+- [`schemeGeometricH0Specialization_germ_restrict`](Normalizer/CartesianH0BaseChangeSections.lean#L94) — The specialization of a germ, restricted to an open of the fibre, is the ordinary pullback of its representative restricted to the corresponding total-space open.
+
+### CartierIdealSpreading
+
+- [`ideal_exists_principal_neighborhood`](Normalizer/CartierIdealSpreading.lean#L14) — If a finitely generated ideal has a nonzero generator at a prime, one element of that ideal generates after inverting a single denominator outside the prime.
+- [`schemeDivisorIdealHasFrameAt_of_principalStalk`](Normalizer/CartierIdealSpreading.lean#L54) — A nonzero principal localization of the affine ideal gives a line frame of the divisor ideal on an actual neighborhood of the point.
+- [`schemeDivisorIdeal_lineCharts_of_locally_principal`](Normalizer/CartierIdealSpreading.lean#L80) — A divisor whose localized affine ideal is principal and nonzero everywhere has an invertible ideal sheaf.
+
+### ClosedPointEvaluation
+
+- [`schemeClosedPoint_scalar_surjective`](Normalizer/ClosedPointEvaluation.lean#L16) — The actual map from constants to the residue field is onto at a closed point.
+- [`schemeSectionFiberCoordinates`](Normalizer/ClosedPointEvaluation.lean#L36) — Residues of a global section's germ in a stalk basis. A section vanishes in the fiber precisely when this additive map sends the section to zero.
+- [`schemeCorankOneEvaluation_shortExact_of_closedPoint_nonvanishing`](Normalizer/ClosedPointEvaluation.lean#L78) — If no nonzero global section vanishes in any closed fiber, the evaluation of n independent global sections in a rank n+1 bundle has determinant-line quotient.
+
+### CommonLineFibreDegree
+
+- [`schemeFieldFibreLength`](Normalizer/CommonLineFibreDegree.lean#L15) — The length, over its field of definition, of a finite scheme.
+- [`schemeFieldFibreLength_comp_iso`](Normalizer/CommonLineFibreDegree.lean#L20) — An isomorphism over the ground field preserves the dimension of global functions.
+- [`properSmoothCurve_lineMorphism_degree_sub_eq_zero_length`](Normalizer/CommonLineFibreDegree.lean#L34) — The target degree minus the source degree of a nonzero map of lines on a smooth proper integral curve equals the length of its actual zero scheme.
+- [`schemeGeometricFibreLineDegree_sub_eq_zero_length`](Normalizer/CommonLineFibreDegree.lean#L50) — A geometric fibre of the actual zero subscheme computes the degree increase wherever the pulled-back map of lines is nonzero.
+- [`finiteScheme_fieldFibreLength_eq_finrank`](Normalizer/CommonLineFibreDegree.lean#L74) — Over a field the scheme-theoretic rank of a finite morphism is the dimension of the whole ring of functions.
+- [`schemeGeometricFibreLineDegree_sub_eq_zero_rank`](Normalizer/CommonLineFibreDegree.lean#L97) — Finite flat zero divisors compute their degree jump by a locally constant scheme rank.
+
+### CommonLineFiniteNeighborhood
+
+- [`schemeLineMorphismZeroIdeal_notMem_of_isIso_over`](Normalizer/CommonLineFiniteNeighborhood.lean#L15) — The intrinsic zero divisor misses every open on which the line map is invertible.
+- [`properCurveFamily_divisor_locallyFinite_of_omittedPoint`](Normalizer/CommonLineFiniteNeighborhood.lean#L48) — For a proper family of integral curves, omitting a point on one fibre makes the closed subscheme finite over some open neighborhood of the base point.
+- [`isFinite_pullback_fromSpec_of_restrict`](Normalizer/CommonLineFiniteNeighborhood.lean#L73) — A finite restriction remains finite over affine opens contained in that restriction.
+- [`markedLineMorphismZeroIdeal_exists_finiteChart`](Normalizer/CommonLineFiniteNeighborhood.lean#L87) — Near a mark where a line morphism is a local isomorphism, its zero subscheme is finite after base change to an affine neighborhood whose markings stay in the given chart.
+
+### ConstantMatrixH0
+
+- [`schemeModuleCohomologyEquiv₀_natural`](Normalizer/ConstantMatrixH0.lean#L18) — Naturality of the actual linear degree-zero cohomology/global-sections comparison for the given sheaf morphism.
+- [`schemeModuleCohomology_zero_global`](Normalizer/ConstantMatrixH0.lean#L27) — A zero actual H⁰ map sends every actual global section to zero.
+- [`schemeTrivializedConstantMatrix_eq_zero_of_H0_zero`](Normalizer/ConstantMatrixH0.lean#L47) — Vanishing of the H⁰ map of the specified trivialized constant-matrix morphism forces every coefficient to vanish.
+- [`properTrivialCoordinates_surjective`](Normalizer/ConstantMatrixH0.lean#L74) — Every scalar tuple is realized by the coordinates of an actual global section of a finite trivial bundle.
+- [`properTrivialCoordinatesEquiv`](Normalizer/ConstantMatrixH0.lean#L88) — The constructed scalar-coordinate linear equivalence for actual global sections of a finite trivial bundle.
+- [`properTrivialCoordinates_constantMatrix`](Normalizer/ConstantMatrixH0.lean#L96) — The actual global-section action in scalar coordinates is the ordinary matrix-times-vector map.
+- [`properTrivializedH0Coordinates`](Normalizer/ConstantMatrixH0.lean#L122) — The actual H⁰ coordinate linear equivalence for the specified global trivialization, composed from canonical cohomology/global-sections and sheaf-isomorphism comparisons.
+- [`properTrivializedH0Coordinates_constantMatrix`](Normalizer/ConstantMatrixH0.lean#L134) — The actual H⁰ map becomes the coefficient-matrix map under the constructed coordinates; no compatibility equality is assumed.
+- [`schemeTrivializedConstantMatrix_H0_finrank`](Normalizer/ConstantMatrixH0.lean#L156) — The image dimension of the actual H⁰ map equals the image dimension of the coefficient-matrix linear map.
+
+### CorankOneBaseChange
+
+- [`matrix_corankOne_kernel_baseChange`](Normalizer/CorankOneBaseChange.lean#L137) — If the residue kernel is one-dimensional and the fraction-field kernel is nonzero, the local kernel has a generator with a specified coordinate equal to one. Over every commutative base change, every kernel vector is uniquely its pivot coordinate times that same specialized generator.
+- [`matrixKernelEquivOfNormalizedGenerator`](Normalizer/CorankOneBaseChange.lean#L158) — A normalized generator gives an explicit linear isomorphism from the coefficient ring to the kernel. Its inverse is the specified coordinate.
+- [`matrix_corankOne_kernel_equiv_of_fibreDimensions`](Normalizer/CorankOneBaseChange.lean#L172) — Under the two fibre dimension hypotheses there is one local generator that identifies the kernel after every commutative base change with the new coefficient ring, taking 1 to the specialization of that same generator.
+- [`matrixKernelSpecialize`](Normalizer/CorankOneBaseChange.lean#L189) — Coordinatewise specialization of actual matrix-kernel vectors.
+- [`matrix_corankOne_residueKernel_surjective`](Normalizer/CorankOneBaseChange.lean#L195) — Every residue-field solution lifts to an actual solution over the local ring by lifting its single pivot coordinate.
+- [`matrix_corankOne_kernel_freeRankOne`](Normalizer/CorankOneBaseChange.lean#L215) — The kernel over the original local ring is a free module of rank one.
+- [`matrix_corankOne_kernel_tensorBaseChange`](Normalizer/CorankOneBaseChange.lean#L231) — For every commutative algebra, scalar extension of the actual local kernel is the kernel of the scalar-extended matrix. On a pure tensor the isomorphism is the canonical coordinatewise specialization multiplied by its scalar.
+
+### CorankOneEvaluation
+
+- [`schemeCorankOneEvaluationComplex`](Normalizer/CorankOneEvaluation.lean#L19) — The two morphisms are evaluation on the given sections and exterior multiplication by them.
+- [`schemeCorankOneEvaluation_stalk`](Normalizer/CorankOneEvaluation.lean#L34) — The three stalk conditions for exactness follow from independence in the residue field.
+- [`schemeCorankOneEvaluation_shortExact`](Normalizer/CorankOneEvaluation.lean#L66) — In rank n+1, fiberwise independence makes the actual evaluation complex short exact, with the determinant line as its quotient.
+
+### CorankOneFamilyModel
+
+- [`schemeStalkMatrix`](Normalizer/CorankOneFamilyModel.lean#L17) — The matrix of germs at a point of an open on which a differential is given.
+- [`schemeStalkMatrix_map_residue`](Normalizer/CorankOneFamilyModel.lean#L22) — The closed fibre of the stalk matrix is the original evaluation at the point.
+- [`schemeStalkMatrix_map_functionField`](Normalizer/CorankOneFamilyModel.lean#L29) — Passing from the stalk matrix to the function field takes the generic germ of each of the original coefficients.
+- [`schemeStalkMatrix_generic_kernelDimension`](Normalizer/CorankOneFamilyModel.lean#L38) — The dimension of the generic kernel of the stalk matrix is computed by the same model at the generic point of the base.
+- [`schemeStalkMatrixHasKernelGenerator`](Normalizer/CorankOneFamilyModel.lean#L50) — A normalized vector in the stalk complex spans its kernel after every ring base change. Its pivot coordinate recovers the coefficient of a kernel vector.
+- [`schemeStalkMatrix_hasKernelGenerator`](Normalizer/CorankOneFamilyModel.lean#L58) — One-dimensional nullity at the point and positive nullity at the generic point yield a universally generating normalized vector in the stalk complex.
+- [`schemeStalkMatrix_kernelLineEquiv`](Normalizer/CorankOneFamilyModel.lean#L71) — For a fixed chart differential with one-dimensional fibre kernels, its actual stalk kernel is free of rank one.
+- [`schemeTwoTermFibreModel_corankOne_stalk`](Normalizer/CorankOneFamilyModel.lean#L83) — Every point has a presenting matrix whose stalk kernel is universally generated by a normalized vector at each point of the chart. The equalities with the supplied dimensions are retained for that same matrix.
+
+### CorankOneFrame
+
+- [`corankOneWedge`](Normalizer/CorankOneFrame.lean#L13) — Wedge a variable vector with the prescribed ordered family.
+- [`corankOneWedge_self`](Normalizer/CorankOneFrame.lean#L18)
+- [`corankOneWedge_basis`](Normalizer/CorankOneFrame.lean#L23) — In a completed basis, wedging with the last n vectors reads the first coordinate.
+- [`corankOneWedge_surjective`](Normalizer/CorankOneFrame.lean#L33)
+- [`corankOneWedge_ker`](Normalizer/CorankOneFrame.lean#L40)
+- [`exists_basis_with_tail_of_residue_independent`](Normalizer/CorankOneFrame.lean#L58) — Independent residual columns in a free module of rank n+1 lift to a basis whose last n entries are the given vectors themselves.
+
+### CurveBundleDegree
+
+- [`schemeFiniteCurveCohomology_quotient_of_shortExact`](Normalizer/CurveBundleDegree.lean#L57) — A quotient inherits finite H⁰ and H¹ and vanishing in higher degrees from the first two terms of a short exact sequence of curve sheaves.
+- [`schemeCurveEuler_add_of_shortExact`](Normalizer/CurveBundleDegree.lean#L79) — Euler characteristic is additive in a short exact sequence whose first two terms have finite curve cohomology. The quotient finiteness follows by exactness.
+- [`schemeGenericBundleRank`](Normalizer/CurveBundleDegree.lean#L114) — Rank measured on the actual scheme-module stalk over the function field.
+- [`schemeCurveBundleDegree`](Normalizer/CurveBundleDegree.lean#L118) — Euler degree of a bundle, normalized by its intrinsic generic rank.
+- [`schemeGenericBundleRank_shortExact`](Normalizer/CurveBundleDegree.lean#L124) — The two intrinsic generic ranks at the ends of a short exact sequence sum to the middle rank when the middle generic fibre is finite-dimensional.
+- [`schemeCurveBundleDegree_shortExact`](Normalizer/CurveBundleDegree.lean#L138) — Intrinsic rank-normalized degree is additive across a short exact sequence of sheaves with finite curve cohomology and finite-dimensional middle generic fibre.
+- [`schemeGenericBundleRank_eq_one_of_lineCharts`](Normalizer/CurveBundleDegree.lean#L147) — A genuine local line frame identifies the generic stalk with the function field.
+- [`schemeCurveBundleDegree_eq_lineDegree`](Normalizer/CurveBundleDegree.lean#L155) — On locally trivial line bundles intrinsic degree coincides with the existing cohomological line degree, even for a line without a global section.
+- [`schemeCorankOneQuotientDegreesNonnegative`](Normalizer/CurveBundleDegree.lean#L163) — The nonnegative minimum-slope consequence on corank-one quotients. The condition quantifies over epimorphisms to finitely presented locally free sheaves of the indicated generic rank and refers only to the quotient's intrinsic degree.
+- [`schemeFinitePresentation_of_bundleCharts`](Normalizer/CurveBundleDegree.lean#L170) — Finite-rank bundle charts on individual neighborhoods imply finite presentation on the scheme.
+- [`properSmoothCurve_quasicoherent_higherCohomology_subsingleton`](Normalizer/CurveBundleDegree.lean#L187) — On a smooth proper integral curve every quasicoherent sheaf has vanishing cohomology in degrees at least two, by the two-affine cover.
+- [`properSmoothCurve_saturatedLineDegreesNonpositive_of_quotientDegrees`](Normalizer/CurveBundleDegree.lean#L206) — For a degree-zero vector bundle, nonnegative degrees of its corank-one bundle quotients imply the saturated-line bound used in the rank-seven evaluation theorem. The quotient is proved finitely presented and locally free from the line charts, regularity and torsion-freeness of its stalks.
+- [`properSmoothCurve_ambientLineQuotient_H0_finite`](Normalizer/CurveBundleDegree.lean#L249) — If the ambient sheaf has no global sections, the actual quotient by a line has finite H⁰: the boundary injects it into H¹ of the line.
+- [`properSmoothCurve_ambientLineQuotient_saturatedLineDegreesNonpositive`](Normalizer/CurveBundleDegree.lean#L267) — The ambient line quotient used in the genus-five bracket argument inherits the saturated-line bound from its corank-one quotient degrees, with only H¹ finiteness supplied for this particular vector bundle.
+
+### CurveEulerModification
+
+- [`schemeFiniteCurveCohomology`](Normalizer/CurveEulerModification.lean#L20) — Finiteness and vanishing needed to compute Euler characteristic in degrees zero and one.
+- [`schemeFiniteAcyclicCohomology`](Normalizer/CurveEulerModification.lean#L26) — Finite-dimensional degree-zero cohomology and vanishing in every positive degree.
+- [`schemeFiniteCurveCohomology_iff_of_acyclic_quotient`](Normalizer/CurveEulerModification.lean#L108) — An acyclic quotient with finite H⁰ preserves finiteness and curve vanishing in both directions, including when neither line has a global section.
+- [`schemeEuler_difference_of_acyclic_quotient`](Normalizer/CurveEulerModification.lean#L136) — The increment of the actual Euler characteristic is the finite quotient's H⁰ dimension.
+- [`schemeH0_surjective_of_finrank_add`](Normalizer/CurveEulerModification.lean#L163) — Equality in the H⁰ dimension bound of a short exact sequence forces every global cohomology class of the quotient to lift.
+- [`schemeModuleCohomologyIsoLinear`](Normalizer/CurveEulerModification.lean#L179) — A sheaf isomorphism induces a linear equivalence for the base-field action on cohomology.
+- [`schemeFiniteAcyclicCohomology_of_iso`](Normalizer/CurveEulerModification.lean#L196) — Finite acyclic cohomology transports through a sheaf isomorphism.
+- [`properSmoothCurve_unit_finiteCurveCohomology`](Normalizer/CurveEulerModification.lean#L206) — The structure sheaf supplies the base case for passing between lines by finite modifications.
+
+### CurveEulerSupport
+
+- [`schemeModuleCohomologyGraded`](Normalizer/CurveEulerSupport.lean#L22) — Packages actual Hⁿ with the structure-morphism-induced scalar actions as a graded family in ModuleCat.
+- [`schemeModuleCohomologyEuler`](Normalizer/CurveEulerSupport.lean#L29) — Applies the full alternating Euler sum to the actual graded family; the definition alone asserts neither finiteness nor bounded support.
+- [`schemeModuleCohomology_support_subset_zero_one`](Normalizer/CurveEulerSupport.lean#L34) — Actual vanishing in every degree at least two forces rank support into {0,1}.
+- [`schemeModuleCohomology_finite_of_curve_support`](Normalizer/CurveEulerSupport.lean#L49) — Finite H⁰ and H¹ together with actual higher vanishing prove finiteness of every cohomology module.
+- [`schemeModuleCohomologyEuler_eq_zero_sub_one`](Normalizer/CurveEulerSupport.lean#L68) — Under those finiteness and actual-vanishing hypotheses, the full Euler sum equals the integer h⁰−h¹.
+- [`schemeSectionLine_positiveCohomology_surjective`](Normalizer/CurveEulerSupport.lean#L102) — For each n, the actual section map Hⁿ⁺¹(O)→Hⁿ⁺¹(L) is surjective because the actual quotient has vanishing positive cohomology.
+- [`schemeSectionLine_higher_vanishing_of_structure`](Normalizer/CurveEulerSupport.lean#L125) — Transfers actual Hⁿ(O)=0 for n≥2 to actual Hⁿ(L)=0, using the specified section and genuine curve/chart hypotheses.
+
+### DegreeOneEvaluationBaseChange
+
+- [`properSmoothCurve_lineMorphismZero_isIso`](Normalizer/DegreeOneEvaluationBaseChange.lean#L18) — A nonzero map from a trivialized line to a degree-one line on a smooth proper integral curve cuts out a single reduced rational point.
+- [`properSmoothFamily_evaluationSection_of_fibreBaseChange`](Normalizer/DegreeOneEvaluationBaseChange.lean#L37) — A relative degree-one line whose direct image is a line has a canonical section of the family as soon as the actual H⁰ comparison is nonzero on each geometric fibre. The proof computes the fibre ideal by pullback.
+
+### DegreeOneNaturalEvaluation
+
+- [`schemeHasNaturalAffineCohomologyModel`](Normalizer/DegreeOneNaturalEvaluation.lean#L17) — A finite matrix over each affine chart describes the actual direct-image sheaf there and the cohomology of every geometric fibre on that chart. The degree-zero comparison commutes with specialization of section germs.
+- [`properSmoothFamily_degreeOneDirectImage_of_naturalModel`](Normalizer/DegreeOneNaturalEvaluation.lean#L25) — In a natural affine model for a generically effective degree-one line, the direct image is a line and the canonical H⁰ base-change morphism is an isomorphism over the algebraic closure of each residue field.
+- [`properSmoothFamily_degreeOneSection_of_naturalModel`](Normalizer/DegreeOneNaturalEvaluation.lean#L62) — A natural affine cohomology model makes a generically effective degree-one line determine a section over the whole base. Finite presentation and rank one of the direct image, nonvanishing of evaluation on every geometric fibre, and the scheme structure of the relative divisor all follow.
+
+### DegreeTwoBracketKernel
+
+- [`schemeModuleHomFrameIso`](Normalizer/DegreeTwoBracketKernel.lean#L17) — Evaluation at a local generator of the source line identifies the whole restricted internal-Hom sheaf with its target.
+- [`degreeTwoBracket_constant_kernel`](Normalizer/DegreeTwoBracketKernel.lean#L68) — The projected bracket kills five split constant directions. When the dual line has no section, the full bracket kills all five. Otherwise it kills a split four-dimensional subbundle of those five. The two degrees concern the actual dual and projected target.
+- [`degreeTwoBracket_exclusion`](Normalizer/DegreeTwoBracketKernel.lean#L133) — The (2,10) bracket data are impossible under the stated curve, degree and generic Lie hypotheses. The two section cases give ranks four and five in a normalizer kernel which can contain at most two constant directions.
+
+### DirectImageFinitePresentation
+
+- [`schemeAffineMatrixKernelChart`](Normalizer/DirectImageFinitePresentation.lean#L22) — An affine chart identifying an actual sheaf with the sheaf of a matrix kernel.
+- [`schemeSheaf_isFinitePresentation_of_affineMatrixKernelCharts`](Normalizer/DirectImageFinitePresentation.lean#L29) — Over a locally Noetherian base, affine sheaf identifications with kernels of finite matrices give finite presentation of the original sheaf.
+- [`affineMatrixKernelStalkEquiv`](Normalizer/DirectImageFinitePresentation.lean#L71) — The stalk of the associated sheaf of a finite matrix kernel identifies canonically with the kernel of its matrix of local coefficients. This holds in every corank.
+- [`affineMatrixKernelStalkEquiv_toStalk`](Normalizer/DirectImageFinitePresentation.lean#L99) — On germs of vectors over the affine ring, the stalk equivalence localizes each individual coordinate by the canonical ring homomorphism.
+- [`affineChartPointRec`](Normalizer/DirectImageFinitePresentation.lean#L146) — Transport a construction indexed by the affine spectrum to the points of its chart.
+- [`affineChartPointRec_fromSpec`](Normalizer/DirectImageFinitePresentation.lean#L150)
+- [`schemeAffineMatrixKernelStalkEquiv`](Normalizer/DirectImageFinitePresentation.lean#L160) — The explicit stalk equivalence induced by an affine matrix-kernel chart sends the stalk of the original sheaf to the kernel of the matrix of germs.
+
+### DivisorRestrictionQuotient
+
+- [`schemeDivisorRestriction`](Normalizer/DivisorRestrictionQuotient.lean#L17) — The closed-immersion adjunction unit restricts a sheaf to the divisor and pushes it back to the ambient scheme.
+- [`schemeLineMorphism_comp_divisorRestriction`](Normalizer/DivisorRestrictionQuotient.lean#L102) — A map between line bundles followed by restriction to its zero subscheme vanishes.
+- [`schemeLineMorphismRestrictionCokernelIso`](Normalizer/DivisorRestrictionQuotient.lean#L121) — The cokernel of a map of line bundles is the pushforward of its target restricted to its scheme-theoretic zero subscheme.
+- [`schemeLineMorphismRestrictionCokernelIso_π_hom`](Normalizer/DivisorRestrictionQuotient.lean#L127) — The cokernel comparison carries the quotient projection to the restriction unit.
+- [`schemeLineMorphismDivisorComplex`](Normalizer/DivisorRestrictionQuotient.lean#L134) — The sequence with actual restriction to a prescribed divisor whose ideal is the zero ideal of the line map.
+- [`schemeLineMorphismDivisorComplexIso`](Normalizer/DivisorRestrictionQuotient.lean#L139) — The identification of the third terms gives an isomorphism of short complexes, including the differential into the restriction.
+
+### DivisorSectionInclusion
+
+- [`schemeDivisorIdealInclusion`](Normalizer/DivisorSectionInclusion.lean#L15) — An inclusion of defining ideals induces the restriction of ideal modules.
+- [`lineSheaf_sections_injective_of_nonzero_value`](Normalizer/DivisorSectionInclusion.lean#L32) — A nonzero value on one global section makes a morphism between lines on an integral scheme injective on global sections.
+- [`schemeEffectiveDivisor_finrank_one_of_le`](Normalizer/DivisorSectionInclusion.lean#L60) — For nested effective divisors on an integral scheme, a unique section up to scalar for the larger divisor gives the same conclusion for the smaller.
+
+### FactorialCommonLine
+
+- [`schemeLocallyFactorial_commonLine_chart`](Normalizer/FactorialCommonLine.lean#L64) — Near any specified point of a locally factorial integral scheme, a line and the structure sheaf have a common global subline whose two inclusions are both isomorphisms on a neighbourhood of that point.
+
+### FibreEvaluationComparison
+
+- [`schemeEvaluationPullbackIso`](Normalizer/FibreEvaluationComparison.lean#L19) — The two pullbacks of the direct image to the base-changed total space.
+- [`schemeH0BaseChangeMap`](Normalizer/FibreEvaluationComparison.lean#L28) — The canonical degree-zero base-change map. Its adjoint is the pullback of the evaluation counit along the upper horizontal map of the square.
+- [`schemeH0BaseChangeMap_evaluation`](Normalizer/FibreEvaluationComparison.lean#L37) — Pulling the comparison back along the fibre structure map and composing with its counit recovers the pulled-back relative evaluation.
+- [`schemePullback_relativeEvaluation_ne_zero_iff`](Normalizer/FibreEvaluationComparison.lean#L46) — The actual counit is nonzero on the base change precisely when its canonical degree-zero base-change comparison is nonzero.
+- [`schemePullback_relativeEvaluation_ne_zero_of_surjective_sections`](Normalizer/FibreEvaluationComparison.lean#L60) — Surjectivity of the actual comparison on global sections is sufficient whenever the base-changed sheaf has a nonzero section.
+- [`schemePullback_relativeEvaluation_ne_zero_of_epi`](Normalizer/FibreEvaluationComparison.lean#L73) — A surjective H⁰ comparison with a nonzero space of sections makes the actual pulled-back relative evaluation nonzero.
+- [`schemeGeometricFibre_relativeEvaluation_ne_zero_of_epi`](Normalizer/FibreEvaluationComparison.lean#L86) — For the actual geometric fibre, positive H⁰ and an epimorphic comparison suffice for nonvanishing of the pulled-back counit.
+- [`schemeH0BaseChangeMap_exists_section`](Normalizer/FibreEvaluationComparison.lean#L110) — In any trivialization of its source, a nonzero pulled-back counit yields a nonzero global section of the base-changed sheaf representing that counit.
+
+### FiniteFibreLengthBound
+
+- [`finiteMorphism_affine_fieldFibreLength_bound`](Normalizer/FiniteFibreLengthBound.lean#L15) — A finite algebra over an affine base has one bound for the lengths of all of its fibres over arbitrary field-valued points.
+- [`schemeGeometricFibreLength_bound_on_affine`](Normalizer/FiniteFibreLengthBound.lean#L52) — On any affine open where a morphism becomes finite, lengths of its geometric fibres are bounded by a single integer on the entire open.
+- [`schemeGeometricFibreLineDegree_bddBelow_of_local_commonLine`](Normalizer/FiniteFibreLengthBound.lean#L74) — Finite denominator divisors for local common-line presentations give a uniform lower bound on all geometric fibre degrees, even without flatness of those divisors.
+
+### FiniteTwistDegree
+
+- [`discreteClosedPushforward_isoOfLocal`](Normalizer/FiniteTwistDegree.lean#L45) — A sheaf locally isomorphic to a module pushed forward from a discrete closed subscheme is globally isomorphic to that module. The separating opens retain the entire nonreduced module at each support point.
+- [`finiteClosedPushforward_lineTwistIso`](Normalizer/FiniteTwistDegree.lean#L100) — A line twist preserves the entire pushed-forward module of a finite closed subscheme over a field, including its nilpotent structure.
+- [`lineTwistCokernelIso`](Normalizer/FiniteTwistDegree.lean#L120) — Exactness of the line twist identifies the cokernel of the twisted monomorphism with the twist of the original cokernel.
+- [`lineTwistCokernelIso_of_finiteClosed`](Normalizer/FiniteTwistDegree.lean#L139) — Twisting a monomorphism with finite closed cokernel leaves the cokernel isomorphic to its original value as a module sheaf on the ambient scheme.
+- [`lineMono_cokernel_finiteClosedStructure_of_scalar`](Normalizer/FiniteTwistDegree.lean#L162) — A finite closed structure-sheaf model for monic scalar line maps yields one for each monomorphism of two lines. On each frame of the target the untwisted cokernel agrees with its scalar reduction.
+- [`closedStructurePushforwardH0Equiv`](Normalizer/FiniteTwistDegree.lean#L208) — Degree-zero cohomology of the pushed-forward structure sheaf is the coordinate ring of the full source, linearly over the specified field.
+- [`finiteClosedStructurePushforward_cohomology`](Normalizer/FiniteTwistDegree.lean#L220) — The structure sheaf of a finite closed subscheme has finite-dimensional ambient degree-zero cohomology and vanishing ambient cohomology in every positive degree.
+
+### FlasqueCohomology
+
+- [`freeAbelianSheafEvaluation_restrict`](Normalizer/FlasqueCohomology.lean#L18) — Evaluation on represented free abelian sheaves respects restriction.
+- [`injectiveAbelianSheaf_isFlasque`](Normalizer/FlasqueCohomology.lean#L54) — Every actual injective abelian sheaf is flasque.
+- [`flasqueAbelianSheaf_H1_subsingleton`](Normalizer/FlasqueCohomology.lean#L81) — A flasque actual abelian sheaf has vanishing first cohomology.
+- [`flasqueAbelianSheaf_positiveCohomology_subsingleton`](Normalizer/FlasqueCohomology.lean#L103) — Every positive degree of actual flasque abelian-sheaf cohomology vanishes. The proof uses the canonical injective embedding and its actual cokernel.
+
+### FlatFieldFibreLineSections
+
+- [`schemeLine_exists_finite_affine_frames`](Normalizer/FlatFieldFibreLineSections.lean#L17) — A line on a quasi-compact scheme has a finite cover by affine open trivializations.
+- [`schemeBundleFibreSectionMap_affineLine_isBaseChange`](Normalizer/FlatFieldFibreLineSections.lean#L33) — The fibre section map on an affine trivialization presents scalar extension.
+- [`schemeBundleFibreSectionMap_flat_isBaseChange`](Normalizer/FlatFieldFibreLineSections.lean#L63) — Over an affine base, any flat field-valued point commutes with global sections of a line on a quasi-compact separated family.
+- [`schemeFieldPointScalar_flat`](Normalizer/FlatFieldFibreLineSections.lean#L81) — A flat field-valued morphism to an affine scheme is flat on global scalars.
+- [`schemeGeometricGenericPoint_flat`](Normalizer/FlatFieldFibreLineSections.lean#L86) — The algebraic closure of the generic residue field defines a flat geometric point.
+- [`schemeBundleFibreSectionMap_geometricGeneric_isBaseChange`](Normalizer/FlatFieldFibreLineSections.lean#L97) — The comparison at the geometric generic point is an isomorphism on global sections, with its source and target given by the actual family and fibre sheaves.
+- [`schemeBundleFibreSectionMap_tensorGlobalSections`](Normalizer/FlatFieldFibreLineSections.lean#L108) — In the usual direct-image and fibre modules, the scalar-extension comparison takes each original section to its image under the pullback unit.
+
+### FlatSectionsOnFiniteCover
+
+- [`sheafCoverSectionRestriction`](Normalizer/FlatSectionsOnFiniteCover.lean#L15) — Restriction from a covered open to the family of its covering opens.
+- [`sheafCoverSectionDifference`](Normalizer/FlatSectionsOnFiniteCover.lean#L19) — Difference of the two restrictions to every pairwise intersection.
+- [`sheafCoverSectionRestriction_injective`](Normalizer/FlatSectionsOnFiniteCover.lean#L25) — Sections are determined by all restrictions to a cover.
+- [`sheafCoverSectionRestriction_exact`](Normalizer/FlatSectionsOnFiniteCover.lean#L31) — Compatible tuples of local sections are exactly the restrictions of sections on the union.
+- [`sectionsIsBaseChange`](Normalizer/FlatSectionsOnFiniteCover.lean#L52) — A natural transformation into restriction of scalars is base change at an open when the tensor-product lift of its component is bijective.
+- [`sectionsIsBaseChange_of_finite_cover`](Normalizer/FlatSectionsOnFiniteCover.lean#L60) — Over a flat algebra, base change on a finite cover and on its pairwise intersections implies base change on the covered open.
+
+### FractionResidual
+
+- [`compatible_fraction_residual`](Normalizer/FractionResidual.lean#L9) — Pairwise fraction compatibility and an existing localized lift force the remaining fraction residual to be killed by the displayed power.
+
+### FullFlagBracketVanishing
+
+- [`schemeTrivializedHom_localEquation_dvd`](Normalizer/FullFlagBracketVanishing.lean#L37) — On each subopen of a dual-line chart, the chosen section's local equation divides the entire internal-Hom value of a map between trivialized bundles.
+- [`schemeTrivializedHom_stalk_divisible`](Normalizer/FullFlagBracketVanishing.lean#L61) — A divisor of the germ of the generating section's local equation divides every value of the actual internal-Hom map on the stalk.
+- [`ambientLineBracket_stalk_divisible_of_dualSection`](Normalizer/FullFlagBracketVanishing.lean#L93) — For every ambient stalk vector and every vector in the line stalk, the projected bracket is divisible by each divisor of the dual section's local equation. In particular a third-order zero gives third-order divisibility.
+
+### FullRankEvaluation
+
+- [`schemeClosedPoint_independentFiberCoordinates`](Normalizer/FullRankEvaluation.lean#L18) — Independent global sections stay independent over the residue field of a closed point if evaluation there has zero kernel. The number of sections can differ from the bundle rank.
+- [`properSmoothCurve_fullRankEvaluation_isIso_of_line_degree_bound`](Normalizer/FullRankEvaluation.lean#L60) — Rank-many independent global sections of a bundle with nonpositive saturated line degrees give a global trivialization by those very sections. This applies in particular to the seven sections of the genus-five (3,11) branch.
+- [`properSmoothCurve_globalSections_finrank_le_of_line_degree_bound`](Normalizer/FullRankEvaluation.lean#L107) — On a smooth proper curve, the same slope bound makes the full space of global sections finite-dimensional and bounds its dimension by the rank.
+- [`properSmoothCurve_globalSections_finrank_lt_of_det_degree_ne_zero`](Normalizer/FullRankEvaluation.lean#L135) — A bundle of positive rank with nonzero determinant degree admits strictly fewer sections than its rank under the saturated-line degree bound.
+
+### FunctionFieldGonality
+
+- [`schemeFunctionFieldDegree`](Normalizer/FunctionFieldGonality.lean#L77) — The degree of a function is the degree of the actual generic field over its subfield generated by that function and the base-field constants.
+- [`finiteProjectiveLineMap_fibreLength_eq_functionFieldDegree`](Normalizer/FunctionFieldGonality.lean#L144) — For any finite morphism and nonconstant generic chart parameter, the length of the zero fibre equals the function-field degree of that morphism.
+- [`finiteProjectiveLineMap_chart_surjective_of_degree_one`](Normalizer/FunctionFieldGonality.lean#L159) — A finite degree-one map is surjective on coordinate rings on the chart of its nonconstant generic parameter.
+- [`properSmoothCurve_functionFieldDegree_pos`](Normalizer/FunctionFieldGonality.lean#L169) — Every nonconstant rational function on a proper smooth curve has positive degree.
+- [`schemeFunctionFieldGonalityAtLeastThree`](Normalizer/FunctionFieldGonality.lean#L179) — Function-field gonality at least three, using the customary degree index for every nonconstant rational function.
+- [`schemeNoPoleFunctionOfLengthLE_of_functionFieldDegreeLowerBound`](Normalizer/FunctionFieldGonality.lean#L185) — A strict lower bound on nonconstant function degrees rules out functions with polar support contained in any finite subscheme of length at most n.
+- [`schemeNoSmallPoleFunction_of_functionFieldGonality`](Normalizer/FunctionFieldGonality.lean#L209) — The usual gonality condition implies the polar bound of length two.
+- [`schemeFunctionField_rational_of_degree_one`](Normalizer/FunctionFieldGonality.lean#L217) — A degree-one function over an algebraically closed field identifies the curve's function field with the rational function field, over the specified base-field constants.
+- [`schemeFunctionFieldGonality_of_nonrational_noDegreeTwo`](Normalizer/FunctionFieldGonality.lean#L230) — Nonrationality excludes degree one; the absence of a quadratic rational subfield excludes degree two. On a proper smooth curve the actual map makes the degree positive.
+
+### GenericFibreStalk
+
+- [`schemeGenericPoint_flat`](Normalizer/GenericFibreStalk.lean#L18) — The residue-field point of an integral scheme is flat at its generic point.
+- [`schemeGenericFibre_stalkEquiv`](Normalizer/GenericFibreStalk.lean#L47) — The generic-fibre inclusion identifies the local ring at a fibre point with the actual local ring of the total space.
+- [`schemeGenericFibre_stalk_dim_le_one`](Normalizer/GenericFibreStalk.lean#L56) — Fibre dimension bounds the dimension of the actual total-space local ring over the generic point, without flatness or smoothness hypotheses on the family.
+- [`schemeGenericFibre_stalk_isPrincipalIdealRing`](Normalizer/GenericFibreStalk.lean#L64) — At a point of the generic fibre of a smooth family of integral schemes whose generic fibre has dimension at most one, the total-space local ring is principal.
+
+### GenericSubspaceClosure
+
+- [`schemeStalkToGeneric`](Normalizer/GenericSubspaceClosure.lean#L18) — The map from a module stalk to the generic fibre along specialization.
+- [`schemeStalkToGeneric_germ`](Normalizer/GenericSubspaceClosure.lean#L22) — Taking a germ on an open neighborhood and then passing to the generic point agrees with taking the original generic germ.
+- [`schemeStalkToGeneric_smul`](Normalizer/GenericSubspaceClosure.lean#L28) — Specialization to the generic point respects the local ring's embedding into the function field.
+- [`schemeGenericSubspaceClosure`](Normalizer/GenericSubspaceClosure.lean#L40) — The full-base subsheaf of regular sections whose generic germ belongs to W.
+- [`schemeGenericSubspaceClosure_stalk`](Normalizer/GenericSubspaceClosure.lean#L57) — On every stalk the closure is exactly the inverse image of W.
+- [`schemeGenericSubspaceClosure_generic_range`](Normalizer/GenericSubspaceClosure.lean#L73) — The generic fibre of the closure recovers the original subspace.
+- [`schemeGenericSubspaceClosure_quotient_torsionFree`](Normalizer/GenericSubspaceClosure.lean#L80) — Its actual quotient in the ambient sheaf is torsion-free at all points.
+- [`schemeGenericSubspaceClosure_lift`](Normalizer/GenericSubspaceClosure.lean#L94) — A map whose generic image lies in W factors through the canonical closure.
+- [`schemeGenericSubspaceClosure_lift_ι`](Normalizer/GenericSubspaceClosure.lean#L110) — Composing the lift with the inclusion is the original map.
+- [`schemeStalkToGeneric_coord`](Normalizer/GenericSubspaceClosure.lean#L122) — In a bundle chart the generic coordinates are the images of the stalk coordinates.
+- [`schemeStalkToGeneric_injective_of_frame`](Normalizer/GenericSubspaceClosure.lean#L133) — A bundle stalk embeds in its generic fibre over an integral scheme.
+
+### GeometricFibreLineFrame
+
+- [`schemeIsoOfTopChart`](Normalizer/GeometricFibreLineFrame.lean#L22) — A frame is a global isomorphism when its chart is the entire scheme.
+- [`schemeLineOnField_exists_frame`](Normalizer/GeometricFibreLineFrame.lean#L36) — A line over a field has a global frame, obtained by taking the chart at the unique point of its spectrum.
+- [`schemeGeometricFibre_baseLine_exists_frame`](Normalizer/GeometricFibreLineFrame.lean#L46) — The pullback of a base line is globally trivial on the full geometric fibre, even when the line has no global frame on the base.
+- [`schemeLineHom_degree_of_sourceFrame`](Normalizer/GeometricFibreLineFrame.lean#L65) — On a curve a line of homomorphisms from a globally trivial line has the same degree as its target.
+
+### GeometricH0BaseChangeIso
+
+- [`schemeSinglePointModule_isIso_of_bijective_top`](Normalizer/GeometricH0BaseChangeIso.lean#L35) — On a scheme with at most one point, a map of module sheaves that is bijective on global sections is an isomorphism.
+- [`schemeGeometricH0BaseChangeMap_isIso`](Normalizer/GeometricH0BaseChangeIso.lean#L49) — When the relative direct image is a line, fibre H⁰ is one-dimensional, and some actual germ specializes nontrivially, the canonical geometric degree-zero base-change map is an isomorphism.
+
+### GeometricH0Specialization
+
+- [`schemeConstantPoint_preimage_top`](Normalizer/GeometricH0Specialization.lean#L19) — A neighbourhood of the image of a constant-on-points map has full inverse image.
+- [`schemePointPullbackStalkToGlobal`](Normalizer/GeometricH0Specialization.lean#L50) — Pull a germ of a sheaf on the base back to a global section on a scheme whose underlying points all lie above the given point.
+- [`schemePointPullbackStalkToGlobal_germ`](Normalizer/GeometricH0Specialization.lean#L57) — On a germ represented on U, specialization applies the pullback unit on U and identifies the inverse image of U with the whole source.
+- [`schemeGeometricPointAt_apply`](Normalizer/GeometricH0Specialization.lean#L72) — The underlying image of the chosen geometric point is b.
+- [`schemeGeometricH0Specialization`](Normalizer/GeometricH0Specialization.lean#L78) — A germ of the relative direct image specializes canonically to an actual global section of the geometric fibre via the degree-zero comparison map.
+- [`schemeGeometricH0Specialization_germ`](Normalizer/GeometricH0Specialization.lean#L85) — The specialization of a represented germ is the comparison applied to the pullback of that very local section to the geometric point.
+- [`schemeGeometricH0Specialization_eq_zero_of_baseChange_zero`](Normalizer/GeometricH0Specialization.lean#L99) — A zero canonical sheaf comparison specializes every germ to zero.
+
+### GlobalNormalizerBoundary
+
+- [`normalizerLineCharacter_action_on_open`](Normalizer/GlobalNormalizerBoundary.lean#L34) — The frame character acts on every line section over an arbitrary open.
+- [`normalizerQuotient_global_boundary_of_vanishing`](Normalizer/GlobalNormalizerBoundary.lean#L54) — If the ambient bundle has no nonzero global section, every pair of global normalizer quotient sections obeys the bracket identity for the actual character.
+- [`bracketKernel_trivial_rank_lt_three`](Normalizer/GlobalNormalizerBoundary.lean#L131) — Any constant subbundle of the actual bracket kernel has rank at most two when the ambient bundle has no global sections and has generic Lie algebra sl₃.
+
+### H0SpecializationNaturality
+
+- [`schemePointPullbackStalkToGlobal_naturality`](Normalizer/H0SpecializationNaturality.lean#L17) — Pulling a base germ back to the whole geometric point commutes with morphisms of modules on the base.
+- [`schemeH0BaseChangeMap_naturality`](Normalizer/H0SpecializationNaturality.lean#L34) — Naturality of the degree-zero cohomology base-change morphism on any Cartesian square of schemes.
+- [`schemeGeometricH0Specialization_naturality`](Normalizer/H0SpecializationNaturality.lean#L55) — Specializing the image of a direct-image germ is the image of its specialization under the actual pullback of the sheaf morphism to the fibre.
+
+### HighDegreeCurveVanishing
+
+- [`properSmoothCurve_hom_degree_sub`](Normalizer/HighDegreeCurveVanishing.lean#L20) — The degree of Hom between two line bundles is target degree minus source degree.
+- [`properSmoothCurve_exists_section_of_genus_le_degree`](Normalizer/HighDegreeCurveVanishing.lean#L34) — A line of degree at least the genus has a nonzero section, by its Euler characteristic and finite curve cohomology.
+- [`properSmoothCurve_H1_vanish_of_degree_gap`](Normalizer/HighDegreeCurveVanishing.lean#L56) — If a source line has vanishing H¹, any line at least g degrees higher has vanishing H¹. A nonzero map into the target exists, and its quotient has finite support.
+- [`properSmoothCurve_H1_vanish_of_acyclic_testLine`](Normalizer/HighDegreeCurveVanishing.lean#L80) — An acyclic line of degree g−1 supplies the usual 2g−1 vanishing threshold.
+
+### HigherMayerVietoris
+
+- [`twoOpenCohomology_succ_subsingleton`](Normalizer/HigherMayerVietoris.lean#L20) — For an actual two-open cover, local vanishing in degree n+1 and intersection vanishing in degree n force global vanishing in degree n+1.
+- [`schemeTwoOpen_higherCohomology_subsingleton`](Normalizer/HigherMayerVietoris.lean#L52) — The same actual Mayer–Vietoris implication in degree n≥2, with local inputs expressed as cohomology of the actual restricted module sheaves.
+- [`schemeTwoOpen_higherCohomology_of_local_positive`](Normalizer/HigherMayerVietoris.lean#L80) — Positive acyclicity of the actual restrictions to the two opens and their intersection gives all actual global cohomology vanishings above one.
+- [`schemeTwoAffine_higherCohomology_of_affine_acyclicity`](Normalizer/HigherMayerVietoris.lean#L101) — Conditional two-affine vanishing: an affine-intersection cover and positive acyclicity on the actual affine restrictions imply the global higher vanishing. No global vanishing or dimension statement is an input.
+
+### InjectiveFinitePatching
+
+- [`injective_finset_fraction_patching`](Normalizer/InjectiveFinitePatching.lean#L15) — Simultaneous extension of compatible fractions indexed by a finite set. The induction preserves all earlier fractions using a supported correction.
+- [`injective_finite_fraction_patching`](Normalizer/InjectiveFinitePatching.lean#L84) — Compatible fractions over any finite family have a common global representative in an injective module over a Noetherian ring.
+
+### InjectiveSupportedLocalization
+
+- [`annihilator_smul_pow_stabilizes`](Normalizer/InjectiveSupportedLocalization.lean#L15) — Noetherianness stabilizes the annihilators of successive multiples of one element, without a finiteness assumption on its ambient module.
+- [`injective_supported_denominator_clearing`](Normalizer/InjectiveSupportedLocalization.lean#L36) — In an injective module over a Noetherian ring, a fraction of an element annihilated by `J` has a representative still annihilated by `J`. The equality is stated by clearing a power of the denominator.
+
+### InjectiveTildeFlasque
+
+- [`injectiveModule_tilde_isFlasque`](Normalizer/InjectiveTildeFlasque.lean#L18) — An actual injective module over a Noetherian ring has a flasque actual associated abelian sheaf. No local or global acyclicity, supplied section extension, or finite-fraction patching premise is assumed.
+
+### LineBidual
+
+- [`schemeModuleSheafMapFromSections`](Normalizer/LineBidual.lean#L72) — Compatible linear maps on sections determine a morphism of module sheaves.
+- [`moduleSheaf_isIso_of_cover`](Normalizer/LineBidual.lean#L155) — Sectionwise bijectivity on subopens of a cover detects an isomorphism of module sheaves.
+
+### LineCokernelBaseChange
+
+- [`schemeLineMorphismZeroIdeal_zero`](Normalizer/LineCokernelBaseChange.lean#L15) — The zero morphism of line bundles cuts out the entire scheme.
+- [`schemeLineMorphism_mono_of_ne_zero`](Normalizer/LineCokernelBaseChange.lean#L32) — A line morphism which is nonzero anywhere on an integral scheme is injective.
+- [`schemePullback_lineMorphism_mono_of_outside`](Normalizer/LineCokernelBaseChange.lean#L45) — On an integral test scheme meeting the complement of the zero locus, the pullback of a line morphism is monic. The test morphism need not be flat.
+- [`schemePullback_shortExact_of_mono`](Normalizer/LineCokernelBaseChange.lean#L64) — Pullback preserves the middle and right of a right exact sequence of module sheaves. Injectivity of the pulled-back first map makes the resulting sequence short exact.
+- [`schemeLineCokernelSequence_pullback_shortExact`](Normalizer/LineCokernelBaseChange.lean#L74) — The actual cokernel sequence remains short exact after integral base change meeting the complement of the line morphism's zero scheme.
+
+### LineCommonSection
+
+- [`smoothCurve_fraction_or_inverse_regular`](Normalizer/LineCommonSection.lean#L53) — Around any point on a smooth integral curve, either a prescribed rational function or its reciprocal is represented by a regular function on the chart.
+- [`schemeRationalSectionGraph`](Normalizer/LineCommonSection.lean#L98) — The graph of a generic section inside the direct sum of the structure sheaf and the given line. Its definition makes sense even outside the section's regular locus.
+- [`smoothCurve_rationalSectionGraph_subline`](Normalizer/LineCommonSection.lean#L242) — The graph of any nonzero rational section on a smooth integral curve is a line bundle. Its two projections are monomorphisms even where the section has a zero or a pole.
+- [`smoothCurve_localSection_denominator`](Normalizer/LineCommonSection.lean#L266) — Clearing a local section's poles by a common subline. Over its domain the denominator has a section mapping to one, and the numerator is the product of the denominator with the original section on every subopen.
+- [`smoothCurve_exists_common_subline`](Normalizer/LineCommonSection.lean#L305) — An arbitrary line bundle and the structure sheaf on a smooth integral curve contain a common line bundle. No global section of the original line is required.
+
+### LineDegreeAdditivity
+
+- [`schemeLineCharts`](Normalizer/LineDegreeAdditivity.lean#L19) — Local triviality of rank one, expressed using actual scheme opens and sheaf isomorphisms.
+- [`properCurve_lineMono_cokernel_finiteClosedStructure`](Normalizer/LineDegreeAdditivity.lean#L24) — An inclusion of two line bundles has a quotient isomorphic to the structure module of a finite closed subscheme. The isomorphism need not be canonical.
+- [`properSmoothCurve_line_finiteCurveCohomology`](Normalizer/LineDegreeAdditivity.lean#L49) — Finiteness of H⁰ and H¹ and higher vanishing for every locally trivial line, including lines without a global section.
+- [`schemeLineCharts_internalHom`](Normalizer/LineDegreeAdditivity.lean#L60) — The internal Hom of two locally trivial lines is locally trivial of rank one.
+- [`properSmoothCurve_lineHom_degree`](Normalizer/LineDegreeAdditivity.lean#L91) — The degree of Hom(M,Q) is the sum of the degrees of the dual of M and Q. No section or effectivity assumption is needed on either line.
+
+### LineMorphismZero
+
+- [`schemeLineMorphismCoefficient`](Normalizer/LineMorphismZero.lean#L18) — The single matrix entry of a morphism in a pair of line frames.
+- [`schemePullbackLineChart_unit_frame`](Normalizer/LineMorphismZero.lean#L26) — The pullback adjunction unit takes a section expressed in a line frame to the same section in the induced frame, with its coordinate pulled back.
+- [`schemeLineMorphismCoefficient_pullback`](Normalizer/LineMorphismZero.lean#L41) — For an arbitrary scheme morphism, the coefficient of the actual pullback map in the induced line frames is the pullback of the original coefficient.
+- [`schemeLineMorphismSection`](Normalizer/LineMorphismZero.lean#L62) — A morphism of sheaves is a global section of its actual Hom sheaf.
+- [`schemeLineMorphismSection_equation`](Normalizer/LineMorphismZero.lean#L67) — In the Hom-line frame coming from a frame of the source and target, the local equation of the Hom section is the single matrix entry.
+- [`schemeLineMorphismCoefficient_restrict`](Normalizer/LineMorphismZero.lean#L80) — The relative coefficient restricts as an ordinary regular function.
+- [`schemeLineMorphismCoefficient_pullback_appLE`](Normalizer/LineMorphismZero.lean#L89) — The pullback coefficient on any smaller open is the image under the actual restriction-of-sections homomorphism for that open.
+- [`schemeLineMorphismZeroIdeal`](Normalizer/LineMorphismZero.lean#L100) — The zero ideal of a morphism of two lines is the zero ideal of its canonical section of the Hom line.
+- [`schemeLineMorphismZeroIdeal_eq_on_charts`](Normalizer/LineMorphismZero.lean#L112) — Any finite genuine chart cover of the Hom line computes the same zero ideal for the given two-line morphism.
+- [`schemeRelativeEvaluationZeroIdeal_eq_lineMorphismZeroIdeal`](Normalizer/LineMorphismZero.lean#L129) — The existing relative-evaluation zero ideal is the zero ideal of the actual counit as a morphism of lines.
+- [`schemeLineMorphismZeroIdeal_ideal_eq_span_of_le`](Normalizer/LineMorphismZero.lean#L137) — On an affine subopen of any pair of frames, the intrinsic zero ideal is generated by the single coefficient in those frames.
+- [`schemeLineMorphismZeroIdeal_ideal_eq_span`](Normalizer/LineMorphismZero.lean#L166) — The zero ideal on a trivializing affine open is the principal ideal of the single coefficient in any pair of frames on that open.
+
+### LineMorphismZeroPullback
+
+- [`schemeLineMorphismZeroIdeal_comap`](Normalizer/LineMorphismZeroPullback.lean#L14) — Pull back the morphism of lines or pull back its zero ideal: the resulting ideal sheaves agree for every morphism, including nonflat test fibres.
+
+### LineSectionMatrixFactorization
+
+- [`schemeConstantMatrix_multiplier_entry`](Normalizer/LineSectionMatrixFactorization.lean#L25) — The entries of an actual constant matrix followed by section multiplication are exactly the indicated base-field multiples of s.
+- [`schemeTrivialHomCoefficientMatrix`](Normalizer/LineSectionMatrixFactorization.lean#L66) — The matrix over k determined by the original sheaf morphism's entries and the specified nonzero section spanning the actual one-dimensional space.
+- [`schemeTrivialHomCoefficientMatrix_spec`](Normalizer/LineSectionMatrixFactorization.lean#L72) — Each chosen coefficient represents the original actual dual-section entry.
+- [`schemeTrivialHom_factorization`](Normalizer/LineSectionMatrixFactorization.lean#L83) — A morphism from an actual finite trivial bundle to Hom(M,another trivial bundle) factors through the selected dual section with a matrix over k, not a matrix of unspecified regular functions.
+- [`schemeTrivialHom_matrix_unique`](Normalizer/LineSectionMatrixFactorization.lean#L94) — For the selected nonzero section, a factorization has unique base-field matrix coefficients, even without a separate regular-function constancy premise.
+- [`schemeTrivializedConstantMatrix`](Normalizer/LineSectionMatrixFactorization.lean#L111) — A matrix defines a morphism of the actual trivialized bundles by transport through the given sheaf isomorphisms.
+- [`schemeTrivializedHomCoordinates`](Normalizer/LineSectionMatrixFactorization.lean#L117) — Transport the original sheaf morphism to its actual trivializations.
+- [`schemeTrivializedHomCoefficientMatrix`](Normalizer/LineSectionMatrixFactorization.lean#L122) — The constant matrix is extracted after transporting the actual source and target, rather than postulated in chosen formal coordinate spaces.
+- [`schemeTrivializedHom_factorization`](Normalizer/LineSectionMatrixFactorization.lean#L128) — Actual global trivializations and the one-dimensional dual-section space produce the sheaf-level factorization required by the bracket diagram.
+
+### LineSheafExtensionTwist
+
+- [`moduleHomPostAt`](Normalizer/LineSheafExtensionTwist.lean#L21) — Postcomposition of an actual internal-Hom section on every smaller open.
+- [`moduleHomPost`](Normalizer/LineSheafExtensionTwist.lean#L53) — The canonical covariant internal-Hom map induced by a sheaf morphism.
+- [`moduleHomPost_eval`](Normalizer/LineSheafExtensionTwist.lean#L73) — Postcomposition retains its literal evaluation formula.
+- [`moduleHomPost_id`](Normalizer/LineSheafExtensionTwist.lean#L82) — Covariant internal Hom preserves the identity morphism.
+- [`moduleHomPost_comp`](Normalizer/LineSheafExtensionTwist.lean#L90) — Covariant internal Hom preserves composition with its original order.
+- [`moduleHomFunctor`](Normalizer/LineSheafExtensionTwist.lean#L100) — The canonical covariant internal-Hom functor.
+- [`moduleHomPost_zero`](Normalizer/LineSheafExtensionTwist.lean#L107) — The internal-Hom functor preserves the zero map.
+- [`moduleHomPost_add`](Normalizer/LineSheafExtensionTwist.lean#L115) — The internal-Hom functor preserves addition of sheaf morphisms.
+- [`moduleHomFunctor_additive`](Normalizer/LineSheafExtensionTwist.lean#L124) — Covariant internal Hom is an additive functor.
+- [`moduleHomPost_mono`](Normalizer/LineSheafExtensionTwist.lean#L128) — Postcomposition by a mono is a mono, without any line hypothesis.
+- [`moduleHomFunctor_shortExact_left`](Normalizer/LineSheafExtensionTwist.lean#L219) — Actual internal Hom is left exact on every open. No line hypothesis or surjectivity of an arbitrary epimorphism on sections is assumed.
+- [`moduleHomFunctor_preservesFiniteLimits`](Normalizer/LineSheafExtensionTwist.lean#L247) — The actual covariant internal-Hom functor preserves finite limits, including the inverse-image pullbacks used for the bracket diagram.
+- [`moduleHomFrameEquiv_restrict`](Normalizer/LineSheafExtensionTwist.lean#L254) — Frame evaluation commutes with restriction inside the same genuine line chart. Both the Hom section and the line frame are restricted.
+- [`lineSheafHomFunctor_map_epi`](Normalizer/LineSheafExtensionTwist.lean#L285) — A genuine locally trivial source line makes internal Hom preserve epis. An epi supplies lifts only after shrinking; frames turn those local target lifts into local Hom lifts. No fixed-open surjectivity is assumed.
+- [`lineSheafHomFunctor_preservesEpimorphisms`](Normalizer/LineSheafExtensionTwist.lean#L335) — Internal Hom from a genuine line preserves epimorphisms.
+- [`lineSheafHomFunctor_shortExact`](Normalizer/LineSheafExtensionTwist.lean#L344) — Twisting an actual short exact sequence by internal Hom from a genuine line is short exact. Exactness is proved from local charts and actual local epi lifting, not assumed as a property of arbitrary tensoring.
+
+### LineSheafSectionMultiplier
+
+- [`moduleHomLineScalar`](Normalizer/LineSheafSectionMultiplier.lean#L35) — The canonical scalar-action morphism, defined by the actual identity endomorphism section. It is defined without any line hypothesis.
+- [`moduleHomLineScalar_eval`](Normalizer/LineSheafSectionMultiplier.lean#L40) — A scalar acts by its restriction on every smaller open.
+- [`moduleHomSectionMultiplier`](Normalizer/LineSheafSectionMultiplier.lean#L98) — Multiplication by a genuine sheaf map `a : M → O`, with formula `v ↦ (m ↦ a(m) v)` on every smaller open.
+- [`moduleHomSectionMultiplier_eval`](Normalizer/LineSheafSectionMultiplier.lean#L119) — The canonical multiplier has the asserted local formula.
+- [`moduleHomSectionMultiplier_naturality`](Normalizer/LineSheafSectionMultiplier.lean#L127) — Section multiplication commutes with every morphism of target sheaves.
+- [`moduleHomLineScalar_frame`](Normalizer/LineSheafSectionMultiplier.lean#L144) — Evaluation at a genuine line frame identifies scalar action with that frame.
+- [`moduleHomLineScalar_bijective_of_chart`](Normalizer/LineSheafSectionMultiplier.lean#L158) — The canonical scalar map is bijective on every subopen of a line chart.
+- [`moduleHomLineScalar_isIso`](Normalizer/LineSheafSectionMultiplier.lean#L173) — Covering genuine line charts prove that the canonical scalar map is an isomorphism.
+- [`moduleHomLineScalarIso`](Normalizer/LineSheafSectionMultiplier.lean#L195) — The canonical identification `O ≅ End(M)` for an actual line sheaf.
+- [`moduleHomLineScalarIso_hom`](Normalizer/LineSheafSectionMultiplier.lean#L202) — The scalar isomorphism retains the canonical map as its forward arrow.
+- [`moduleLinePairing_comm`](Normalizer/LineSheafSectionMultiplier.lean#L236) — In a line sheaf, the two evaluations in `a(m)n = a(n)m` agree globally, by equality on the actual trivializing cover.
+- [`moduleHomSectionMultiplier_line`](Normalizer/LineSheafSectionMultiplier.lean#L263) — The multiplier's left arrow is the original section map followed by the canonical scalar identification; no comparison morphism is assumed.
+- [`moduleHomDualSectionOfMap`](Normalizer/LineSheafSectionMultiplier.lean#L282) — The internal-dual section represented by a morphism to the structure sheaf.
+- [`moduleHomDualSectionOfMap_eval`](Normalizer/LineSheafSectionMultiplier.lean#L287) — The section corresponding to a sheaf morphism evaluates by that morphism.
+- [`moduleHomSectionMultiplier_tensor`](Normalizer/LineSheafSectionMultiplier.lean#L294) — Under the canonical tensor-to-Hom map, tensoring with the actual dual section is precisely the section multiplier. No tensor identity is assumed.
+
+### LineSheafTensorExact
+
+- [`lineSheafTensorMap`](Normalizer/LineSheafTensorExact.lean#L21) — The actual map on the dual-line tensor sheaf, transported through the canonical evaluation isomorphism.
+- [`lineSheafTensorMap_evaluation`](Normalizer/LineSheafTensorExact.lean#L29) — Canonical tensor evaluation intertwines the transported map with actual postcomposition in internal Hom.
+- [`lineSheafTensorMap_pure`](Normalizer/LineSheafTensorExact.lean#L37) — The transported morphism is literally f tensor identity on every pure tensor; the dual functional and the order of the tensor factors are unchanged.
+- [`lineSheafTensorFunctor`](Normalizer/LineSheafTensorExact.lean#L64) — Tensoring by the actual dual line, with the canonical transported maps.
+- [`lineSheafTensorFunctor_additive`](Normalizer/LineSheafTensorExact.lean#L72) — The canonical tensor functor is additive.
+- [`lineSheafTensorFunctorIso`](Normalizer/LineSheafTensorExact.lean#L81) — Canonical evaluation is a natural isomorphism of the actual tensor and internal-Hom functors.
+- [`lineSheafTensorFunctor_shortExact`](Normalizer/LineSheafTensorExact.lean#L89) — Tensoring with the actual dual line preserves a short exact sheaf sequence. The statement concerns the tensor sheaves and the maps identified on pure tensors above, not an unspecified isomorphic complex.
+
+### LogPeriodSheafPairing
+
+- [`lineSheafTensorEvalAt_bijective_of_targetFrame`](Normalizer/LogPeriodSheafPairing.lean#L55) — When the target is a line, tensoring the ordinary dual of any source with that target gives the internal Hom. This applies on every subopen of a target chart and does not require a global frame of the coefficient.
+- [`schemeLogTensorMap`](Normalizer/LogPeriodSheafPairing.lean#L95) — The sheaf tensor of a coefficient map with the identity of the twisting factor, obtained by sheafifying the sectionwise tensor product of the maps.
+- [`schemeLogTensorMap_pure`](Normalizer/LogPeriodSheafPairing.lean#L101) — Tensoring the coefficient map preserves the twisting factor on every open.
+- [`schemeLogTensorToHom`](Normalizer/LogPeriodSheafPairing.lean#L131) — The map on global sections of a twisted coefficient with values in sheaf morphisms. Here L is the inverse logarithmic canonical line.
+- [`schemeLogTensorSectionEquiv`](Normalizer/LogPeriodSheafPairing.lean#L144) — Global logarithmic differentials as maps from the inverse log line. The forward map is tensor evaluation, independent of a chosen chart.
+- [`schemeLogTensorCovectorEquiv`](Normalizer/LogPeriodSheafPairing.lean#L153) — Global canonical covectors as sheaf maps from the coefficient into the ordinary canonical line, using the actual dual of the Deligne lattice.
+- [`schemeLogTensorPairing`](Normalizer/LogPeriodSheafPairing.lean#L164) — Contraction on global sections. The covector first evaluates the coefficient, and its tensor with the identity acts on the logarithmic twist.
+- [`schemeLogTensorPairing_comp`](Normalizer/LogPeriodSheafPairing.lean#L172) — Contraction of arbitrary global twisted sections corresponds to composition of the two actual sheaf morphisms.
+- [`schemeLogTensorPairing_pure`](Normalizer/LogPeriodSheafPairing.lean#L190) — On decomposable sections the contraction is ordinary dual evaluation: the scalar obtained from the coefficient multiplies the canonical form.
+- [`schemeLogTensorPairingLinear`](Normalizer/LogPeriodSheafPairing.lean#L220) — The contraction is bilinear for the actual base-field structures on global sections of all three tensor sheaves.
+
+### LogPeriodSheafPairingDivisor
+
+- [`schemeLogDifferentialHomEquiv`](Normalizer/LogPeriodSheafPairingDivisor.lean#L100) — With the original log line Ω, a logarithmic E-differential is a morphism Ωᵛ ⟶ E. The identification uses evaluation into the actual bidual.
+- [`schemeCanonicalCovectorHomEquiv`](Normalizer/LogPeriodSheafPairingDivisor.lean#L108) — A global section in the order Eᵛ ⊗ ω of the period-map formula corresponds to a morphism E ⟶ ω.
+- [`schemeLogDifferentialContraction`](Normalizer/LogPeriodSheafPairingDivisor.lean#L115) — The tensor contraction starting from E ⊗ Ω and Eᵛ ⊗ ω in that order.
+- [`schemeLogDifferentialContraction_restrict_of_pure`](Normalizer/LogPeriodSheafPairingDivisor.lean#L124) — On a chart where the two global differentials are given by pure local tensors, the restriction of their contraction has coefficient φ(e). This also applies to charts meeting the marked divisor.
+- [`schemeLogDifferentialContraction_comp`](Normalizer/LogPeriodSheafPairingDivisor.lean#L154) — For the actual log line and the ordinary canonical line, contraction is composition on the prescribed curve. Biduality commutes with the coefficient map even for globally indecomposable sections.
+- [`schemeMarkedLogDifferentialContraction_comp`](Normalizer/LogPeriodSheafPairingDivisor.lean#L172) — Specialization to Ω = ω(D) formed from the actual divisor ideal on the curve. The two input sections and their quadratic differential all belong to tensor sheaves on this same scheme.
+- [`schemeLogDifferentialContractionLinear`](Normalizer/LogPeriodSheafPairingDivisor.lean#L184) — Base-field bilinearity in the convention E ⊗ Ω, Eᵛ ⊗ ω of the logarithmic period formula.
+- [`schemeLogDifferentialContractionLinear_apply`](Normalizer/LogPeriodSheafPairingDivisor.lean#L206) — The linear construction agrees on every pair of global sections with contraction by ordinary tensor evaluation.
+- [`schemeCanonicalCovectorSheafIso`](Normalizer/LogPeriodSheafPairingDivisor.lean#L221) — The sheaf isomorphism underlying the canonical covector identification on global sections. Only the target line needs to be locally trivial.
+- [`schemeLogDifferentialSheafIso`](Normalizer/LogPeriodSheafPairingDivisor.lean#L232) — Evaluation into the bidual of the twisting line identifies tensors with homomorphisms from its dual before taking any sections.
+- [`schemeCanonicalCovectorSheafIso_section`](Normalizer/LogPeriodSheafPairingDivisor.lean#L241) — Taking sections of the covector isomorphism recovers the original covector morphism.
+- [`schemeLogDifferentialSheafIso_section`](Normalizer/LogPeriodSheafPairingDivisor.lean#L249) — Taking sections of the twisting-line isomorphism recovers the original morphism from the dual line.
+
+### LowSlopeEvaluation
+
+- [`schemeSaturatedLineDegreesNonpositive`](Normalizer/LowSlopeEvaluation.lean#L17) — The rank-one inequality used from semistability of slope zero (or maximal slope below one): every line subsheaf with torsion-free quotient has nonpositive integral degree.
+- [`properSmoothCurve_saturatedSection_degree_pos_of_fiber_zero`](Normalizer/LowSlopeEvaluation.lean#L32) — A zero in any fiber of a nonzero section forces strictly positive degree for the actual saturated image line.
+- [`properSmoothCurve_section_fiber_ne_zero_of_line_degree_bound`](Normalizer/LowSlopeEvaluation.lean#L85) — The rank-one degree bound rules out a zero of any nonzero global section.
+- [`properSmoothCurve_corankOneEvaluation_of_line_degree_bound`](Normalizer/LowSlopeEvaluation.lean#L98) — Under the rank-one degree bound, n independent global sections in rank n+1 give a short exact evaluation sequence with the determinant as quotient.
+- [`rankSeven_sixSection_evaluation`](Normalizer/LowSlopeEvaluation.lean#L114) — The rank-seven, six-section evaluation sequence in the genus-five (2,10) branch. The quotient has actual line charts and inherits the assumed zero degree of the determinant.
+
+### MarkedCommonLineFibre
+
+- [`schemeMarkedFibre_lineMorphism_ne_zero`](Normalizer/MarkedCommonLineFibre.lean#L15) — If the marked point avoids the zero scheme of a line morphism, the actual geometric fibre pullback of that morphism is nonzero.
+
+### MarkedDivisorSections
+
+- [`schemeEffectiveDivisorIdeal`](Normalizer/MarkedDivisorSections.lean#L19) — The ideal module of the actual closed subscheme, as a subobject of O.
+- [`schemeEffectiveDivisorLine`](Normalizer/MarkedDivisorSections.lean#L23) — For an effective Cartier divisor D this is O(D), the dual of its ideal module.
+- [`schemeEffectiveDivisorSection`](Normalizer/MarkedDivisorSections.lean#L27) — The global section of O(D) represented by the ideal inclusion into O.
+- [`schemeDivisorIdealHasFrameAt`](Normalizer/MarkedDivisorSections.lean#L59) — The ideal defining D is invertible on a neighborhood of the marked point.
+- [`schemeEffectiveDivisorSection_ne_zero_of_frame`](Normalizer/MarkedDivisorSections.lean#L65) — A local Cartier frame already witnesses that the global ideal inclusion is a nonzero section of its dual.
+- [`schemeSectionsDivisibleAt_of_effectiveDivisor`](Normalizer/MarkedDivisorSections.lean#L104) — If the ideal is a line near a marked point of D, its canonical section vanishes there. A one-dimensional section space gives divisibility of every section by the chosen generator of the maximal ideal.
+- [`schemeMarkedPointIdeal`](Normalizer/MarkedDivisorSections.lean#L117) — The actual reduced ideal sheaf of a closed marked point.
+- [`schemeMarkedDivisorIdeal`](Normalizer/MarkedDivisorSections.lean#L122) — The ideal of a sum of two marked effective divisors. Coincident labels are allowed and both multiplicities are retained.
+- [`schemeSectionsDivisibleAt_of_markedDivisor`](Normalizer/MarkedDivisorSections.lean#L129) — On a one-dimensional section space of O(a x + b r), every section vanishes to order at least a at x. In particular a = 2 covers all three two-block coefficients, and a = 3 yields the full-flag cubic vanishing.
+- [`schemeDivisorIdealHasFrameAt_of_affineEquation`](Normalizer/MarkedDivisorSections.lean#L229) — A nonzero equation generating the divisor ideal on an affine open produces the actual line frame of its kernel as a sheaf of modules.
+- [`schemeMarkedDivisorIdeal_hasFrameAt`](Normalizer/MarkedDivisorSections.lean#L375) — On an integral Noetherian curve, a nonzero local parameter at the marked point gives an actual Cartier frame for every sum of two marked divisors. The second mark may coincide with the first.
+- [`smoothCurve_closedPoint_exists_parameter`](Normalizer/MarkedDivisorSections.lean#L413) — Every closed point of a smooth integral curve of positive dimension has an actual nonzero generator of its maximal ideal.
+- [`properSmoothCurve_markedDivisorIdeal_lineCharts`](Normalizer/MarkedDivisorSections.lean#L440) — The ideal of any sum of two closed marked points on a smooth proper integral curve is an invertible O-module on the entire curve.
+
+### MarkedLineDirectImageFinite
+
+- [`schemeLineCharts_finiteFrame`](Normalizer/MarkedLineDirectImageFinite.lean#L20) — A line chart is a one-element finite free bundle chart.
+- [`markedFamily_exists_finite_lineSections`](Normalizer/MarkedLineDirectImageFinite.lean#L55) — Sections of an arbitrary line in the family are finite over the affine base chart: compare a common subline with the structure sheaf and the given line. The finite numerator divisor bounds the quotient on sections.
+- [`markedFamily_lineDirectImage_isFinitePresentation`](Normalizer/MarkedLineDirectImageFinite.lean#L121) — The direct image of every line on the locally factorial marked family is finitely presented, including the high twist used in the principal-parts model.
+
+### MarkedProperConstants
+
+- [`markedProperFamily_affine_functions_bijective`](Normalizer/MarkedProperConstants.lean#L27) — Over any nonempty affine open in the base, pullback induces an isomorphism on functions. The section retracts the integral map of rings, and the ring upstairs is a domain.
+
+### MarkedSectionCartier
+
+- [`schemeFieldPoint_ker_eq_markedPointIdeal`](Normalizer/MarkedSectionCartier.lean#L25) — The ideal of a closed immersion from a field is the reduced ideal of its unique image point.
+- [`schemeGeometricFibre_markedIdeal_lineCharts`](Normalizer/MarkedSectionCartier.lean#L49) — On each positive-genus smooth geometric curve, all powers of the actual pulled-back marking ideal are invertible, including along the marked point.
+- [`schemeIntegralClosedImmersion_ker_affine`](Normalizer/MarkedSectionCartier.lean#L74) — On an affine meeting an integral closed subscheme, its kernel is the prime corresponding to the image of its generic point.
+- [`schemeMarkedSection_stalkIdeal_principal`](Normalizer/MarkedSectionCartier.lean#L100) — The closure of the generic mark has nonzero principal ideal in every factorial stalk when the generic curve has dimension at most one and the mark misses a point.
+- [`schemeFibre_dim_le_one_of_geometric`](Normalizer/MarkedSectionCartier.lean#L190) — The dimension-one bound on a geometric fibre also bounds its ordinary residue-field fibre. Integral field extension gives a surjective closed projection.
+- [`schemeMarkedSectionIdeal_lineCharts`](Normalizer/MarkedSectionCartier.lean#L206) — A marking in a locally factorial integral total space is Cartier. The only fibre conditions needed are the curve dimension bound and positive genus at the geometric generic point.
+- [`schemeMarkedTwistSequence_exact_of_factorial`](Normalizer/MarkedSectionCartier.lean#L218) — In the locally factorial total space of the relative Hodge-line construction, the marked twist sequence is exact on the family and on every geometric fibre. The generic fibre dimension bound and the original marking supply the Cartier ideal.
+
+### MarkedSectionFibre
+
+- [`schemeMarkedSectionBaseChange`](Normalizer/MarkedSectionFibre.lean#L16) — The section induced by a specified marking after any base change.
+- [`schemeMarkedSectionBaseChange_isPullback`](Normalizer/MarkedSectionFibre.lean#L21) — The marked section after base change is the actual inverse-image subscheme.
+- [`schemeMarkedSectionBaseChange_range`](Normalizer/MarkedSectionFibre.lean#L31) — Set-theoretic inverse image of the original mark under an arbitrary base change.
+- [`schemeMarkedSectionBaseChange_ker`](Normalizer/MarkedSectionFibre.lean#L44) — The ideal of the marked section extends to the ideal of the induced section.
+- [`schemeIdealSheaf_comap_pow`](Normalizer/MarkedSectionFibre.lean#L54) — Scheme-theoretic inverse image commutes with powers of quasi-coherent ideals.
+- [`schemeMarkedSectionBaseChange_ker_pow`](Normalizer/MarkedSectionFibre.lean#L73) — The N-fold thickening of the section pulls back to the N-fold thickening of the induced mark.
+- [`schemeGeometricFibre_exists_outside_markedSection`](Normalizer/MarkedSectionFibre.lean#L79) — A positive-genus proper geometric fibre contains a point outside the given mark.
+
+### MarkedSectionSmoothCharts
+
+- [`schemeMarkedSection_chart_retraction`](Normalizer/MarkedSectionSmoothCharts.lean#L14) — The two ring maps on any pair of charts preserved by the section compose to the identity.
+- [`schemeMarkedSection_exists_splitSmoothChart`](Normalizer/MarkedSectionSmoothCharts.lean#L25) — Around each point of a section, the base and total-space affine charts can be chosen so that the section splits the standard smooth ring map on these very charts.
+
+### MarkedTwistCohomologyModel
+
+- [`schemeMarkedTwistQuotient_fibre_finiteAcyclic`](Normalizer/MarkedTwistCohomologyModel.lean#L23) — The thickened marking's restriction sheaf on a geometric curve fibre has finite degree-zero cohomology and vanishes in all positive cohomological degrees.
+- [`schemeMarkedTwist_fibre_H1_iff_jetBoundary_surjective`](Normalizer/MarkedTwistCohomologyModel.lean#L44) — The twist has vanishing first cohomology on a geometric curve fibre precisely when every class in H¹(J) is a boundary of sections on the thickened marking.
+- [`schemeHasNaturalAffineCohomologyModel_of_markedTwist`](Normalizer/MarkedTwistCohomologyModel.lean#L57) — Vanishing of the twist's first cohomology, free pushforward charts for the twist and its restriction, and their section-coordinate comparisons give the natural cohomology model for J. Exactness on each geometric fibre follows from the marking.
+
+### MarkedTwistFibreExact
+
+- [`schemeDivisorTwistSequence`](Normalizer/MarkedTwistFibreExact.lean#L17) — The sequence with actual restriction of the twisted line to the divisor.
+- [`schemeDivisorTwistSequence_shortExact`](Normalizer/MarkedTwistFibreExact.lean#L24) — Twisting by a Cartier ideal and restricting to its divisor gives a short exact sequence whenever some point lies outside the divisor.
+- [`schemeDivisorTwistSequence_pullback_shortExact`](Normalizer/MarkedTwistFibreExact.lean#L45) — Pullback of the actual restriction sequence is short exact on any integral test scheme with a point off the divisor, including nonflat geometric fibres.
+- [`schemeMarkedTwistSequence_exact_on_family_and_fibres`](Normalizer/MarkedTwistFibreExact.lean#L75) — For every multiplicity, the same restriction sequence is exact on the total space and remains exact after pullback to every geometric fibre of the positive-genus family.
+- [`schemeSmoothMarkedTwistSequence`](Normalizer/MarkedTwistFibreExact.lean#L96) — The restriction sequence for the N-fold thickening of an existing section on a smooth relative curve. All Cartier charts are constructed from the family and its section.
+- [`smoothMarkedTwistSequence_exact`](Normalizer/MarkedTwistFibreExact.lean#L104) — On a proper smooth marked curve family with integral positive-genus geometric fibres, the actual sequence from J to J(Np) and its restriction to Np is short exact over the whole family and after pullback to each geometric fibre, for every multiplicity N.
+- [`smoothMarkedTwistSequence_residueFibre_shortExact`](Normalizer/MarkedTwistFibreExact.lean#L113) — The same sequence is short exact on the ordinary residue-field fibre at each base point. An off-mark geometric point maps to an off-mark point of that ordinary fibre.
+
+### MarkedTwistSequence
+
+- [`schemeDivisorTwist`](Normalizer/MarkedTwistSequence.lean#L15) — For an effective Cartier divisor, this internal Hom represents the twist of J by D.
+- [`schemeDivisorTwistInclusion`](Normalizer/MarkedTwistSequence.lean#L18) — The canonical map sends a section v to the homomorphism a ↦ a • v on the divisor ideal.
+- [`schemeDivisorTwist_lineCharts`](Normalizer/MarkedTwistSequence.lean#L22) — Twisting a line by an invertible divisor ideal produces a line.
+- [`schemeDivisorTwistTensorIso`](Normalizer/MarkedTwistSequence.lean#L27) — Evaluation identifies the tensor twist J ⊗ O(D) with the internal-Hom twist.
+- [`schemeDivisorTwistTensorIso_section`](Normalizer/MarkedTwistSequence.lean#L34) — Tensoring a section of J with the canonical divisor section gives the twist inclusion.
+- [`schemeEffectiveDivisorIdeal_image`](Normalizer/MarkedTwistSequence.lean#L51) — The image of the divisor ideal module in functions recovers the given ideal on each affine open.
+- [`schemeDivisorTwistInclusion_coefficient`](Normalizer/MarkedTwistSequence.lean#L66) — In compatible line frames the twist inclusion is multiplication by the local divisor equation.
+- [`schemeDivisorTwistInclusion_zeroIdeal`](Normalizer/MarkedTwistSequence.lean#L87) — The scheme-theoretic zero ideal of the canonical twist inclusion is the original Cartier divisor, including its multiplicities.
+- [`schemeEffectiveDivisorIdeal_pow_lineCharts`](Normalizer/MarkedTwistSequence.lean#L108) — On an integral scheme an invertible ideal remains invertible after taking any power. The affine equation for the powered ideal is the corresponding power of the local generator.
+
+### MarkedTwistTransition
+
+- [`schemeModuleHomPrecompose`](Normalizer/MarkedTwistTransition.lean#L22) — Precomposition on the internal Hom sheaf, defined on every restriction.
+- [`schemeModuleHomPrecompose_eval`](Normalizer/MarkedTwistTransition.lean#L40) — Precomposition sends a local covector to its composition with the original morphism.
+- [`schemeDivisorTwistTransition`](Normalizer/MarkedTwistTransition.lean#L47) — Extension of allowed poles along an inclusion of effective divisors. Its action on sections of the twist is restriction of a homomorphism on the ideal.
+- [`schemeDivisorTwistInclusion_transition`](Normalizer/MarkedTwistTransition.lean#L52) — Allowing additional poles carries the canonical inclusion to the canonical inclusion.
+- [`schemeIdealSheaf_pow_le_pow`](Normalizer/MarkedTwistTransition.lean#L67) — Increasing the multiplicity reverses inclusion of the actual ideal sheaf powers.
+- [`properCurve_lineMono_H1_surjective`](Normalizer/MarkedTwistTransition.lean#L84) — Any monomorphism of lines on a proper integral curve surjects on first cohomology: its cokernel is the structure module of a finite closed subscheme.
+- [`schemeMarkedTwist_fibre_H1_surjective_of_le`](Normalizer/MarkedTwistTransition.lean#L103) — On each geometric fibre, increasing the pole allowance from n to m surjects on H¹. The transition has finite-support cokernel on the integral curve.
+- [`schemeMarkedTwist_fibre_H1_vanishing_of_le`](Normalizer/MarkedTwistTransition.lean#L132) — Any exponent killing fibre H¹ also kills it at all larger exponents.
+
+### MatrixKernelOfSheafPresentation
+
+- [`schemeModuleRestriction_preservesFiniteLimits`](Normalizer/MatrixKernelOfSheafPresentation.lean#L19) — Open restriction preserves finite limits of actual module sheaves. Its preservation of monomorphisms follows by evaluating on the image open.
+- [`schemeDirectImageAffineMatrixKernelIsoOfShortExact`](Normalizer/MatrixKernelOfSheafPresentation.lean#L38) — The kernel in a short exact sheaf presentation has the affine matrix-kernel chart obtained from the two direct-image charts and the commuting differential.
+- [`schemeDirectImageAffineMatrixKernelIsoOfShortExact_hom_inclusion`](Normalizer/MatrixKernelOfSheafPresentation.lean#L62) — In the chart constructed from a short exact sequence, the inclusion into the middle term is exactly the inclusion of the matrix kernel, with the stated middle frame.
+
+### NaturalDirectImageModel
+
+- [`schemeNaturalDirectImageAt`](Normalizer/NaturalDirectImageModel.lean#L15) — The fibre comparisons for a fixed identification of the direct-image stalk with the kernel. The degree-zero square uses the actual specialization of section germs.
+- [`schemeNaturalDirectImageChart`](Normalizer/NaturalDirectImageModel.lean#L30) — A local differential describes the actual direct-image stalks and both geometric cohomology spaces, compatibly with the specialization of germs.
+- [`schemeNaturalDirectImageCharts_model`](Normalizer/NaturalDirectImageModel.lean#L37) — Local natural comparisons give the numerical and stalk comparisons for the same differential.
+- [`schemeNaturalDirectImageChart_exists_nonzero_specialization`](Normalizer/NaturalDirectImageModel.lean#L49) — A normalized integral kernel vector gives a germ whose actual geometric specialization is nonzero. This derives nonvanishing of the relative evaluation comparison on the given fibre from naturality of the chart.
+- [`schemeNaturalDirectImageChart_baseChange_ne_zero`](Normalizer/NaturalDirectImageModel.lean#L72) — At kernel rank one, the actual base-change comparison cannot vanish at a point of a natural two-term chart.
+
+### NoetherianAffineVanishing
+
+- [`tilde_positiveCohomology_subsingleton`](Normalizer/NoetherianAffineVanishing.lean#L13) — Every associated module sheaf on a Noetherian affine scheme has zero actual cohomology in all positive degrees.
+- [`quasicoherent_Spec_positiveCohomology_subsingleton`](Normalizer/NoetherianAffineVanishing.lean#L24) — The actual quasicoherent version on a Noetherian spectrum.
+- [`quasicoherent_affine_positiveCohomology_subsingleton`](Normalizer/NoetherianAffineVanishing.lean#L36) — Every quasicoherent module sheaf on an actual Noetherian affine scheme has zero actual positive cohomology.
+- [`quasicoherent_affineOpen_positiveCohomology_subsingleton`](Normalizer/NoetherianAffineVanishing.lean#L49) — The same result for actual ambient-open cohomology on an affine open of a Noetherian scheme.
+
+### PoleMapComparison
+
+- [`schemePolesBoundedBy_ideal_le_reciprocal`](Normalizer/PoleMapComparison.lean#L26) — On an affine chart where the reciprocal of a rational function is regular, the scheme cut out by the reciprocal is contained in every polar bound.
+- [`normalCurve_exists_map_with_chartCoordinate`](Normalizer/PoleMapComparison.lean#L71) — Extend the affine coordinate specified in the function field and recover that very coordinate on the inverse image of the standard chart.
+- [`properSmoothCurve_exists_finite_map_with_chartCoordinate`](Normalizer/PoleMapComparison.lean#L118) — A nonconstant function gives a finite map with its specified affine coordinate.
+- [`schemePolesBoundedBy_finrank_reciprocal_le`](Normalizer/PoleMapComparison.lean#L161) — The chart algebra cut out by a regular reciprocal has length bounded by the full finite polar bound, even when the affine chart misses points of it.
+- [`schemeProjectiveLineGonalityAtLeastThree`](Normalizer/PoleMapComparison.lean#L194) — The coordinate ring of the inverse image of the point at infinity is the chart ring modulo the pulled-back affine parameter. This condition asks that every nonconstant finite cover have fibre length at least three.
+- [`schemeNoSmallPoleFunction_of_projectiveLineGonality`](Normalizer/PoleMapComparison.lean#L205) — On a proper smooth integral curve over an algebraically closed field, the geometric lower bound on finite projective-line maps rules out every function whose poles are bounded by a subscheme of length at most two.
+
+### PositiveGenusGonality
+
+- [`finiteProjectiveLineMap_unitH1_subsingleton_of_chart_surjective`](Normalizer/PositiveGenusGonality.lean#L37) — If one pulled-back affine coordinate ring is generated by its coordinate, the two-chart restriction differences exhaust the source overlap and H¹ vanishes.
+- [`properSmoothCurve_functionFieldDegree_ne_one_of_positiveGenus`](Normalizer/PositiveGenusGonality.lean#L65) — On a positive-genus smooth proper curve a nonconstant function cannot have degree one; the obstruction is nonvanishing of the actual sheaf H¹.
+- [`properSmoothCurve_functionField_nonrational_of_positiveGenus`](Normalizer/PositiveGenusGonality.lean#L80) — Nonzero H¹ of the structure sheaf prevents a smooth proper curve from having a rational function field over its original base.
+- [`schemeFunctionFieldGonality_of_positiveGenus_noDegreeTwo`](Normalizer/PositiveGenusGonality.lean#L102) — On a positive-genus smooth proper curve, the exclusion of quadratic rational functions alone suffices for gonality at least three.
+- [`properSmoothCurve_degreeOne_lineSections_finrank_le_one_of_positiveGenus`](Normalizer/PositiveGenusGonality.lean#L115) — On every positive-genus smooth proper curve, a line bundle of degree at most one has at most one independent section, including on hyperelliptic curves.
+
+### PositiveLineSplitting
+
+- [`schemeGlobalSections_shortExact_finrank_le`](Normalizer/PositiveLineSplitting.lean#L27) — Finite spaces of global sections at the two ends of a short exact sequence bound the dimension of the section space of the middle term.
+- [`properSmoothCurve_positiveLine_extension_splits`](Normalizer/PositiveLineSplitting.lean#L70) — If a line contributes at most one section and the total has at least one more section than the quotient rank, the quotient has a global frame, its frame lifts, and the extension splits.
+- [`properSmoothCurve_degreeOne_extension_splits_of_positiveGenus`](Normalizer/PositiveLineSplitting.lean#L101) — On a positive-genus curve, the degree-one bound on the kernel line supplies the necessary bound on its sections.
+- [`properSmoothCurve_extension_section_count_lt_rank_sum`](Normalizer/PositiveLineSplitting.lean#L117) — If the positive-rank kernel has nonzero determinant degree and both ends satisfy the saturated-line degree bound, the extension has strictly fewer global sections than the sum of the ranks.
+
+### PrincipalPartsVanishing
+
+- [`schemeShortExact_H1_subsingleton_iff_boundary_surjective`](Normalizer/PrincipalPartsVanishing.lean#L18) — Once the quotient has vanishing H¹, the middle sheaf is acyclic in degree one exactly when every first cohomology class is a boundary.
+
+### ProjectedSectionKernel
+
+- [`schemeTrivialBundle_hom_ext_global`](Normalizer/ProjectedSectionKernel.lean#L17) — A map out of a trivial bundle is determined by its action on global sections: each local frame vector restricts from the global frame.
+- [`schemeConstantMatrix_exists_split_kernel`](Normalizer/ProjectedSectionKernel.lean#L69) — A scalar matrix kills a split trivial subbundle of each rank bounded by its nullity. Both the left inverse and the zero composite are sheaf maps.
+- [`schemeTrivialBundle_exists_split_kernel`](Normalizer/ProjectedSectionKernel.lean#L86) — A map from a constant frame kills a split constant subbundle whenever the target section dimension leaves enough room in the kernel. The retraction and the vanishing are equalities of morphisms on the whole scheme.
+- [`properSmoothCurve_projected_six_kills_five`](Normalizer/ProjectedSectionKernel.lean#L110) — A projected map from a six-dimensional constant frame to a line of degree at most two on the specified curve kills a split trivial subbundle of rank five.
+
+### ProperSmoothCurveVanishing
+
+- [`properSmoothCurve_higherCohomology_subsingleton`](Normalizer/ProperSmoothCurveVanishing.lean#L14) — On a smooth proper integral curve, actual structure-sheaf cohomology vanishes in every degree at least two. Neither an affine cover nor any local or global cohomology vanishing is supplied as a hypothesis.
+
+### RankOneSheafCharts
+
+- [`schemeLineCharts_of_stalkLineEquiv`](Normalizer/RankOneSheafCharts.lean#L16) — A finitely presented module sheaf whose stalk at each point is isomorphic to its local ring admits rank-one local trivializations on actual scheme opens.
+
+### RankSevenBracketExclusion
+
+- [`schemeCohomologicalLineDegree_iso`](Normalizer/RankSevenBracketExclusion.lean#L15) — Cohomological line degree is invariant under sheaf isomorphisms.
+- [`properSmoothCurve_lineSection_isIso_of_degree_zero`](Normalizer/RankSevenBracketExclusion.lean#L38) — A nonzero section of a degree-zero line on a smooth proper integral curve trivializes that line. In local coordinates its stalk maps multiply by units.
+- [`rankSeven_degreeTwoBracket_exclusion`](Normalizer/RankSevenBracketExclusion.lean#L97) — The rank-seven branch with six independent sections is impossible under the rank-one slope bound, the small-pole condition, and the stated degrees of the dual line and the projected target. Evaluation and its line quotient are constructed.
+- [`rankSeven_degreeTwoBracket_exclusion_of_det_section`](Normalizer/RankSevenBracketExclusion.lean#L131) — If the degree-zero determinant has a nonzero section, the degree-two exclusion needs only the degree of the dual line. The section identifies the determinant with the structure sheaf and therefore identifies the projected target with the dual.
+
+### RankSevenGeometricExclusion
+
+- [`rankSeven_degreeTwoBracket_exclusion_of_no_small_pole`](Normalizer/RankSevenGeometricExclusion.lean#L45) — Six independent sections of the rank-seven quotient contradict the degree-two bracket obstruction. The determinant may be sectionless.
+- [`rankSeven_globalSections_finrank_le_five_of_functionFieldGonality`](Normalizer/RankSevenGeometricExclusion.lean#L81) — The customary lower bound on the degree of each nonconstant rational function forces the rank-seven quotient to have at most five sections.
+- [`rankSeven_globalSections_finrank_le_five_of_geometric_gonality`](Normalizer/RankSevenGeometricExclusion.lean#L91) — The same upper bound follows from the lengths of the fibres at infinity of nonconstant finite maps to the projective line.
+- [`rankSeven_globalSections_finrank_le_five_of_nonhyperelliptic`](Normalizer/RankSevenGeometricExclusion.lean#L102) — On a positive-genus nonhyperelliptic curve, the degree-two branch has at most five global sections. Nonhyperellipticity is expressed by excluding quadratic extensions of rational function fields.
+
+### RankSevenQuotientDegreeExclusion
+
+- [`schemeTrivialBundleCohomologyCoordinates`](Normalizer/RankSevenQuotientDegreeExclusion.lean#L51) — Cohomology of a finite trivial bundle is the corresponding power of structure-sheaf cohomology, linearly over the base field in every degree.
+- [`schemeTrivialBundle_finiteCurveCohomology`](Normalizer/RankSevenQuotientDegreeExclusion.lean#L67) — A finite trivial bundle inherits finite curve cohomology from the unit.
+- [`schemeCurveBundleDegree_trivial`](Normalizer/RankSevenQuotientDegreeExclusion.lean#L83) — The intrinsic Euler degree of a finite trivial bundle is zero.
+- [`schemeCurveBundleDegree_eq_det_of_corankOneEvaluation`](Normalizer/RankSevenQuotientDegreeExclusion.lean#L107) — With a corank-one trivial subbundle supplied by evaluation, the intrinsic Euler degree of the bundle equals the cohomological degree of its actual top exterior power.
+- [`rankSeven_globalSections_finrank_le_five_of_nonnegativeQuotientDegrees`](Normalizer/RankSevenQuotientDegreeExclusion.lean#L150) — Under the intrinsic degree-zero and corank-one quotient-degree hypotheses, the degree-two rank-seven branch has at most five sections. If six sections existed, their evaluation sequence would force the determinant degree to vanish. Proper-curve cohomology finiteness comes from the bundle charts.
+
+### RelativeDegreeOneSection
+
+- [`finiteScheme_isIso_of_globalFunctions_finrank_one`](Normalizer/RelativeDegreeOneSection.lean#L23) — A finite scheme over a field with exactly one independent global function is isomorphic to the field spectrum by its specified structure morphism.
+- [`schemeFibreAlgebraDimension`](Normalizer/RelativeDegreeOneSection.lean#L37) — The numerical input is the dimension of the actual fibre algebra over its own residue field; it counts scheme-theoretic multiplicities.
+- [`finiteFlat_isIso_of_one_fibre`](Normalizer/RelativeDegreeOneSection.lean#L43) — For a finite flat family on a connected base, one fibre of length one forces the whole structure morphism to be an isomorphism.
+- [`properFamily_degreeOneDivisor_section`](Normalizer/RelativeDegreeOneSection.lean#L61) — A closed divisor in a proper family with finite point fibres, flat over the connected base and of length one on one scheme fibre, is the image of a section. Its structure morphism is inverse to the displayed factorization.
+- [`finite_isClosedImmersion_of_fibre_isIso`](Normalizer/RelativeDegreeOneSection.lean#L101) — A finite morphism whose residue-field fibres are single reduced rational points is a closed immersion, even over a base with nilpotents.
+- [`finite_isIso_of_all_fibreDimensions_one`](Normalizer/RelativeDegreeOneSection.lean#L133) — Finite, degree-one fibre algebras identify a morphism with its base when the base is reduced. Flatness follows from the resulting isomorphism.
+- [`properFamily_degreeOneDivisor_section_of_reduced`](Normalizer/RelativeDegreeOneSection.lean#L149) — On a reduced base, a relative divisor in a proper family with finite point fibres of scheme-theoretic length one is the image of a section over that entire base. No flatness or connectedness input is needed.
+- [`properCurveFamily_divisor_isFinite_of_properFibreSupport`](Normalizer/RelativeDegreeOneSection.lean#L165) — In a proper family of irreducible curves, the composite from a closed subscheme is finite if the subscheme omits a point on every fibre.
+- [`properCurveFamily_degreeOneDivisor_section`](Normalizer/RelativeDegreeOneSection.lean#L193) — A fibrewise degree-one effective divisor in a proper family of irreducible curves over a reduced base is the scheme-theoretic image of a global section. Each curve fibre need only contain one point outside the divisor.
+- [`properSmoothCurve_degreeOne_sectionZero_isIso`](Normalizer/RelativeDegreeOneSection.lean#L219) — The actual zero scheme of a nonzero section of a degree-one line is a single reduced rational point, including its scheme structure.
+- [`degreeOne_sectionZero_cartesian_fibre_isIso`](Normalizer/RelativeDegreeOneSection.lean#L229) — A Cartesian comparison with the actual zero scheme transfers ordinary line degree one to the geometric-fibre isomorphism used for descent.
+- [`properFamily_section_of_degreeOne_zeroScheme_testFibre`](Normalizer/RelativeDegreeOneSection.lean#L240) — One Cartesian test fibre with a nonzero section of an ordinary degree-one line suffices for the full relative divisor to be a section, provided its structure map is flat of locally finite presentation over a connected base.
+- [`proper_isIso_of_geometricFibre_isIso`](Normalizer/RelativeDegreeOneSection.lean#L282) — Over a reduced base, a proper morphism with geometric fibres single reduced rational points is an isomorphism. Finiteness and flatness follow.
+- [`properFamily_section_of_geometricFibre_isIso`](Normalizer/RelativeDegreeOneSection.lean#L300) — A relative closed divisor that cuts out one reduced point on each geometric fibre is exactly the image of a section of the full family.
+- [`relativeDivisor_fibre_isIso_of_comap`](Normalizer/RelativeDegreeOneSection.lean#L311) — Restricting the divisor ideal to a test fibre computes the actual base change of the divisor, by the closed-subscheme pullback isomorphism.
+- [`properSmoothFamily_section_of_geometricFibreZeroIdeals`](Normalizer/RelativeDegreeOneSection.lean#L326) — On an integral base, a relative divisor whose geometric fibre ideals are the zero ideals of nonzero sections of one relative line is a global section when the line has locally constant degree and generic degree one. All flatness, finiteness, fibre lengths and Cartesian comparisons of subschemes are derived.
+- [`schemeCompleteLinearSystemBaseIdealOn`](Normalizer/RelativeDegreeOneSection.lean#L355) — The base ideal of the complete linear system on an open: all evaluations of global sections against all local dual sections generate this ideal.
+- [`schemeCompleteLinearSystemBaseIdealOn_eq_of_generator`](Normalizer/RelativeDegreeOneSection.lean#L360) — In a one-dimensional space of sections the base ideal is exactly the evaluation image of any nonzero generator.
+- [`properSmoothFamily_section_of_geometricFibreBaseIdeals`](Normalizer/RelativeDegreeOneSection.lean#L403) — A full-family relative divisor is a section if its restrictions to the geometric fibres are the base ideals of the complete linear systems of the specified line. The cohomological family hypotheses produce one-dimensional section spaces, and the proof constructs generators and local frames.
+- [`schemeRelativeEvaluation`](Normalizer/RelativeDegreeOneSection.lean#L446) — The evaluation morphism of the actual relative direct image, defined as the counit of pullback and pushforward of module sheaves.
+- [`schemeRelativeEvaluationSection`](Normalizer/RelativeDegreeOneSection.lean#L451) — The actual relative evaluation, viewed as a global section of its Hom line.
+- [`schemeRelativeEvaluationZeroIdeal`](Normalizer/RelativeDegreeOneSection.lean#L458) — The zero ideal of the relative evaluation. In line frames it is the principal ideal of the counit's single coefficient. A finite cover is constructed from local triviality on the Noetherian total space.
+- [`schemeRelativeEvaluationZeroIdeal_eq_on_charts`](Normalizer/RelativeDegreeOneSection.lean#L473) — The zero ideal of the relative counit can be calculated in any finite line-frame cover, independently of the cover used to define it.
+- [`properSmoothFamily_relativeEvaluationZero_section`](Normalizer/RelativeDegreeOneSection.lean#L506) — The whole-family section is cut out by the actual relative-evaluation counit. The comparison hypothesis identifies its geometric fibre ideal with the ideal of the complete fibre linear system.
+
+### RelativeDirectImageLine
+
+- [`schemeGeometricFibreMatrix`](Normalizer/RelativeDirectImageLine.lean#L17) — A local differential specialized all the way to a geometric point.
+- [`schemeHasDirectImageTwoTermModel`](Normalizer/RelativeDirectImageLine.lean#L25) — The local comparison data needed from a relative cohomology complex. The same differential computes the direct-image stalk and, after geometric specialization, the two actual fibre cohomology groups.
+- [`schemeDirectImageTwoTermModel_fibreDimensions`](Normalizer/RelativeDirectImageLine.lean#L49) — Comparisons on geometric fibres give a numerical two-term model over the ordinary residue fields of the base.
+- [`schemeDirectImageTwoTermModel_lineCharts`](Normalizer/RelativeDirectImageLine.lean#L58) — A finitely presented direct image is an actual line bundle if the local cohomology comparison computes one section on each geometric fibre.
+- [`properSmoothFamily_relativeEvaluationSection_of_twoTerm`](Normalizer/RelativeDirectImageLine.lean#L75) — For a generically effective degree-one line, local cohomology comparisons give a rank-one direct image. Compatibility of the counit's zero ideal with the fibre evaluations then identifies that zero scheme with the whole base.
+
+### RelativeHodgeSection
+
+- [`schemeRelativeHomGlobalSectionsEquiv`](Normalizer/RelativeHodgeSection.lean#L25) — Global sections of the actual direct image of the internal Hom are additively equivalent to total-space sheaf morphisms. The inverse sends a morphism to its restrictions on every open.
+- [`schemeRelativeHomGlobalSectionsEquiv_apply`](Normalizer/RelativeHodgeSection.lean#L43) — The restriction of the section-induced sheaf morphism to any open is the original local internal-Hom evaluation.
+- [`schemeModuleHom_eq_zero_of_genericStalk_eq_zero`](Normalizer/RelativeHodgeSection.lean#L60) — A morphism to a finite-rank bundle on an integral scheme is determined by its map on the generic fibre.
+- [`schemeLineToBundle_mono_and_genericRank`](Normalizer/RelativeHodgeSection.lean#L91) — A nonzero morphism from a line to a vector bundle is a sheaf monomorphism on the whole integral total space, and its generic image has dimension one over the function field.
+- [`schemeRelativeHodgeSection_mono_and_genericRank`](Normalizer/RelativeHodgeSection.lean#L114) — A nonzero relative Hom section yields an actual line injection on the integral total space and an actual one-dimensional image in the generic stalk.
+
+### RelativeLineClosure
+
+- [`schemeGenericSubspaceClosure_affine_generators`](Normalizer/RelativeLineClosure.lean#L46) — A finite family of sections of the closure on a Noetherian affine bundle chart generates its actual stalk at every point of that chart.
+- [`schemeGenericLineClosure_stalk_generator`](Normalizer/RelativeLineClosure.lean#L85) — On a factorial local ring the actual stalk of the saturated closure of a nonzero generic line is cyclic, with a nonzero generator.
+- [`schemeGenericLineClosure_lineCharts`](Normalizer/RelativeLineClosure.lean#L127) — On a locally factorial, locally Noetherian integral total space, every nonzero line in a vector bundle's generic fibre has a canonical saturated invertible subsheaf on the full space. A local generator may vanish in the ambient residue fibre.
+- [`schemeGenericLineClosure_lineCharts_of_finrank_one`](Normalizer/RelativeLineClosure.lean#L184) — The invertible closure is intrinsic to the generic subspace and independent of a choice of a nonzero vector spanning it.
+
+### RelativeLineCohomology
+
+- [`schemeCurveCohomologyDimension`](Normalizer/RelativeLineCohomology.lean#L22) — The dimension of actual sheaf cohomology over the specified base field.
+- [`schemeGeometricPointAt`](Normalizer/RelativeLineCohomology.lean#L64) — The geometric point above a scheme point, using the algebraic closure of its residue field.
+- [`schemeGeometricFibreAt`](Normalizer/RelativeLineCohomology.lean#L70) — The actual geometric fibre of a family at a point of its base.
+- [`schemeGeometricFibreMap`](Normalizer/RelativeLineCohomology.lean#L73) — The structure map of the geometric fibre to its algebraically closed field.
+- [`schemeGeometricFibreModule`](Normalizer/RelativeLineCohomology.lean#L78) — The pullback of the given global sheaf to its geometric fibre.
+- [`schemeGeometricFibreCohomologyDimension`](Normalizer/RelativeLineCohomology.lean#L83) — The dimension of a fibre cohomology group for one specified global sheaf.
+- [`schemeGeometricFibreGenus`](Normalizer/RelativeLineCohomology.lean#L87) — The genus of the actual geometric fibre, measured by first structure-sheaf cohomology.
+- [`schemeGeometricFibreLineDegree`](Normalizer/RelativeLineCohomology.lean#L92) — The cohomological degree of the pullback of the specified global line.
+- [`properSmoothFamily_effectiveDegreeOneLine_geometricFibreCohomology`](Normalizer/RelativeLineCohomology.lean#L99) — A degree-one relative line with a section on the geometric generic fibre has one section on each geometric fibre, and its first cohomology has dimension one less than the fibre genus. The input semicontinuity and local degree constancy concern the actual pullbacks of this single global line.
+
+### RelativeLineSaturation
+
+- [`factorial_fractionLine_exists_generator`](Normalizer/RelativeLineSaturation.lean#L29) — An integral vector lies on the prescribed generic line exactly when it is an integral multiple of one primitive generator. This also applies when its coordinate ideal is proper.
+- [`fractionLineLattice`](Normalizer/RelativeLineSaturation.lean#L76) — The intersection of the coordinate lattice with a line of the fraction-field vector space.
+- [`fractionLineLattice_quotient_isTorsionFree`](Normalizer/RelativeLineSaturation.lean#L88) — Torsion-freeness of the quotient holds over every domain, independently of whether the intersection is free or a direct summand.
+- [`factorial_fractionLineLattice`](Normalizer/RelativeLineSaturation.lean#L106) — The integral intersection of a nonzero generic line over a factorial domain is isomorphic to the free rank-one module. Its quotient is torsion-free.
+- [`regularLocal_fractionLineLattice_of_dim_le_one`](Normalizer/RelativeLineSaturation.lean#L124) — Along the codimension-one part of a regular integral scheme, both the generic line lattice and its quotient are free.
+- [`schemeStalk_factorial_of_affineChart`](Normalizer/RelativeLineSaturation.lean#L134) — A factorial affine chart suffices for the factoriality of the actual scheme stalk at each of its points.
+
+### RelativeLineTwoTerm
+
+- [`schemeGeometricFibreLineDegree_eq_dimensions`](Normalizer/RelativeLineTwoTerm.lean#L17) — The degree of a line on an actual geometric fibre is its two cohomology dimensions' alternating sum minus one plus the genus.
+- [`properSmoothFamily_lineDegree_locallyConstant_of_twoTerm`](Normalizer/RelativeLineTwoTerm.lean#L42) — A local two-term matrix model for the specified line suffices for degree constancy in a fixed-genus family.
+- [`properSmoothFamily_degreeOneCohomology_of_twoTerm`](Normalizer/RelativeLineTwoTerm.lean#L59) — A generically effective degree-one line on a positive fixed-genus family has H⁰ of dimension one and H¹ of dimension g−1 on every geometric fibre, as soon as local matrices compute its two actual cohomology dimensions.
+
+### SaturatedLineChart
+
+- [`saturatedSectionImageChart`](Normalizer/SaturatedLineChart.lean#L72) — A saturated section with a unit ambient coordinate gives a genuine line chart on its nonvanishing open. The chart sends one to that section.
+- [`smoothCurve_saturatedSectionImage_lineCharts`](Normalizer/SaturatedLineChart.lean#L118) — Saturating a nonzero global section of a bundle on a smooth integral curve produces an actual sheaf locally isomorphic to the unit sheaf around every point.
+
+### SaturatedSectionImage
+
+- [`schemeSaturatedSectionImage`](Normalizer/SaturatedSectionImage.lean#L52) — Sections whose germs lie in the saturation of the original section's span form a subsheaf.
+- [`schemeSaturatedSectionImage_mem`](Normalizer/SaturatedSectionImage.lean#L61) — Membership in the saturated subsheaf is stalkwise divisibility by a nonzero scalar.
+- [`schemeSaturatedSectionLift`](Normalizer/SaturatedSectionImage.lean#L68) — The original global section lifts to its saturated image.
+- [`schemeSaturatedSectionLift_spec`](Normalizer/SaturatedSectionImage.lean#L73) — The lift maps back to the prescribed section under the actual inclusion.
+- [`schemeSaturatedSectionImage_stalk`](Normalizer/SaturatedSectionImage.lean#L79) — The stalk of the saturated image is the saturation of the stalk image. A local relation can be represented on a neighborhood and its nonzero denominator stays nonzero in all stalks of that neighborhood by integrality.
+- [`schemeSaturatedSectionImage_quotient_torsionFree`](Normalizer/SaturatedSectionImage.lean#L117) — The actual quotient by the saturated image has torsion-free stalks.
+
+### ScalarLineCokernel
+
+- [`properCurve_scalarMono_cokernel_finiteClosedStructure`](Normalizer/ScalarLineCokernel.lean#L20) — A line submodule of the structure sheaf on a proper integral curve has quotient the structure module of a finite closed subscheme.
+
+### SchemeConstantMatrix
+
+- [`schemeConstantMatrix`](Normalizer/SchemeConstantMatrix.lean#L38) — The actual sheaf map induced by a matrix of base-field constants. The first matrix index is the output row and the second is the input column.
+- [`schemeConstantMatrix_component`](Normalizer/SchemeConstantMatrix.lean#L47) — The categorical matrix component is multiplication by its specified base-field coefficient, on every open.
+- [`schemeConstantMatrix_frame`](Normalizer/SchemeConstantMatrix.lean#L60) — A matrix sends each actual standard frame vector to its coefficient column.
+- [`schemeConstantMatrix_coordinates`](Normalizer/SchemeConstantMatrix.lean#L73) — On every open, the constructed sheaf map has the usual matrix-times-vector formula in the actual trivial-bundle coordinates.
+
+### SectionDegreeApplications
+
+- [`properSmoothCurve_section_degree_pos_iff`](Normalizer/SectionDegreeApplications.lean#L27) — The degree is positive precisely when the specified section has a zero.
+- [`properSmoothCurve_section_degree_pos_of_vanishing`](Normalizer/SectionDegreeApplications.lean#L42) — A prescribed section with a nonunit local equation germ forces positive degree.
+- [`properSmoothCurve_section_unit_of_degree_nonpos`](Normalizer/SectionDegreeApplications.lean#L52) — At degree zero (or nonpositive degree), every local equation of this section is a unit at each point of its chart.
+- [`properSmoothCurve_section_length_of_positive_degree`](Normalizer/SectionDegreeApplications.lean#L63) — Positive integral degree supplies both geometric inputs for the length-based cohomology and matrix theorems, including for a nonreduced zero scheme.
+- [`properSmoothCurve_sectionScalarH1_injective_of_degree_one`](Normalizer/SectionDegreeApplications.lean#L79) — At degree one, evaluation against this section is injective on H¹.
+- [`properSmoothCurve_sectionScalarH1_kernel_finrank_of_degree_two`](Normalizer/SectionDegreeApplications.lean#L90) — At degree two, the kernel of the same evaluation map on H¹ has dimension one.
+- [`properSmoothCurve_determinant_unit_of_degree_nonpos`](Normalizer/SectionDegreeApplications.lean#L109) — The determinant of the original generically independent family has a unit germ at every point if its exterior line has nonpositive degree.
+
+### SectionDegreeConditional
+
+- [`schemeCohomologicalLineDegree`](Normalizer/SectionDegreeConditional.lean#L21) — Defines χ(L)−χ(O) from actual full Euler sums; it does not use a section or define degree by section length.
+- [`properSmoothCurve_section_degree_eq_length_of_structure_vanishing`](Normalizer/SectionDegreeConditional.lean#L40) — On a smooth proper integral curve over an algebraically closed field with a specified nonzero section and genuine finite quasi-compact line charts, actual higher O vanishing yields degree equal to the actual zero-scheme function dimension, including empty D.
+
+### SectionDegreeFormula
+
+- [`properSmoothCurve_section_degree_eq_length`](Normalizer/SectionDegreeFormula.lean#L30) — The ordinary cohomological degree is the length of the actual section zero scheme. All cohomological finiteness and higher vanishing are proved; the caller supplies only the actual smooth proper integral curve, finite line trivializations, and nonzero section.
+
+### SectionEulerBalance
+
+- [`properCurve_section_euler01_balance`](Normalizer/SectionEulerBalance.lean#L32) — Proves h⁰(L)+h¹(O)=h⁰(O)+h¹(L)+dim Γ(D,O_D) for the actual selected zero scheme and structure-field actions.
+- [`properCurve_section_euler01_difference`](Normalizer/SectionEulerBalance.lean#L63) — Rearranges that exact finite-dimensional balance into the integer low-cohomology Euler difference equal to dim Γ(D,O_D).
+
+### SectionLiftsNearPoint
+
+- [`schemeSections_lift_near_of_surjective_stalkMap`](Normalizer/SectionLiftsNearPoint.lean#L10) — Stalk surjectivity supplies simultaneous lifts of finitely many prescribed sections on one neighbourhood, including when the indexing type is empty.
+
+### SectionStalkSaturation
+
+- [`exists_primitive_section_factor`](Normalizer/SectionStalkSaturation.lean#L15) — Over a principal ideal domain, divide a nonzero vector by the generator of its coordinate ideal. The resulting vector admits a linear functional taking it to one.
+- [`span_primitive_iff_smul_mem`](Normalizer/SectionStalkSaturation.lean#L39) — A primitive factor spans precisely the saturation of the original cyclic submodule.
+- [`bundleSection_germ_ne_zero`](Normalizer/SectionStalkSaturation.lean#L59) — A nonzero global section of a vector bundle on an integral scheme has a nonzero stalk germ at every point, including points where its fiber value vanishes.
+- [`smoothCurve_vanishing_section_stalk_saturation`](Normalizer/SectionStalkSaturation.lean#L88) — At a zero of a section with nonzero stalk germ on a smooth integral curve, its saturated stalk line is generated by a primitive vector, and the section's coefficient in that generator is a nonzero nonunit.
+
+### SectionWedgeQuotient
+
+- [`schemeSectionWedgeMap`](Normalizer/SectionWedgeQuotient.lean#L22) — Send a local section to its exterior product with the restrictions of the given family.
+- [`schemeSectionWedgeMap_stalk`](Normalizer/SectionWedgeQuotient.lean#L40)
+- [`schemeSectionFrameMap_stalk_range`](Normalizer/SectionWedgeQuotient.lean#L58) — The image of the prescribed evaluation on each stalk is precisely the span of its germs.
+- [`schemeSectionFrameMap_comp_wedge`](Normalizer/SectionWedgeQuotient.lean#L76) — Wedging with the family annihilates its evaluation morphism.
+
+### SheafBracketDiagrams
+
+- [`moduleHomQuotientBlock`](Normalizer/SheafBracketDiagrams.lean#L33) — A vanishing quotient component determines an actual internal-Hom block by the kernel universal property. The block is not supplied independently.
+- [`moduleHomQuotientBlock_spec`](Normalizer/SheafBracketDiagrams.lean#L40) — The block recovers the original map after the actual subsheaf inclusion.
+- [`moduleHomQuotientBlock_unique`](Normalizer/SheafBracketDiagrams.lean#L48) — The factorization is unique because internal Hom preserves the monic inclusion.
+- [`schemeBracketBlock`](Normalizer/SheafBracketDiagrams.lean#L86) — The actual W₀-to-Hom(M,W) bracket block derived from its zero quotient component.
+- [`schemeBracketBlock_spec`](Normalizer/SheafBracketDiagrams.lean#L90) — The constructed block has precisely the original quotient-bracket component.
+- [`schemeBracketExtensionHom`](Normalizer/SheafBracketDiagrams.lean#L98) — The bracket gives an actual morphism from P₀'s extension to Hom(M,P)'s extension. Its middle map is constructed from the preserved pullback.
+- [`schemeBracketExtensionHom_left`](Normalizer/SheafBracketDiagrams.lean#L107) — The genuine bracket diagram has a zero left arrow.
+- [`schemeBracketExtensionHom_right`](Normalizer/SheafBracketDiagrams.lean#L112) — Its right arrow is the block derived from the quotient vanishing.
+- [`schemeBracketTargetExtension`](Normalizer/SheafBracketDiagrams.lean#L122) — The bottom extension with its actual structure-sheaf kernel. The inclusion is canonical scalar action followed by the twisted inclusion.
+- [`schemeBracketTargetIso`](Normalizer/SheafBracketDiagrams.lean#L130) — The structure-sheaf model is canonically isomorphic to the internal-Hom extension, not an independently selected extension with the same objects.
+- [`schemeBracketTargetExtension_shortExact`](Normalizer/SheafBracketDiagrams.lean#L141) — The bottom extension is short exact by exact twisting with the actual locally trivial line and the canonical scalar identification.
+- [`schemeBracketUnitExtensionHom`](Normalizer/SheafBracketDiagrams.lean#L149) — The constructed bracket diagram with O as its bottom-left object.
+- [`schemeSectionExtensionHom`](Normalizer/SheafBracketDiagrams.lean#L156) — A functional on M induces the actual section-multiplication diagram. The left arrow is exactly that functional, using the rank-one identity.
+- [`schemeBracketUnitExtensionHom_left`](Normalizer/SheafBracketDiagrams.lean#L171) — The bracket diagram still has its proved zero left component after the canonical identification End(M)=O.
+- [`schemeBracketUnitExtensionHom_right`](Normalizer/SheafBracketDiagrams.lean#L179) — Its right component remains the derived bracket block.
+- [`schemeBracketBlock_annihilated`](Normalizer/SheafBracketDiagrams.lean#L192) — The manuscript's cohomological block identity follows from the actual constructed bracket and multiplication diagrams. Only the geometric block factorization through the selected dual section remains an explicit input.
+- [`schemeBracketExtension_boundary_injective`](Normalizer/SheafBracketDiagrams.lean#L220) — Vanishing of ambient sections makes the actual P-extension boundary injective, using the constructed embedding P to E.
+
+### SheafExtensionCohomology
+
+- [`schemeModuleCohomologyMap_zero`](Normalizer/SheafExtensionCohomology.lean#L21) — The original induced k-linear cohomology map sends the zero sheaf morphism to zero.
+- [`schemeModuleCohomologyMap_comp`](Normalizer/SheafExtensionCohomology.lean#L34) — The original induced k-linear cohomology maps respect composition, with the structural scalar actions.
+- [`schemeModuleShortExactCohomologyδLinear`](Normalizer/SheafExtensionCohomology.lean#L51) — Constructs the k-linear Ext-class connecting map of a specified actual short exact sequence of scheme-module sheaves.
+- [`schemeModuleShortExactCohomologyδ_naturality`](Normalizer/SheafExtensionCohomology.lean#L74) — A genuine sheaf-extension morphism gives the connecting-map naturality square; no boundary or naturality identity is supplied.
+- [`schemeModuleShortExactCohomologyδ_ker_eq_range`](Normalizer/SheafExtensionCohomology.lean#L104) — The actual connecting-map kernel equals the image of the actual middle-to-right H⁰ map, by the Ext exact sequence.
+- [`schemeModuleShortExactCohomologyδ_injective`](Normalizer/SheafExtensionCohomology.lean#L130) — Vanishing actual middle H⁰ makes the actual connecting map injective.
+- [`schemeModuleShortExactCohomologyδ_injective_of_sections`](Normalizer/SheafExtensionCohomology.lean#L145) — The actual H⁰/global-section comparison turns vanishing middle global sections into connecting-map injectivity.
+- [`schemeModuleConnecting_zero_of_zero_left`](Normalizer/SheafExtensionCohomology.lean#L157) — A zero left component of a genuine extension morphism annihilates the target boundary after its actual right H⁰ map.
+- [`schemeModuleExtensionBlock_annihilated`](Normalizer/SheafExtensionCohomology.lean#L174) — Two genuine sheaf-extension diagrams with zero left component and factored right component derive the actual block-annihilation identity.
+- [`schemeModuleExtensionBlockRangeToKernel`](Normalizer/SheafExtensionCohomology.lean#L198) — Constructs the actual boundary-induced linear map from the block H⁰ image into the downstream left H¹ kernel.
+- [`schemeModuleExtensionBlockRangeToKernel_injective`](Normalizer/SheafExtensionCohomology.lean#L229) — Vanishing middle global sections makes that image-to-kernel map injective.
+- [`schemeModuleExtensionBlock_range_finite_bound`](Normalizer/SheafExtensionCohomology.lean#L252) — A finite downstream H¹ kernel yields a finite block H⁰ image with bounded dimension; no ambient H¹ finiteness is assumed.
+- [`schemeModuleShortExactCohomologyδ_scalar`](Normalizer/SheafExtensionCohomology.lean#L297) — The general actual extension boundary specializes exactly to the scalar-divisor boundary, with identical maps and conventions.
+- [`properCurve_sheafExtensionBlock_zero_of_length_one`](Normalizer/SheafExtensionCohomology.lean#L324) — On a proper integral curve, supplied genuine diagrams whose left map is the actual dual evaluation and whose middle sections vanish give zero block H⁰ map when the nonempty zero-scheme function algebra has dimension one.
+- [`properCurve_sheafExtensionBlock_range_of_length_two`](Normalizer/SheafExtensionCohomology.lean#L349) — Under the same geometric diagram hypotheses, function-algebra dimension two yields finite block H⁰ image of dimension at most one; nonreduced zero schemes are allowed and no whole H¹ finiteness is assumed.
+
+### SheafOperationDescent
+
+- [`exists_section_on_pair_lifts`](Normalizer/SheafOperationDescent.lean#L193) — Glue values in a target sheaf from pairs of local lifts. Values on any two refinements must agree whenever both pairs represent the same two sections.
+
+### SheafPullbackExtensions
+
+- [`schemePullbackExtension`](Normalizer/SheafPullbackExtensions.lean#L16) — The inverse image of W under the quotient map of the specified extension.
+- [`schemePullbackExtensionToAmbient`](Normalizer/SheafPullbackExtensions.lean#L22) — The actual inverse-image extension maps canonically to the original one.
+- [`schemePullbackExtension_shortExact`](Normalizer/SheafPullbackExtensions.lean#L49) — Pulling back a short exact sequence constructs a short exact sequence; no exactness of the inverse image is supplied as an extra hypothesis.
+- [`schemePullbackExtensionComparison`](Normalizer/SheafPullbackExtensions.lean#L63) — Nested inverse images have a canonical comparison, preserving the specified kernel and the actual inclusion W₀ to W.
+- [`schemePullbackExtensionComparison_ambient`](Normalizer/SheafPullbackExtensions.lean#L75) — The inverse-image comparison preserves the ambient embedding.
+- [`schemePullbackExtensionComparison_mono`](Normalizer/SheafPullbackExtensions.lean#L82) — For nested subsheaves, the constructed comparison is itself monic.
+- [`schemePullbackExtensionComparison_projection`](Normalizer/SheafPullbackExtensions.lean#L88) — The comparison preserves the actual quotient projection.
+- [`schemePullbackExtensionToAmbient_mono`](Normalizer/SheafPullbackExtensions.lean#L95) — An inverse image of a monic quotient subsheaf embeds into the ambient sheaf.
+- [`schemeModuleSections_injective_of_mono`](Normalizer/SheafPullbackExtensions.lean#L101) — A monomorphism of actual module sheaves is injective on actual global sections.
+- [`schemePullbackExtension_sections_subsingleton`](Normalizer/SheafPullbackExtensions.lean#L109) — Ambient section vanishing transfers to the constructed inverse image, using its actual monomorphism, not an assumed cohomology injection.
+- [`schemePullbackExtensionLift`](Normalizer/SheafPullbackExtensions.lean#L138) — Construct the middle map from an ambient map and its factored quotient component using the preserved, actual inverse-image pullback square.
+- [`schemePullbackExtensionLift_ambient`](Normalizer/SheafPullbackExtensions.lean#L147) — The constructed lift has the specified ambient component.
+- [`schemePullbackExtensionLift_projection`](Normalizer/SheafPullbackExtensions.lean#L153) — The constructed lift has the specified quotient component.
+- [`schemePullbackExtensionLift_zero_left`](Normalizer/SheafPullbackExtensions.lean#L160) — An ambient map killing the original kernel kills the actual kernel of the inverse-image extension after the constructed lift.
+- [`schemePullbackExtensionLiftHom`](Normalizer/SheafPullbackExtensions.lean#L174) — The genuine extension diagram induced by the ambient map. Its left component is proved zero, and its middle component is the pullback lift.
+
+### SimultaneousGoodFibre
+
+- [`exists_closedPoint_simultaneous_goodOpens`](Normalizer/SimultaneousGoodFibre.lean#L28) — Over an algebraically closed field, a single closed rational base point can realize all finitely many nonempty base and moduli open conditions. The moduli map may be any dominant morphism from the irreducible base.
+- [`properFamily_exists_goodFibre`](Normalizer/SimultaneousGoodFibre.lean#L55) — In a proper family, closed failure loci missing the generic fibre remain absent on one entire closed rational fibre meeting every prescribed nonempty moduli open. Properness is used to obtain the base opens.
+- [`schemeStalkMapHasLeftInverse`](Normalizer/SimultaneousGoodFibre.lean#L95) — The specified sheaf morphism admits a linear retraction on the stalk at x.
+- [`isOpen_lineSubbundleStalks`](Normalizer/SimultaneousGoodFibre.lean#L102) — The stalks where a morphism from a line into a finite-rank vector bundle splits form an open of the total space. A unit matrix entry in one local frame provides the neighborhood and a left inverse.
+- [`properFamily_exists_goodFibre_preservingLine`](Normalizer/SimultaneousGoodFibre.lean#L132) — A generically fibrewise subbundle line in a proper family remains a subbundle at every point of one closed rational fibre satisfying all the nonempty open moduli conditions. The same fixed sheaf map is used throughout.
+- [`genericPoint_le_of_upperSemicontinuous`](Normalizer/SimultaneousGoodFibre.lean#L161) — An upper semicontinuous natural-valued fibre invariant can only increase under specialization from the generic point.
+- [`isOpen_eq_genericPoint_of_upperSemicontinuous`](Normalizer/SimultaneousGoodFibre.lean#L168) — The generic value of an upper semicontinuous natural-valued fibre invariant is attained on an open neighborhood of the generic point.
+- [`properFamily_exists_goodFibre_preservingLine_and_dimensions`](Normalizer/SimultaneousGoodFibre.lean#L181) — For a fixed relative line, all finitely many upper semicontinuous section dimensions retain their generic values on the same closed rational fibre satisfying the HN and moduli opens.
+
+### SmallPoleDivisors
+
+- [`schemePolesBoundedBy`](Normalizer/SmallPoleDivisors.lean#L17) — Multiplication by the rational function carries the ideal of D into regular functions on an affine neighborhood of every point. This retains multiplicities.
+- [`schemeNoPoleFunctionOfLengthLE`](Normalizer/SmallPoleDivisors.lean#L24) — Functions bounded by a finite subscheme of length at most n are constant. Length is the dimension of the finite scheme's algebra over the base field.
+- [`schemeNoSmallPoleFunction`](Normalizer/SmallPoleDivisors.lean#L31) — The polar-divisor formulation of the absence of rational functions of degree one or two. The length is the dimension of the finite scheme's algebra.
+- [`lineSheaf_exists_sectionRatio`](Normalizer/SmallPoleDivisors.lean#L42) — A nonzero global section gives a denominator for every global section in the actual one-dimensional generic stalk.
+- [`lineSheaf_sectionRatio_polesBounded`](Normalizer/SmallPoleDivisors.lean#L64) — The ratio has poles bounded by the actual zero scheme of its denominator, including the order of vanishing at each point.
+- [`properSmoothCurve_lineSections_finrank_le_one_of_pole_bound`](Normalizer/SmallPoleDivisors.lean#L93) — On a smooth proper integral curve satisfying the pole condition, every line bundle of cohomological degree at most n has at most one section up to base-field scalars.
+- [`properSmoothCurve_lineSections_finrank_le_one_of_small_degree`](Normalizer/SmallPoleDivisors.lean#L119) — On a smooth proper integral curve satisfying the pole condition, every line bundle of cohomological degree at most two has at most one section up to base-field scalars.
+
+### SmoothCurveAffineCover
+
+- [`properScheme_isNoetherian_overField`](Normalizer/SmoothCurveAffineCover.lean#L15) — A proper scheme over a field is Noetherian. This derives both local Noetherianness and compactness from the actual structure morphism.
+- [`properSmoothCurve_exists_twoAffineCover`](Normalizer/SmoothCurveAffineCover.lean#L24) — A smooth proper integral scheme of dimension at most one has an actual cover by two affine opens with affine intersection. The zero-dimensional case is included, and the original structure morphism is unchanged.
+
+### SmoothCurveHigherConditional
+
+- [`properSmoothCurve_higherCohomology_of_injective_flasque`](Normalizer/SmoothCurveHigherConditional.lean#L27) — Actual higher structure-sheaf vanishing reduces to the single Noetherian affine injective-flasqueness interface. The affine cover and all its geometric hypotheses are constructed, not supplied.
+- [`properSmoothCurve_section_degree_eq_length_of_injective_flasque`](Normalizer/SmoothCurveHigherConditional.lean#L60) — The actual standard degree-to-length formula now has only the explicit Noetherian affine injective-flasqueness interface as its cohomological input. No global vanishing, affine cover, finiteness or length identity is assumed.
+
+### SmoothLineH1Finite
+
+- [`properSmoothCurve_lineH1_finite_of_section`](Normalizer/SmoothLineH1Finite.lean#L24) — Proves finite actual H¹(L) over the base field, using the actual section map and geometric H¹(O) finiteness.
+- [`properSmoothCurve_line_lowCohomology_finite_of_section`](Normalizer/SmoothLineH1Finite.lean#L35) — Over an algebraically closed field, derives all four finiteness statements for actual H⁰(O), H¹(O), H⁰(L) and H¹(L).
+
+### SmoothMarkedSectionCartier
+
+- [`schemeDivisorIdealHasFrameAt_off_support`](Normalizer/SmoothMarkedSectionCartier.lean#L14) — Outside the closed support an ideal sheaf has the unit ideal as a local equation.
+- [`schemeMarkedSection_ideal_on_splitChart`](Normalizer/SmoothMarkedSectionCartier.lean#L29) — On a chart containing the section over its base open, its ideal is the kernel of the retraction.
+- [`smoothMarkedSection_exists_principalChart`](Normalizer/SmoothMarkedSectionCartier.lean#L41) — Near a marking one split pair of affine charts carries a single nonzero equation of the section. The chart of the total space contains the section over the whole base chart.
+- [`smoothMarkedSection_exists_principalChart_le`](Normalizer/SmoothMarkedSectionCartier.lean#L76) — The split principal chart can also be taken inside a prescribed neighborhood of the section point, so it can carry a given line-bundle frame.
+- [`smoothMarkedSection_ideal_lineCharts`](Normalizer/SmoothMarkedSectionCartier.lean#L113) — The ideal of a section of a separated smooth relative curve on an integral total space is invertible. The local equation is obtained from the conormal derivation.
+
+### SmoothSectionEquation
+
+- [`sectionConormalDerivation`](Normalizer/SmoothSectionEquation.lean#L24) — The conormal derivation of an augmented algebra is the difference from its retraction modulo the square of the section ideal.
+- [`sectionConormalDerivation_surjective`](Normalizer/SmoothSectionEquation.lean#L43) — Every conormal class is the differential of a lift in the section ideal.
+- [`section_exists_equation_of_cyclic_differentials`](Normalizer/SmoothSectionEquation.lean#L58) — A finite section ideal with cyclic relative differentials is principal after inverting one element that restricts to one on the entire section.
+- [`smoothSection_exists_principal_equation`](Normalizer/SmoothSectionEquation.lean#L88) — In a split standard smooth algebra of relative dimension one, a single equation generates the section ideal on an open containing its whole image.
+- [`sectionIdeal_map_eq_span_of_equation`](Normalizer/SmoothSectionEquation.lean#L100) — The same equation generates the extended ideal under any ring map inverting the cutoff.
+- [`smoothSection_ker_ne_bot`](Normalizer/SmoothSectionEquation.lean#L114) — In relative dimension one the section ideal of a nontrivial affine chart is nonzero.
+- [`smoothSection_exists_nonzero_equation`](Normalizer/SmoothSectionEquation.lean#L125) — On an integral affine chart we can choose a nonzero local equation, and it generates the section ideal after every extension in which the cutoff is a unit.
+
+### SmoothSectionEuler
+
+- [`properSmoothCurve_section_euler01_difference`](Normalizer/SmoothSectionEuler.lean#L32) — Proves the actual zero-scheme function dimension equals (h⁰(L)−h¹(L))−(h⁰(O)−h¹(O)), with all low-degree finiteness derived from geometry.
+- [`properSmoothCurve_section_zero_length_eq`](Normalizer/SmoothSectionEuler.lean#L47) — Two nonzero sections of the same actual line have zero schemes with equal function-algebra dimension, using the same genuine covering charts.
+
+### SplitLineBracketVanishing
+
+- [`schemeBracketCoefficientSheaf`](Normalizer/SplitLineBracketVanishing.lean#L17) — The coefficient sheaf for the bracket block with source A and target B.
+- [`schemeSectionsDivisibleAt`](Normalizer/SplitLineBracketVanishing.lean#L21) — Every global section has germ divisible by the indicated local scalar.
+- [`schemeSectionsDivisibleAt_of_iso`](Normalizer/SplitLineBracketVanishing.lean#L25) — Isomorphic sheaves have the same divisibility condition on global sections.
+- [`schemeSectionsDivisibleAt_of_finrank_one`](Normalizer/SplitLineBracketVanishing.lean#L36) — One nonzero section suffices to test the base-point condition in a one-dimensional section space.
+- [`schemeSectionsDivisibleAt_of_generator_localEquation`](Normalizer/SplitLineBracketVanishing.lean#L52) — Divisibility of a local equation for a generating section gives the base-point condition for the whole one-dimensional section space.
+- [`schemeSplitBracketCoefficientsDivisible`](Normalizer/SplitLineBracketVanishing.lean#L207) — The four coefficient sheaves of a quotient split as one distinguished summand and any finite number of copies of the unit.
+- [`ambientLineBracket_stalk_divisible_of_splitLine`](Normalizer/SplitLineBracketVanishing.lean#L228) — If the four coefficient sheaves have a common base point modulo d, the bracket of every vector of the line stalk with every ambient stalk vector is divisible by d in the actual quotient.
+
+### SquareEndpointBundle
+
+- [`schemeSquareEndpoint_pairing_equality`](Normalizer/SquareEndpointBundle.lean#L38) — For a sheaf map to a line, the endpoint forces the saturated evaluation subsheaf to have corank one and the same slope as the ambient sheaf. The high HN subsheaf actually vanishes. Ranks, degrees, sections, cokernels and the map on sections are computed on the same scheme.
+- [`schemeSquareEndpoint_strict_pairing`](Normalizer/SquareEndpointBundle.lean#L102) — Stability with zero parabolic weights rules out equality. The degree identity uses the actual degree of F and a finite list of normalized weights with their multiplicities. Only saturated generic-subspace closures of proper positive rank enter the stability hypothesis.
+
+### SquareEndpointBundleDuality
+
+- [`schemeBundleChartAt`](Normalizer/SquareEndpointBundleDuality.lean#L19) — A local bundle isomorphism evaluated on a smaller open.
+- [`schemeBundleChartCovector`](Normalizer/SquareEndpointBundleDuality.lean#L24) — The coordinate covector in a bundle chart, with values in a framed line.
+- [`schemeBundleHomChart`](Normalizer/SquareEndpointBundleDuality.lean#L125) — On the common domain of actual frames for E and the line ω, the coordinate covectors trivialize Hom(E,ω) in the original rank.
+- [`schemeBundleHomChart_coordinates`](Normalizer/SquareEndpointBundleDuality.lean#L157) — The dual frame reads a functional by evaluating it on the original basis.
+- [`schemeBundleHomChart_basis`](Normalizer/SquareEndpointBundleDuality.lean#L167) — Basis sections in the dual chart are precisely the coordinate covectors.
+- [`schemeSquareEndpoint_source_charts`](Normalizer/SquareEndpointBundleDuality.lean#L184) — Twisting the dual of a finite bundle by a line gives a bundle with the same local rank, without assuming freeness of the tensor sheaf.
+- [`schemeSquareEndpoint_hom_rank`](Normalizer/SquareEndpointBundleDuality.lean#L195) — Duals with line coefficients preserve generic rank.
+- [`schemeSquareEndpoint_source_rank`](Normalizer/SquareEndpointBundleDuality.lean#L209) — The source of the square-endpoint contraction has generic rank equal to the bundle rank.
+
+### SquareEndpointCanonicalEstimate
+
+- [`schemeEndpoint_canonical_cut`](Normalizer/SquareEndpointCanonicalEstimate.lean#L46) — Successively taking the kernel of a nonzero map to the canonical sheaf gives an acyclic subbundle. Equality in the section bound for the quotient determines its degree.
+- [`squareEndpoint_canonical_counts`](Normalizer/SquareEndpointCanonicalEstimate.lean#L120) — Equality in the two section counts forces all ranks and both numerical bounds to be sharp.
+- [`schemeEndpoint_canonical_equality`](Normalizer/SquareEndpointCanonicalEstimate.lean#L151) — Under the weak quotient bound, endpoint equality exhibits the actual saturated kernel-section image as a corank-one subbundle of the same slope as the ambient bundle.
+- [`schemeEndpoint_canonical_strict`](Normalizer/SquareEndpointCanonicalEstimate.lean#L228) — A proper quotient of the canonical dual has degree strictly above the weak bound under degree-zero parabolic stability. This excludes endpoint equality for the prescribed nonzero map to a line.
+
+### SquareEndpointCanonicalInvariants
+
+- [`schemeEndpoint_canonical_invariants`](Normalizer/SquareEndpointCanonicalInvariants.lean#L20) — The canonical line has g global sections and degree 2g−2. The duality assumption is evaluated only at the structure sheaf.
+
+### SquareEndpointCanonicalStep
+
+- [`schemeEndpoint_saturated_kernel`](Normalizer/SquareEndpointCanonicalStep.lean#L41) — The kernel of an epimorphism from a saturation to a bundle is a saturation in the original ambient sheaf.
+- [`schemeEndpointGeneratedBySections`](Normalizer/SquareEndpointCanonicalStep.lean#L92) — Global generation in the local ring at each point.
+- [`schemeEndpoint_isIso_of_generated_equal_h0`](Normalizer/SquareEndpointCanonicalStep.lean#L99) — A subsheaf of a globally generated sheaf with the same finite-dimensional space of sections is the whole sheaf.
+- [`schemeEndpoint_canonical_step`](Normalizer/SquareEndpointCanonicalStep.lean#L128) — A nonzero first cohomology group of a saturated subbundle produces an actual quotient line in the canonical line, with a smaller generic saturation as kernel. Equality of section dimensions makes the line inclusion invertible.
+
+### SquareEndpointHN
+
+- [`SchemeSquareEndpointFlag`](Normalizer/SquareEndpointHN.lean#L25) — A finite flag beginning at a zero scheme module, with each graded factor satisfying the given predicate. The endpoint of a step is its middle sheaf.
+- [`SchemeSquareEndpointFlag.vanishing`](Normalizer/SquareEndpointHN.lean#L41) — Acyclicity in one fixed degree passes from all graded factors to the filtered sheaf. In degree one this supplies the high-slope truncation.
+- [`schemeSquareEndpoint_finiteCohomology_extension`](Normalizer/SquareEndpointHN.lean#L52) — Finite-dimensional cohomology in degrees zero and one, together with vanishing in higher degrees, is closed under extensions of scheme modules.
+- [`SchemeSquareEndpointFlag.finiteCohomology`](Normalizer/SquareEndpointHN.lean#L82) — Finiteness of curve cohomology, including vanishing in degree at least two, is inherited from the graded factors.
+- [`schemeSquareEndpoint_h0_le_add`](Normalizer/SquareEndpointHN.lean#L91) — Sections of the middle sheaf of a short exact sequence have dimension at most the sum of the dimensions for the outer sheaves.
+- [`SchemeSquareEndpointLowBounds`](Normalizer/SquareEndpointHN.lean#L125) — The two numerical bounds on a low-slope factor, with the finiteness needed for its ordinary section, degree and rank computations.
+- [`SchemeSquareEndpointLowBounds.extension`](Normalizer/SquareEndpointHN.lean#L161) — The doubled Clifford inequality and upper degree bound pass through an arbitrary extension. The section bound uses exactness at the middle H⁰.
+- [`SchemeSquareEndpointFlag.lowBounds`](Normalizer/SquareEndpointHN.lean#L178) — On a finite low-slope HN flag it suffices to verify the Clifford and slope estimates on each graded factor. This includes the empty flag.
+
+### SquareEndpointHighSlope
+
+- [`schemeSquareEndpoint_kernel_finitePresentation`](Normalizer/SquareEndpointHighSlope.lean#L45) — Kernels of maps between finitely presented module sheaves on a locally Noetherian scheme are finitely presented.
+- [`schemeSquareEndpoint_coimage_line`](Normalizer/SquareEndpointHighSlope.lean#L74) — The actual image of a nonzero morphism to a line is a quotient line on a smooth proper integral curve. Its inclusion into the target can vanish on fibres.
+- [`schemeSquareEndpoint_highSlope_hom_zero`](Normalizer/SquareEndpointHighSlope.lean#L129) — A semistable sheaf of slope strictly greater than that of a line has no morphism to it. Only the rank-one case of quotient semistability is needed.
+- [`schemeSquareEndpoint_highSlope_h1_vanish`](Normalizer/SquareEndpointHighSlope.lean#L151) — Serre duality for a given sheaf turns the high-slope Hom vanishing into vanishing of its actual first cohomology. The duality input is independent of the slopes and of the dimensions of both spaces.
+
+### SquareEndpointPairing
+
+- [`squareEndpointH0`](Normalizer/SquareEndpointPairing.lean#L20) — Dimension of the global sections with their scalars from the structure morphism.
+- [`squareEndpointSectionRank`](Normalizer/SquareEndpointPairing.lean#L25) — Rank of the linear map on global sections induced by a sheaf morphism.
+- [`squareEndpoint_degree_le_sections`](Normalizer/SquareEndpointPairing.lean#L32) — Riemann--Roch in Euler-degree notation, retaining the nonnegative H¹ term as an inequality for the actual global sections.
+- [`squareEndpoint_forced_ranks`](Normalizer/SquareEndpointPairing.lean#L49) — The quotient by the positive-slope HN piece has ranks m and b for the ambient and generated bundles. RR, the section deficit, the lower quotient slope and Clifford's inequality imply that endpoint equality kills the discarded rank h and leaves a corank-one generated subbundle.
+- [`squareEndpoint_forced_degrees`](Normalizer/SquareEndpointPairing.lean#L73) — Once the HN piece vanishes, the full section count forces zero total parabolic weight and equality of the ordinary slopes, expressed without division by the ranks.
+- [`squareEndpoint_weights_zero`](Normalizer/SquareEndpointPairing.lean#L85) — Nonnegative weights with positive multiplicities all vanish when the degree computation forces their total to vanish.
+
+### SquareEndpointParabolic
+
+- [`SchemeEndpointFibreFlag`](Normalizer/SquareEndpointParabolic.lean#L23) — A normalized parabolic flag on a marked fibre, ordered as in Landesman–Litt §2.1. A step of the induced flag can have multiplicity zero.
+- [`schemeEndpointMarkedFibre`](Normalizer/SquareEndpointParabolic.lean#L35) — The residue-field fibre of a scheme module at a point.
+- [`schemeEndpointMarkedFibreMap`](Normalizer/SquareEndpointParabolic.lean#L39) — The reduction of the actual stalk morphism to the residue field.
+- [`schemeEndpoint_epi_over`](Normalizer/SquareEndpointParabolic.lean#L46) — Restriction to any open preserves an epimorphism of module sheaves. On the underlying abelian sheaves this is restriction to the slice site.
+- [`schemeEndpoint_canonicalDual_mono`](Normalizer/SquareEndpointParabolic.lean#L59) — The canonical dual of an actual quotient embeds in the canonical dual of its source, by restriction and cancellation of epimorphisms.
+- [`SchemeEndpointFibreFlag.weightOn`](Normalizer/SquareEndpointParabolic.lean#L75) — Contribution of a fibre subspace to parabolic degree. Each weight is counted by the drop of the intersection dimensions at that step.
+- [`SchemeEndpointFibreFlag.weightOn_nonneg`](Normalizer/SquareEndpointParabolic.lean#L81) — Every induced parabolic weight contribution is nonnegative.
+- [`SchemeEndpointFibreFlag.quotientWeight`](Normalizer/SquareEndpointParabolic.lean#L87) — Induced weight on the quotient V/W. Projecting the marked flag gives the quotient flag, with repeated steps contributing multiplicity zero.
+- [`SchemeEndpointFibreFlag.weight_add_quotient`](Normalizer/SquareEndpointParabolic.lean#L102) — The full marked-fibre contribution is the sum of the induced subbundle and quotient contributions, including unequal multiplicities.
+- [`SchemeEndpointParabolicFlags`](Normalizer/SquareEndpointParabolic.lean#L125) — Parabolic structure on actual residue fibres at the specified marks. The same calculus works for any finite marking; distinct closed marks give the usual reduced divisor of pointed-curve applications.
+- [`schemeEndpointParabolicDegree`](Normalizer/SquareEndpointParabolic.lean#L134) — Ordinary degree plus the weight of each full marked fibre.
+- [`schemeEndpointParabolicSubdegree`](Normalizer/SquareEndpointParabolic.lean#L139) — Degree for the induced parabolic structure on a subbundle. Its filtration is obtained by intersecting each ambient flag with the image of its fibre.
+- [`SchemeEndpointIsSubbundle`](Normalizer/SquareEndpointParabolic.lean#L144) — A finite vector subbundle has a locally free finitely presented quotient.
+- [`SchemeEndpointParabolicallySemistable`](Normalizer/SquareEndpointParabolic.lean#L153) — Parabolic semistability at parabolic degree zero, tested on all subbundles with their induced parabolic structures.
+- [`SchemeEndpointParabolicallyStable`](Normalizer/SquareEndpointParabolic.lean#L158) — Parabolic stability at parabolic degree zero.
+- [`schemeEndpoint_degree_le_parabolicSubdegree`](Normalizer/SquareEndpointParabolic.lean#L164) — The ordinary degree of a subbundle is bounded by its induced parabolic degree.
+- [`SchemeEndpointSerrePairings`](Normalizer/SquareEndpointParabolic.lean#L170) — The two Serre pairings of Q with its canonical dual D exchange the actual cohomology groups in degrees zero and one.
+- [`schemeEndpoint_serre_dual_degree`](Normalizer/SquareEndpointParabolic.lean#L182) — The canonical-dual degree formula follows from the two perfect Serre pairings by Riemann–Roch; no identity of ordinary degrees is an input.
+- [`schemeEndpoint_parabolic_dual_quotient_bound`](Normalizer/SquareEndpointParabolic.lean#L204) — The ordinary degree of Q is at least its canonical degree times rank when its Serre dual is a subbundle of a degree-zero parabolically semistable bundle. This applies to each vector-bundle quotient of the canonical dual through the dual inclusion.
+- [`schemeEndpoint_parabolic_dual_quotient_strict`](Normalizer/SquareEndpointParabolic.lean#L217) — A quotient of positive proper rank has strict ordinary degree bound when the original bundle is parabolically stable.
+
+### SquareEndpointQuotientDual
+
+- [`SchemeEndpointBundleCharts`](Normalizer/SquareEndpointQuotientDual.lean#L19) — Uniform finite-rank trivializations on neighbourhoods of all points.
+- [`schemeEndpoint_quotientDual_isSubbundle`](Normalizer/SquareEndpointQuotientDual.lean#L148) — On a smooth integral curve the genuine dual of any vector-bundle quotient of the twisted covector sheaf lies in E as a subbundle.
+- [`schemeEndpoint_quotientDual_degree`](Normalizer/SquareEndpointQuotientDual.lean#L195) — The ordinary quotient bound and its strict proper-rank refinement for the actual covector sheaf of a degree-zero parabolically stable bundle. The Serre pairings and the Euler characteristic of the structure sheaf are the cohomological hypotheses.
+
+### SquareEndpointSaturationCohomology
+
+- [`schemeGenericSubspaceClosure_localizes`](Normalizer/SquareEndpointSaturationCohomology.lean#L25) — Sections with generic germ in a prescribed subspace localize on every principal affine open. A lift after clearing denominators still has germ in the subspace, since it restricts to a multiple of the given section.
+- [`schemeGenericSubspaceClosure_finitePresentation`](Normalizer/SquareEndpointSaturationCohomology.lean#L64) — The saturation of any generic subspace in a finite-rank vector bundle on a locally Noetherian integral scheme is finitely presented.
+- [`properSmoothCurve_genericSubspaceClosure_charts`](Normalizer/SquareEndpointSaturationCohomology.lean#L108) — On a smooth integral curve the saturation has finite free charts of its generic rank, including the rank-zero case.
+- [`properSmoothCurve_genericSubspaceClosure_quotientCharts`](Normalizer/SquareEndpointSaturationCohomology.lean#L121) — The sheaf quotient by a generic saturation is also a vector bundle.
+- [`properSmoothCurve_bundle_finiteCurveCohomology`](Normalizer/SquareEndpointSaturationCohomology.lean#L136) — Finite cohomology for every vector bundle on a smooth proper integral curve over an algebraically closed field. If there is a nonzero global section, its saturation is a line and its quotient has smaller rank.
+- [`properSmoothCurve_genericSubspaceClosure_finiteCohomology`](Normalizer/SquareEndpointSaturationCohomology.lean#L177) — All generic saturations on the curve have finite-dimensional cohomology in degrees zero and one and vanishing cohomology in higher degrees.
+
+### SquareEndpointSectionImage
+
+- [`schemeEndpointKernelSpan`](Normalizer/SquareEndpointSectionImage.lean#L17) — Span of the generic germs of global sections killed by the given sheaf map.
+- [`schemeEndpointEvaluationImage`](Normalizer/SquareEndpointSectionImage.lean#L22) — Saturated evaluation image of the global kernel sections, obtained by closing their generic span in the original sheaf.
+- [`schemeEndpointKernelSpan_le`](Normalizer/SquareEndpointSectionImage.lean#L24)
+- [`schemeEndpointEvaluationImage_le_kernel`](Normalizer/SquareEndpointSectionImage.lean#L46) — On every open the saturated evaluation image is contained in the actual kernel, since a section of the target line is determined generically.
+- [`schemeEndpointEvaluationImage_top`](Normalizer/SquareEndpointSectionImage.lean#L56) — On global sections the inclusion is equality: saturation keeps every kernel section and introduces no new sections outside the kernel.
+- [`schemeEndpointKernel_sections`](Normalizer/SquareEndpointSectionImage.lean#L66) — Evaluation of the categorical sheaf kernel on any open gives the kernel of the section map.
+- [`schemeEndpointKernel_stalk`](Normalizer/SquareEndpointSectionImage.lean#L78) — Taking the actual sheaf kernel commutes with passage to every stalk.
+- [`schemeEndpointEvaluationImage_saturated`](Normalizer/SquareEndpointSectionImage.lean#L97) — The generic sections span its whole generic fibre and its quotient is torsion-free in every stalk.
+- [`schemeEndpoint_genericSurjective`](Normalizer/SquareEndpointSectionImage.lean#L104) — A nonzero bundle morphism to a line has surjective generic fibre.
+- [`schemeEndpointEvaluationImage_corank`](Normalizer/SquareEndpointSectionImage.lean#L113) — The kernel has generic corank one. The saturated evaluation image has generic dimension bounded by that of this kernel.
+- [`schemeEndpointKernel_rank`](Normalizer/SquareEndpointSectionImage.lean#L131) — The categorical kernel bundle itself has generic corank one.
+- [`schemeEndpointEvaluationImage_eq_kernel_of_corank_one`](Normalizer/SquareEndpointSectionImage.lean#L140) — At corank one the saturated evaluation image coincides with the actual kernel on every open, including at the zeros of the original morphism.
+- [`schemeEndpointEvaluationImage_deficit`](Normalizer/SquareEndpointSectionImage.lean#L161) — The H⁰ deficit of the actual saturated evaluation image equals the rank of the original map on global sections. No surjectivity on sections is required.
+
+### SquareEndpointSectionPairing
+
+- [`schemeModuleHomPrecompose_eq_zero_iff`](Normalizer/SquareEndpointSectionPairing.lean#L22) — Local covectors into a line detect every map into a vector bundle. The argument works on an arbitrary scheme, including at zeros of the map.
+- [`schemeSquareEndpointSectionPairing`](Normalizer/SquareEndpointSectionPairing.lean#L81) — The contraction with a prescribed E-valued differential as a morphism of the actual tensor sheaves Eᵛ ⊗ ω ⟶ ω ⊗ Ω.
+- [`schemeSquareEndpoint_target_lineCharts`](Normalizer/SquareEndpointSectionPairing.lean#L88) — The target of the contraction is a line bundle.
+- [`schemeSquareEndpointSectionPairing_ne_zero`](Normalizer/SquareEndpointSectionPairing.lean#L100) — Nonvanishing of the prescribed section implies nonvanishing of the sheaf morphism on a locally free coefficient, in every finite rank.
+- [`schemeSquareEndpointSectionPairing_apply`](Normalizer/SquareEndpointSectionPairing.lean#L118) — On global sections the sheaf morphism is the prescribed multiplication map, including for sections that have no global pure-tensor expression.
+- [`schemeSquareEndpointSectionPairing_rank`](Normalizer/SquareEndpointSectionPairing.lean#L137) — The number entering the strict endpoint theorem is the rank of the actual global multiplication map for the chosen differential.
+
+### SquareEndpointSlopeFiltration
+
+- [`schemeEndpointSaturationInclusion`](Normalizer/SquareEndpointSlopeFiltration.lean#L66) — The actual inclusion of the two saturated sheaves for nested generic subspaces.
+- [`schemeEndpointIntervalSlope`](Normalizer/SquareEndpointSlopeFiltration.lean#L79) — Slope of an interval in the saturated-subspace lattice. For a proper inclusion the denominator is positive.
+- [`SchemeEndpointSlopeFiltration`](Normalizer/SquareEndpointSlopeFiltration.lean#L85) — The successive terms are actual generic-subspace saturations. The slope of each interval dominates the slopes of all its nonzero subintervals with the same left endpoint. Successive factor slopes strictly decrease.
+- [`schemeEndpoint_saturation_rank`](Normalizer/SquareEndpointSlopeFiltration.lean#L95) — The saturated subbundle has the dimension of its defining generic subspace.
+- [`schemeEndpoint_interval_quotient`](Normalizer/SquareEndpointSlopeFiltration.lean#L106) — The numerical slope used to choose each factor is the degree divided by the rank of its actual sheaf cokernel.
+- [`schemeEndpoint_exists_slopeFiltration`](Normalizer/SquareEndpointSlopeFiltration.lean#L195) — Any interval of saturated generic subspaces has a decreasing semistable filtration when its saturations have finite curve cohomology. The integer degree bound used in the construction is proved from H⁰(E).
+
+### SquareEndpointSlopeTruncation
+
+- [`schemeEndpoint_three_quotients`](Normalizer/SquareEndpointSlopeTruncation.lean#L24) — For three nested saturated sheaves, the three interval quotients form a short exact sequence. These are categorical quotients on the curve.
+- [`SchemeEndpointSlopeFactor`](Normalizer/SquareEndpointSlopeTruncation.lean#L67) — A slope factor in an interval is the actual cokernel of its two nested saturations, with the slope inequality tested against every intervening generic subspace.
+- [`schemeEndpoint_cut_slopeFiltration`](Normalizer/SquareEndpointSlopeTruncation.lean#L114) — Cutting a saturated slope filtration from zero to V constructs the two flags used by the section estimate, with the cutoff in the high part strict even when a graded slope equals c.
+
+### SquareEndpointStableSection
+
+- [`schemeEndpoint_homDualOfSerre`](Normalizer/SquareEndpointStableSection.lean#L26) — The Serre pairing in degree one identifies morphisms into the canonical line with the dual of first cohomology, by finite-dimensional biduality.
+- [`schemeEndpoint_stable_section_strict`](Normalizer/SquareEndpointStableSection.lean#L43) — For a parabolically stable bundle of parabolic degree zero and rank at least two, the contraction of a nonzero differential has section rank strictly greater than the genus minus the rank of the bundle. The coefficient line Ω may carry poles.
+- [`schemeEndpoint_semistable_equal_slope_subbundle`](Normalizer/SquareEndpointStableSection.lean#L103) — At the endpoint a semistable bundle contains a nonzero proper vector subbundle of the same parabolic slope. The degree uses its induced fibre flags.
+
+### SquareEndpointTruncation
+
+- [`schemeSquareEndpoint_h0_add`](Normalizer/SquareEndpointTruncation.lean#L20) — Vanishing of H¹ of the first term gives an additive H⁰ dimension formula for the actual maps of a short exact sequence of scheme modules.
+- [`schemeSquareEndpoint_truncation`](Normalizer/SquareEndpointTruncation.lean#L51) — On the same integral scheme, quotienting twice by the same H¹-acyclic sheaf preserves the section deficit and subtracts its rank from both terms.
+- [`schemeSquareEndpoint_isZero_of_rank_zero`](Normalizer/SquareEndpointTruncation.lean#L69) — An inclusion into a bundle of fixed finite rank on an integral scheme detects the vanishing of the whole subsheaf from its generic rank.
+- [`schemeSquareEndpoint_quotient_degrees_of_isZero`](Normalizer/SquareEndpointTruncation.lean#L84) — After removing a zero subsheaf the two quotient degrees are exactly the original degrees. This only uses the canonical cokernel isomorphism.
+
+### SquareEndpointTwistedBidual
+
+- [`schemeSquareTwistedBidualMap`](Normalizer/SquareEndpointTwistedBidual.lean#L71) — The canonical bidual sheaf morphism is evaluation of local functionals.
+- [`schemeSquareTwistedBidualMap_eval`](Normalizer/SquareEndpointTwistedBidual.lean#L95) — Exact evaluation formula for the canonical bidual image, on every smaller open.
+- [`schemeSquareTwistedBidualMap_bijective`](Normalizer/SquareEndpointTwistedBidual.lean#L103) — On a common bundle and line chart, double evaluation preserves all original coordinates.
+- [`schemeSquareTwistedBidualIso`](Normalizer/SquareEndpointTwistedBidual.lean#L133) — Evaluation identifies a finite locally free sheaf with its bidual relative to a line.
+- [`schemeModuleHomPrecomposeIso`](Normalizer/SquareEndpointTwistedBidual.lean#L148) — An isomorphism of sources acts contravariantly on line-valued functionals.
+- [`schemeSquareEndpointSourceBidualIso`](Normalizer/SquareEndpointTwistedBidual.lean#L174) — The dual relative to ω of the actual twisted covector sheaf identifies canonically with E.
+- [`schemeSquareEndpointQuotientDualInclusion`](Normalizer/SquareEndpointTwistedBidual.lean#L182) — Dualizing a quotient of the covector bundle gives its canonical map back into E.
+
+### StalkLineSpreading
+
+- [`schemeSectionLineChartOfBijectiveGerms`](Normalizer/StalkLineSpreading.lean#L82) — Stalkwise bijectivity of multiplication by a section on an open gives an actual line frame there.
+- [`schemeLineChart_of_finiteStalkGenerators`](Normalizer/StalkLineSpreading.lean#L98) — If a finite family generates all stalks on U and b generates the stalk at x, then b generates on a neighborhood. Scalar injectivity gives a line frame on that neighborhood.
+
+### TrivialHomEntries
+
+- [`schemeTrivialHomEntry`](Normalizer/TrivialHomEntries.lean#L24) — Each entry is an actual global dual section, obtained by the source frame and the target coordinate of the specified sheaf morphism.
+- [`schemeTrivialHom_frame_restrict`](Normalizer/TrivialHomEntries.lean#L31) — Applying the sheaf morphism to a standard frame commutes with its restriction from any larger open.
+- [`schemeTrivialHomEntry_eval`](Normalizer/TrivialHomEntries.lean#L44) — Evaluation of the global entry recovers the indicated coordinate of the actual Hom-valued frame image on every smaller open.
+- [`schemeTrivialHom_ext`](Normalizer/TrivialHomEntries.lean#L62) — Actual global dual-section entries determine the sheaf morphism, not just its action on global sections.
+
+### TrivialQuotientSplitting
+
+- [`schemeTrivialQuotientSplitting_of_sections_surjective`](Normalizer/TrivialQuotientSplitting.lean#L21) — A surjection on global sections lifts the standard frame of the quotient. The resulting right inverse splits the original short exact sequence.
+- [`properScheme_trivialQuotientSplitting_of_section_count`](Normalizer/TrivialQuotientSplitting.lean#L43) — On a proper integral scheme, an extension with trivial quotient splits when its section dimension is the kernel's dimension plus the quotient rank.
+- [`properScheme_trivialQuotientBiprodIso_of_section_count`](Normalizer/TrivialQuotientSplitting.lean#L77) — The lifted quotient frame gives the bundle decomposition by the original kernel and the chosen trivial bundle, in particular for a rank-six quotient.
+
+### TwoTermFibreCohomology
+
+- [`matrix_exists_fullRank_minor`](Normalizer/TwoTermFibreCohomology.lean#L19) — A matrix over a field admits a nonzero square minor of size equal to its rank.
+- [`matrix_rank_map_field`](Normalizer/TwoTermFibreCohomology.lean#L44) — Extending the coefficient field preserves the rank of a rectangular matrix.
+- [`schemeFibreMatrix`](Normalizer/TwoTermFibreCohomology.lean#L59) — Specialization of a matrix of regular functions to the residue field at a point.
+- [`schemeFibreMatrix_rank_near`](Normalizer/TwoTermFibreCohomology.lean#L64) — The rank at a point remains a lower bound throughout a basic open neighborhood.
+- [`twoTermKernelDimension`](Normalizer/TwoTermFibreCohomology.lean#L82) — The two cohomology dimensions of a two-term complex of finite vector spaces.
+- [`twoTermCokernelDimension`](Normalizer/TwoTermFibreCohomology.lean#L86) — Dimension of the degree-one cohomology, the cokernel of the matrix.
+- [`twoTermMatrix_dimensions`](Normalizer/TwoTermFibreCohomology.lean#L89)
+- [`twoTermMatrix_dimensions_map`](Normalizer/TwoTermFibreCohomology.lean#L98) — Both cohomology dimensions of a two-term matrix complex survive extension of its coefficient field, including extension to an algebraic closure.
+- [`schemeHasTwoTermFibreModel`](Normalizer/TwoTermFibreCohomology.lean#L109) — A local two-term presentation computing the specified fibre dimensions. The comparison with the family's fibre cohomology is part of the hypothesis.
+- [`schemeTwoTermFibreModel_semicontinuity`](Normalizer/TwoTermFibreCohomology.lean#L116) — Both fibre dimensions are upper semicontinuous, and their signed difference is locally constant, whenever they are computed by local two-term matrices.
+
+### WeightedFibreHN
+
+- [`schemeCurveBundleDegree_iso`](Normalizer/WeightedFibreHN.lean#L15) — The rank-normalized Euler degree is invariant under a bundle isomorphism.
+- [`schemeBundleCharts_of_freeStalks_of_genericRank`](Normalizer/WeightedFibreHN.lean#L26) — On an integral scheme, each finite free chart meets the generic point. Its basis can therefore be reindexed by the intrinsic generic rank.
+- [`properSmoothCurve_saturatedLine_quotientCharts`](Normalizer/WeightedFibreHN.lean#L58) — A saturated line in a bundle of rank n+1 on a smooth integral curve has a locally free quotient with genuine rank-n charts, including when n is zero.
+- [`properSmoothCurve_exists_saturatedPositiveLine_of_sections`](Normalizer/WeightedFibreHN.lean#L99) — A bundle of nonzero degree with at least its rank in sections contains a saturated line of positive degree. Otherwise evaluation of rank-many sections gives a global trivialization.
+- [`properSmoothCurve_weightedDegreeOne_lineQuotient`](Normalizer/WeightedFibreHN.lean#L123) — For a rank-seven degree-one bundle with seven sections, the minimum-slope inequality on bundle quotients of ranks six and five suffices to construct the degree-one line and the rank-six quotient required in the weighted exclusion.
+
+### ZeroIdealPullback
+
+- [`schemeIdealSheaf_comap_ideal_appLE`](Normalizer/ZeroIdealPullback.lean#L41) — On affine opens V, U with f(V) ⊆ U, the ideal sheaf of the pulled-back closed subscheme is the extension of the ideal on U along the actual map Γ(U) → Γ(V). The morphism need not be flat.
+- [`schemeIdealSheaf_comap_affine_principal`](Normalizer/ZeroIdealPullback.lean#L59) — A principal affine equation pulls back to its image in the source section ring, with the original ideal and all its multiplicities.
+- [`schemeSectionZeroIdeal_comap_affine_equation`](Normalizer/ZeroIdealPullback.lean#L67) — On an affine open above a line chart, the zero ideal of the pulled-back closed subscheme is generated by the pulled-back coefficient of the sheaf map.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the pinned package and audit every public declaration. No third-party Python deps."""
+"""Build the pinned package and audit its named public declarations. No third-party Python deps."""
 from pathlib import Path
 import hashlib
 import json
@@ -10,6 +10,52 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPTS = ROOT / "receipts"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+NAME = r"[^\W\d][\w'!?]*(?:\.[^\W\d][\w'!?]*)*"
+DECLARATION = re.compile(
+    r"^(?:@\[[^\]\n]+\]\s+)*(?:noncomputable\s+)?"
+    r"(theorem|lemma|def|abbrev|structure|inductive|class|instance)\s+(" + NAME + r")(?=[\s:{(\[\.]|$)"
+)
+CODE_TOKEN = re.compile(r'/-|--[^\n]*|"(?:\\.|[^"\\])*"')
+COMMENT_TOKEN = re.compile(r"/-|-/")
+
+
+def lean_code(contents: str) -> str:
+    """Mask comments and strings without changing declaration line numbers."""
+    pieces = []
+    offset = 0
+    while match := CODE_TOKEN.search(contents, offset):
+        pieces.append(contents[offset:match.start()])
+        offset = match.end()
+        if match[0] == "/-":
+            depth = 1
+            while depth:
+                marker = COMMENT_TOKEN.search(contents, offset)
+                if not marker:
+                    raise ValueError("Unclosed Lean block comment")
+                depth += 1 if marker[0] == "/-" else -1
+                offset = marker.end()
+        pieces.append(re.sub(r"[^\n]+", " ", contents[match.start():offset]))
+    return "".join([*pieces, contents[offset:]])
+
+
+def scan_declarations(root: Path) -> list[dict]:
+    declarations = []
+    for source in sorted((root / "Normalizer").glob("*.lean")):
+        namespace = None
+        code = lean_code(source.read_text())
+        if re.search(r"\b(sorry|admit|axiom|unsafe)\b", code):
+            raise SystemExit(f"Forbidden proof escape in {source}")
+        for line_number, line in enumerate(code.splitlines(), 1):
+            if line.startswith("namespace "):
+                namespace = line.split()[1]
+            if match := DECLARATION.match(line):
+                if namespace != "Normalizer":
+                    raise SystemExit(f"Unexpected export namespace in {source}:{line_number}")
+                declarations.append({"name": namespace + "." + match[2], "kind": match[1],
+                                     "file": str(source.relative_to(root)), "line": line_number})
+    return declarations
 
 
 def run(args: list[str], logfile: str) -> str:
@@ -26,16 +72,7 @@ def run(args: list[str], logfile: str) -> str:
 
 def main() -> None:
     RECEIPTS.mkdir(parents=True, exist_ok=True)
-    declarations = []
-    for source in sorted((ROOT / "Normalizer").glob("*.lean")):
-        contents = source.read_text()
-        if re.search(r"\b(sorry|admit|axiom|unsafe)\b", contents):
-            raise SystemExit(f"Forbidden proof escape in {source}")
-        for line_number, line in enumerate(contents.splitlines(), 1):
-            match = re.match(r"^(?:noncomputable )?(theorem|def|abbrev) (\w+)", line)
-            if match:
-                declarations.append({"name": "Normalizer." + match[2], "kind": match[1],
-                                     "file": str(source.relative_to(ROOT)), "line": line_number})
+    declarations = scan_declarations(ROOT)
     names = [decl["name"] for decl in declarations]
     if len(names) != len(set(names)):
         raise SystemExit("Duplicate exported names require explicit reconciliation")
@@ -46,9 +83,9 @@ def main() -> None:
     run(["lake", "build"], "build.log")
     output = run(["lake", "env", "lean", "-DwarningAsError=true", "AxiomAudit.lean"], "axioms.log")
     audited = {}
-    for name, axiom_text in re.findall(r"'([^']+)' depends on axioms: \[([^]]*)\]", output):
+    for name, axiom_text in re.findall(r"'([^\n]+?)' depends on axioms: \[([^]]*)\]", output):
         audited[name] = set(filter(None, re.split(r",\s*|\s+", axiom_text.strip())))
-    for name in re.findall(r"'([^']+)' does not depend on any axioms", output):
+    for name in re.findall(r"'([^\n]+?)' does not depend on any axioms", output):
         audited[name] = set()
     expected = {decl["name"] for decl in declarations}
     if set(audited) != expected:
@@ -62,7 +99,7 @@ def main() -> None:
     summary = {
         "result": "PASS",
         "public_declarations": len(declarations),
-        "public_theorems": sum(decl["kind"] == "theorem" for decl in declarations),
+        "public_theorems": sum(decl["kind"] in {"theorem", "lemma"} for decl in declarations),
         "examples": len(re.findall(r"^(?:noncomputable )?example\b",
                                    (ROOT / "Normalizer/Examples.lean").read_text(), re.MULTILINE)),
         "axioms_used": sorted(set().union(*audited.values())),

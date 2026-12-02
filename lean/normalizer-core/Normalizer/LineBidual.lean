@@ -68,7 +68,8 @@ def schemeBidualAt (V : X.Opens) :
         L.val.map_smul _ _ _, map_smul]
     rfl
 
-private def moduleSheafMapFromSections (A B : X.Modules)
+/-- Compatible linear maps on sections determine a morphism of module sheaves. -/
+def schemeModuleSheafMapFromSections (A B : X.Modules)
     (app : ∀ V : X.Opensᵒᵖ, A.val.obj V →ₗ[X.ringCatSheaf.obj.obj V] B.val.obj V)
     (nat : ∀ (V W : X.Opensᵒᵖ) (f : V ⟶ W) s,
       app W (A.val.map f s) = B.val.map f (app V s)) : A ⟶ B where
@@ -83,7 +84,7 @@ private def moduleSheafMapFromSections (A B : X.Modules)
 set_option backward.isDefEq.respectTransparency true in
 /-- The canonical bidual sheaf morphism is evaluation of local functionals. -/
 def schemeBidualMap : L ⟶ schemeDualSheaf (schemeDualSheaf L) :=
-  moduleSheafMapFromSections L (schemeDualSheaf (schemeDualSheaf L))
+  schemeModuleSheafMapFromSections L (schemeDualSheaf (schemeDualSheaf L))
     (fun V ↦ schemeBidualAt L V.unop) (by
       intro V W f s
       apply moduleHom_ext (schemeDualSheaf L) (SheafOfModules.unit X.ringCatSheaf) bidualRingComm W.unop
@@ -150,7 +151,8 @@ theorem schemeBidualMap_bijective_of_chart {U : X.Opens}
     exact d.bijective
   exact (Function.Bijective.of_comp_iff' c.bijective _).mp hb
 
-private theorem moduleSheaf_isIso_of_cover {Y : TopCat.{u}}
+/-- Sectionwise bijectivity on subopens of a cover detects an isomorphism of module sheaves. -/
+theorem moduleSheaf_isIso_of_cover {Y : TopCat.{u}}
     {R : TopCat.Sheaf RingCat.{u} Y} {A B : SheafOfModules.{u} R}
     (f : A ⟶ B) {ι : Type u} (U : ι → Opens Y) (hcover : iSup U = ⊤)
     (hbij : ∀ i V, V ≤ U i → Function.Bijective (f.val.app (op V))) : IsIso f := by
