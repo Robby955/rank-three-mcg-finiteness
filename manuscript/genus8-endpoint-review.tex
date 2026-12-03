@@ -27,17 +27,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A rank-three complex representation of the fundamental group of a genus-eight
-surface with any number of punctures has finite image if its conjugacy class
-has finite mapping class group orbit. Landesman and Litt proved this for
-representations of rank $r<\sqrt{g+1}$. At $g=8$ and $r=3$, the proof turns
-on the equality case of their section estimate $d+s\ge g$. Here $d$ is the
-rank of a parabolic bundle of parabolic degree zero and $s$ is the rank on
-global sections of contraction by a nonzero bundle-valued logarithmic differential.
-For a parabolically stable bundle of rank $d\ge2$, the inequality is strict.
-In genus eight this rules out an invariant line in the cohomology of a unitary
-local system whose restriction to the fibre is irreducible of rank eight.
-We also describe the semistable bundles and differentials for which equality holds.
+Let $S$ be an orientable surface of genus eight with any number of punctures.
+We prove that a representation $\pi_1(S)\to\GL_3(\C)$ has finite image
+whenever its conjugacy class has finite orbit under the mapping class group.
+This extends the rank bound $r<\sqrt{g+1}$ of Landesman and Litt to equality
+in rank three. We show that equality in their multiplication estimate for a
+nonzero logarithmic differential forces its parabolic coefficient bundle to
+contain a proper subbundle of the same slope, provided the bundle is semistable
+of parabolic degree zero and rank at least two. We also classify the pairs of
+bundles and differentials attaining equality.
 \end{abstract}
 
 Let $\Sigma_{g,n}$ denote the orientable surface of genus $g$ with $n$ punctures.
@@ -50,14 +48,20 @@ For $n\ge0$, every MCG-finite representation
 $\pi_1(\Sigma_{8,n})\to\GL_3(\C)$ has finite image.
 \end{theorem}
 
-Landesman and Litt's theorem covers ranks one and two in genus eight
-\cite[Thm.~1.2.1]{can}. Theorem~\ref{thm:main} therefore gives a lower bound
-of four for both minimum ranks in Litt's Problem~10 \cite{problem}.
-The proof of strictness uses successive kernels of maps to the canonical line.
-Landesman and Litt used a proper subbundle of equal slope to rule out
-equality in genus two \cite[Thm.~4.1]{pw} \cite[P07, pp.~126--127]{err}.
-An earlier manuscript considers the endpoint $r^2=g+1$ in arbitrary rank
-\cite{earlier}.
+Together with the rank-one and rank-two cases of \cite[Thm.~1.2.1]{can},
+Theorem~\ref{thm:main} gives a lower bound of four for each minimum in
+Litt's Problem~10 in genus eight \cite{problem}.
+
+The trace-free adjoint of a rank-three representation has rank eight.
+In genus eight this is the first rank outside the vanishing theorem used
+in the proof of \cite[Thm.~1.2.1]{can}. It remains to exclude a
+monodromy-invariant line in the first cohomology of a rank-eight unitary
+coefficient irreducible on the fibre. By the fixed-part lemma, such a line
+would give a section contradicting Proposition~\ref{prop:strict} (\S2).
+As in Landesman and
+Litt's genus-two argument \cite[Thm.~4.1]{pw} \cite[P07, pp.~126--127]{err},
+stability excludes a proper subbundle of equal slope. An earlier manuscript
+treats the endpoint $r^2=g+1$ in arbitrary rank \cite{earlier}.
 
 \section{The equality case for a prescribed section}
 
@@ -66,7 +70,7 @@ with canonical line bundle $K$ and reduced effective divisor $D$, possibly
 empty. Write $E$ for the vector bundle underlying a parabolic bundle $E_*$
 on $(C,D)$. All parabolic weights lie in $[0,1)$ and are counted with
 multiplicity. A section $v\in H^0(C,E\otimes K(D))$ defines a contraction
-$f_v:F=E^\vee\otimes K\to K^2(D)$. Put $s=\rk H^0(f_v)$.
+$f_v:F=E^\vee\otimes K\to K^2(D)$. Write $s=s(v)=\rk H^0(f_v)$.
 
 \begin{proposition}\label{prop:strict}
 If $E_*$ is parabolically stable of parabolic degree zero and rank
@@ -129,8 +133,9 @@ vanish and $E^\vee$ fits into an exact sequence
  0\longrightarrow\mathcal O_C^{d-1}\longrightarrow E^\vee
    \longrightarrow L\longrightarrow0
 \]
-in which $L\in\operatorname{Pic}^0(C)$ is nontrivial, the $d-1$ extension
-classes in $H^1(L^{-1})$ are linearly independent, and $v$ is induced by
+with $L\in\operatorname{Pic}^0(C)$ nontrivial and the following two
+properties. The coordinates of the extension class
+$e\in H^1(L^{-1})^{d-1}$ are linearly independent, and $v$ is induced by
 a section of $KL^{-1}(D)$ via the dual inclusion $L^{-1}\subset E$.
 \end{proposition}
 \begin{proof}
@@ -149,10 +154,10 @@ sequence by $K^{-1}$ gives the asserted extension. The induced map
 $F/A=KL\to K^2(D)$ gives the section of $KL^{-1}(D)$.
 
 After tensoring the extension by $K$, the boundary
-$\delta:H^0(KL)\to H^1(K)^{d-1}$ pairs a section with each of the
-$d-1$ extension classes by Serre duality. Surjectivity of $\delta$ is
-therefore equivalent to their linear independence. At equality
-$H^1(F)=0$ gives surjectivity. Conversely, if the classes are independent,
+$\delta:H^0(KL)\to H^1(K)^{d-1}$ pairs a section with the coordinates
+of $e$ by Serre duality. Thus $\delta$ is surjective precisely when
+these coordinates are linearly independent. At equality $H^1(F)=0$
+gives surjectivity. Conversely, if the coordinates are independent,
 $\ker\delta$ has dimension $(g-1)-(d-1)=g-d$, since $h^0(KL)=g-1$.
 This kernel is the image of $H^0(F)\to H^0(KL)$. Multiplication by the
 given nonzero section of $KL^{-1}(D)$ is injective on it, so $s=g-d$.
@@ -177,8 +182,8 @@ splitting.
 Consider a punctured versal family $\pi^\circ:\mathcal C^\circ\to M$ with \'etale
 classifying map $c:M\to\mathcal M_{8,n}$ \cite[Notation~1.10.1]{can}.
 Suppose $U$ is a unitary local system on $\mathcal C^\circ$ whose restriction to a
-fibre is irreducible of rank $u$. Write $H=R^1\pi^\circ_*U$ and suppose
-$H$ contains a nonzero irreducible local system $T$. Fix $m\in M$ and denote
+fibre is irreducible of rank $u$. Take a nonzero irreducible subsystem
+$T\subset H:=R^1\pi^\circ_*U$. Fix $m\in M$ and denote
 the compact marked fibre by $(C,D)$, so that $H_m=H^1(C\setminus D,U)$.
 
 We use Lemma~6.1.1 of \cite{can} in its corrected form \cite[P04, item~8, p.~860]{err}.
@@ -198,12 +203,13 @@ The image of the chosen homomorphism may be another copy of $T$ in $H$.
 Write $E$ for the Deligne extension of $U|_{C\setminus D}$ and put $K=\omega_C$.
 The Hodge filtration identifies $F^1H_m$ with $H^0(C,EK(D))$ and $H_m/F^1H_m$
 with $H^1(C,E)$ \cite[Thm.~7.1(a)]{tim} \cite[Thm.~4.1.1, (5.1)]{can}.
-Under Serre duality the period map at this $v$ is
+Evaluating the period differential at $v$ gives a map $T_mM\to H^1(C,E)$.
+By Serre duality and \cite[Thm.~5.1.6, (5.4)]{can}, its transpose is
 \[
  H^0(C,E^\vee K)\xrightarrow{\ \eta\mapsto\langle v,\eta\rangle\ }
  H^0(C,K^2(D))\xrightarrow{\ c_m^*\ }T_m^*M .
 \]
-by \cite[Thm.~5.1.6, (5.4)]{can}. The first arrow is $H^0(f_v)$.
+The first arrow is $H^0(f_v)$.
 Since $c$ is \'etale at $m$, the second arrow is an isomorphism.
 Thus $s(v)=\rk\overline\nabla_m(v)$, even when $v$ has nonzero residue at a mark.
 The irreducibility of $U|_{C\setminus D}$ makes $E_*$ stable of parabolic
@@ -239,7 +245,7 @@ The last possibility, $(8,1)$, would give the line just excluded.
 \section{Finite image}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-First suppose $\rho$ is unitary and irreducible. Its projectivization
+\emph{Unitary representations.} Suppose first that $\rho$ is irreducible and unitary. Its projectivization
 extends over the punctured universal family after finite \'etale base
 change \cite[Lemmas~2.2.2--2.2.3]{can}. Let $A$ be its trace-free adjoint,
 of rank eight. By Schur's lemma $H^0(C\setminus D,A)=0$.
@@ -265,9 +271,10 @@ then gives integrality of $\rho$ after extension of the number field
 \cite[proof of Lem.~8.3.4]{can}.
 
 As in \cite[Prop.~8.4.1]{can}, take a complex total-space lift with
-finite determinant on a pointed dominant \'etale base change. Its restriction
-to the fibre is irreducible. The vanishing of $H^1$ for its trace-free
-adjoint persists under automorphisms of $\C$. For every
+finite determinant on a pointed dominant \'etale base change. On this chart
+the fibre restriction is still irreducible. Schur's lemma, Lemma~\ref{lem:artin}
+and Leray again give $H^1=0$ for the trace-free adjoint. This vanishing
+persists under automorphisms of $\C$. For every
 embedding of the coefficient number field in $\C$, the conjugate lift
 therefore underlies a polarizable complex variation of Hodge structure
 \cite[Lem.~4.3.2]{can}. On an analytically general nearby fibre the
@@ -281,7 +288,7 @@ in its Minkowski embedding, so only finitely many such matrices occur
 lower-rank MCG-finite constituents, which have finite image by
 \cite[Prop.~2.1.1 and Thm.~1.2.1]{can}.
 
-Suppose next that $\rho$ is irreducible. By
+\emph{Deformation to the unitary case.} Suppose $\rho$ is irreducible. By
 \cite[Cor.~2.3.5]{can} and \cite[P04, item~5]{err}, it extends over a pointed
 \'etale chart with finite determinant. Deform the lift with determinant fixed
 to a polarizable complex variation \cite[Thm.~4.3.1]{can}
@@ -310,43 +317,35 @@ By irreducibility the equation vanishes on the whole normalized curve.
 At the intersection with the next curve the restriction is again conjugate
 to $\tau$. Following the chain gives $\rho\simeq\tau$.
 
-Finally, if $\rho$ is reducible, its stabilizer permutes the classes of its
-constituents. Each is MCG-finite of rank at most two and has finite image
-by \cite[Thm.~1.2.1]{can}. The semisimplification thus has finite image.
-Since $3<2\sqrt 8$, Corollary~1.5 of \cite{fss} gives the result.
-For a direct proof, suppose $\rho$ is not semisimple.
-Write $a$ and $b=3-a$ for the ranks of its socle and quotient.
-The socle is characteristic, so both factors are MCG-finite of rank at most
-two \cite[Prop.~2.1.1, \S8.7]{can}. Let $H$ be their joint finite image and
-$K_0$ the kernel of $\Pi\to H$. In a vector-space
-splitting, the off-diagonal block restricts on $K_0$ to an additive
-homomorphism. After complexification it gives an $H$-equivariant map
-\[
- H_1(K_0,\C)\longrightarrow \operatorname{Hom}(\C^b,\C^a),
- \qquad ab=2 .
-\]
-Suppose the map is nonzero on an $H$-isotypic component. Pass to the
-pointed finite-index subgroup fixing the conjugacy class of $\rho$ and
-acting trivially on $H$. As in \cite[proof of Lem.~8.6.1]{can}, its
-intertwiners preserve the socle and hence the kernel on this component.
-Dualizing the resulting quotient gives
-a nonzero invariant subspace of the dual isotypic component in
-$H^1(K_0,\C)$ of dimension at most two. Its $H$-type has dimension
-$d'\le2$. Theorem~7.2.1 of \cite{can}, in the cohomological form
-and with the stabilizer of \cite[P04, p.~865]{err}, bounds its dimension
-below by $16-2d'\ge12$, a contradiction. Thus $\rho$ is trivial on
-$K_0$ and factors through $H$.
+\filbreak
+\emph{Reducible representations.} Each constituent of a reducible $\rho$
+has rank at most two. Its class has finite orbit because the stabilizer
+of $\rho$ permutes the constituent classes. Thus $\rho^{\mathrm{ss}}$
+has finite image by \cite[Thm.~1.2.1]{can}.
+Since $3<2\sqrt 8$, Corollary~1.5 of \cite{fss} applies.
+
+The dimension count behind this last step is short. For nonsemisimple
+$\rho$, the socle and quotient have ranks $a,b$ with $a+b=3$ and $ab=2$.
+Both are MCG-finite and have joint finite image $H$
+\cite[Prop.~2.1.1, \S8.7]{can}. On $K_0=\ker(\Pi\to H)$ the off-diagonal
+block induces an $H$-map $H_1(K_0,\C)\to\operatorname{Hom}(\C^b,\C^a)$.
+On each isotypic component its kernel is preserved by the pointed
+finite-index stabilizer fixing $H$ pointwise, since the intertwiners
+preserve the socle \cite[proof of Lem.~8.6.1]{can}. A nonzero image would
+therefore give, by duality, an invariant subspace of $H^1(K_0,\C)$ of
+dimension at most two in the isotypic component for an irreducible
+$H$-representation of dimension $d'\le2$.
+Theorem~7.2.1 of \cite{can} bounds the dimension of such a subspace below
+by $16-2d'\ge12$ \cite[P04, p.~865]{err}. Hence $\rho$ factors through $H$.
 \end{proof}
 
 \paragraph{Lean formalization.}
 The \href{https://github.com/Robby955/rank-three-mcg-finiteness/blob/9c15b2dd20a86c8b6282b33449d3ffd146f8dd97/lean/normalizer-core/Normalizer/SquareEndpointStableSection.lean}{Lean proof}
-of Proposition~\ref{prop:strict} assumes global generation of the canonical
-line bundle and Serre duality for vector bundles. It also shows that equality
-in the semistable case gives a proper subbundle of the same parabolic slope.
-The formalization of Theorem~\ref{thm:main} is incomplete. In particular,
-the comparison of Betti and de Rham cohomology, the period map in \S2 and
-the passage to algebraic bundles on the compact fibre \cite[\S12]{gaga}
-remain to be formalized.
+gives the equal-slope subbundle and Proposition~\ref{prop:strict}, assuming
+global generation of the canonical bundle and Serre duality for vector
+bundles. The formalization of Theorem~\ref{thm:main} is incomplete.
+The Betti--de Rham comparison, the period map in \S2 and algebraization on
+the compact fibre \cite[\S12]{gaga} remain to be formalized.
 
 \begin{thebibliography}{10}\small\setlength{\itemsep}{0.10ex}
 \bibitem{can} A.~Landesman and D.~Litt,
