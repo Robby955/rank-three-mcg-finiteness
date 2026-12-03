@@ -27,16 +27,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Landesman and Litt prove finite image for a surface-group representation of rank
-$r<\sqrt{g+1}$ whose conjugacy class has finite mapping class group orbit.
-We examine the first rank-three endpoint, $g=8$. For a stable degree-zero
-parabolic bundle of rank $d\ge2$, we exclude equality in their estimate
-$d+s\ge g$ for a multiplication map of rank $s$. We characterize the
-semistable equality cases by extensions of a nontrivial degree-zero line
-bundle by a trivial bundle. At genus eight, the strict inequality
-excludes an invariant line in the cohomology of an irreducible rank-eight
-unitary coefficient. We give the resulting argument for arbitrary punctures,
-including the nonsemisimple case.
+A rank-three complex representation of the fundamental group of a genus-eight
+surface with any number of punctures has finite image if its conjugacy class
+has finite mapping class group orbit. Landesman and Litt proved this for
+representations of rank $r<\sqrt{g+1}$. At $g=8$ and $r=3$, the proof turns
+on the equality case of their section estimate $d+s\ge g$. Here $d$ is the
+rank of a parabolic bundle of parabolic degree zero and $s$ is the rank on
+global sections of contraction by a nonzero bundle-valued logarithmic differential.
+For a parabolically stable bundle of rank $d\ge2$, the inequality is strict.
+In genus eight this rules out an invariant line in the cohomology of a unitary
+local system whose restriction to the fibre is irreducible of rank eight.
+We also describe the semistable bundles and differentials for which equality holds.
 \end{abstract}
 
 Let $\Sigma_{g,n}$ denote the orientable surface of genus $g$ with $n$ punctures.
@@ -49,74 +50,71 @@ For $n\ge0$, every MCG-finite representation
 $\pi_1(\Sigma_{8,n})\to\GL_3(\C)$ has finite image.
 \end{theorem}
 
-Theorem~\ref{thm:main}, together with \cite[Thm.~1.2.1]{can} in ranks one
-and two, gives a lower bound of four in genus eight for both minima in
-Litt's Problem~10 \cite{problem}. The equality argument has a direct
-predecessor in the genus-two proof of Landesman and Litt
-\cite[Thm.~4.1]{pw}, especially its corrected final paragraph
-\cite[P07, pp.~126--127]{err}. For a prescribed section we take successive
-kernels of maps to the canonical line. An earlier manuscript considers the
-general square endpoint \cite{earlier}.
+Landesman and Litt's theorem covers ranks one and two in genus eight
+\cite[Thm.~1.2.1]{can}. Theorem~\ref{thm:main} therefore gives a lower bound
+of four for both minimum ranks in Litt's Problem~10 \cite{problem}.
+The proof of strictness uses successive kernels of maps to the canonical line.
+Landesman and Litt used a proper subbundle of equal slope to rule out
+equality in genus two \cite[Thm.~4.1]{pw} \cite[P07, pp.~126--127]{err}.
+An earlier manuscript considers the endpoint $r^2=g+1$ in arbitrary rank
+\cite{earlier}.
 
 \section{The equality case for a prescribed section}
 
-Let $C$ be a smooth projective connected complex curve of genus $g\ge2$.
-Write $K=\omega_C$. Let $D$ be a reduced effective divisor, possibly empty.
-Use the normalized parabolic weights in $[0,1)$, with multiplicities.
-For a parabolic bundle $E_*$ write $E$ for its underlying ordinary bundle.
-Evaluation against $v\in H^0(C,E\otimes K(D))$ gives a sheaf map
-$f_v:F=E^\vee\otimes K\to K^2(D)$. Write $s=\rk H^0(f_v)$.
+Fix a smooth projective connected complex curve $C$ of genus $g\ge2$
+with canonical line bundle $K$ and reduced effective divisor $D$, possibly
+empty. Write $E$ for the vector bundle underlying a parabolic bundle $E_*$
+on $(C,D)$. All parabolic weights lie in $[0,1)$ and are counted with
+multiplicity. A section $v\in H^0(C,E\otimes K(D))$ defines a contraction
+$f_v:F=E^\vee\otimes K\to K^2(D)$. Put $s=\rk H^0(f_v)$.
 
 \begin{proposition}\label{prop:strict}
 If $E_*$ is parabolically stable of parabolic degree zero and rank
 $d\ge2$, then $d+s\ge g+1$ for every nonzero $v$.
 \end{proposition}
 \begin{proof}
-We first allow $E_*$ to be semistable. For every vector bundle quotient
-$F\twoheadrightarrow Q$ of rank $m>0$, twisted duality gives a subbundle
-$Q^\vee\otimes K\subseteq E$. Its induced parabolic weights are nonnegative.
-Semistability and $\operatorname{pardeg} E_*=0$ therefore give
+Suppose first that $E_*$ is semistable. A vector bundle quotient
+$F\twoheadrightarrow Q$ of rank $m>0$ gives a subbundle
+$Q^\vee\otimes K\subseteq E$. Its parabolic degree is at most zero by
+semistability of $E_*$, and its induced weights are nonnegative. Hence
 \[
   \deg(Q^\vee\otimes K)\le 0,\qquad \deg Q\ge (2g-2)m.
 \]
-In full rank this follows from $Q=F$ and $\deg E\le0$. In proper
-positive rank the inequality is strict if $E_*$ is stable.
+For $m=d$ this says $\deg E\le0$. For $0<m<d$ stability makes the
+inequalities strict.
 
-Let $A$ be the saturation in $F$ of the image of the global sections
-of $\ker f_v$. The image of $f_v$ is torsion-free of rank one, so its
-kernel is saturated. Hence $A\subseteq\ker f_v$, with the same global
-sections. Put $c=d-\rk A$. Then $c\ge1$ and $h^0(F)-h^0(A)=s$.
+The sections in $H^0(\ker f_v)$ generate a subsheaf of $F$ with
+saturation $A$. Since $\operatorname{im} f_v$ is torsion-free of rank
+one, $\ker f_v$ is saturated. Thus $A\subseteq\ker f_v$ and
+$H^0(A)=H^0(\ker f_v)$. In particular $c=d-\rk A\ge1$ and
+$h^0(F)-h^0(A)=s$.
 
-Starting with $M=A$, whenever $H^1(M)\ne0$, Serre duality supplies a
-nonzero map $M\to K$. Its image $L\subseteq K$ is a line bundle since
-$C$ is smooth. Replace $M$ by the kernel. Each step lowers the rank by
-one and has locally free quotient. After finitely many steps we obtain a
-subbundle $N\subseteq A$ with $H^1(N)=0$. The quotient $B=A/N$ has a
-filtration of length $\rk B$ whose factors are line subsheaves of $K$.
-In particular $h^0(B)\le g\rk B$. If equality holds, every factor has
-$g$ sections. Such a subsheaf contains all the global sections of $K$,
-which generate $K$ at every point. Indeed, $h^0(\mathcal O_C(x))=1$
-since a nonconstant function with at most one simple pole would give a
-degree-one map to $\mathbb P^1$. Riemann--Roch gives $h^0(K(-x))=g-1$.
-Thus every factor at equality is $K$ and $\deg B=(2g-2)\rk B$.
-We use here the curve duality and Riemann--Roch formulas in \cite{stacks}.
+Start with $M=A$. If $H^1(M)\ne0$, Serre duality gives a nonzero map
+$M\to K$ \cite{stacks}. Its image is a line subsheaf of $K$, so replacing
+$M$ by its kernel lowers the rank by one. Iteration gives a subbundle
+$N\subseteq A$ with $H^1(N)=0$. The quotient $B=A/N$ is filtered by
+$\rk B$ line subsheaves of $K$. Hence $h^0(B)\le g\rk B$, with equality
+only if each factor has $g$ sections. For each $x\in C$ one has
+$h^0(\mathcal O_C(x))=1$ since $C$ has no degree-one map to $\mathbb P^1$.
+Riemann--Roch gives $h^0(K(-x))=g-1$. Thus $K$ is globally generated,
+so a line subsheaf with $g$ sections equals $K$,
+and at equality $\deg B=(2g-2)\rk B$.
 
-Set $Q=F/N$ and $m=\rk Q$. Since $F/A$ and $A/N$ are locally free,
-so is $Q$. The vanishing of $H^1(N)$ preserves the section deficit, and
-$\rk B=m-c$. Riemann--Roch and the quotient bound give
+Set $Q=F/N$ and $m=\rk Q$. Both $B$ and $F/A$ are locally free, so $Q$
+is a vector bundle. Since $H^1(N)=0$, we have $h^0(Q)-h^0(B)=s$.
+Now $\rk B=m-c$. Riemann--Roch and the degree bound for $Q$ give
 \begin{equation}\label{eq:count}
   (g-1)m\le h^0(Q)=s+h^0(B)\le s+g(m-c).
 \end{equation}
-It follows that $gc\le m+s\le d+s$. This recovers $d+s\ge g$
-\cite[Prop.~5.2.3]{can}. At equality $c=1$ and $m=d$, so $N=0$.
-Both ends of \eqref{eq:count} now equal $(g-1)d$. Hence
-$h^0(A)=g(d-1)$, $\deg A=(2g-2)(d-1)$ and, by Riemann--Roch
-and the quotient bound again, $\deg F=(2g-2)d$.
-It follows that $\deg E=0$. Its parabolic weights sum to zero with
-positive multiplicities, so they all vanish. The quotient $F/A$ has
-rank one and degree $2g-2$. Thus $(F/A)^\vee\otimes K\subset E$ is
-a line subbundle of degree zero. Its induced parabolic slope equals that of
-$E_*$. Since $d\ge2$, it is proper and contradicts stability.
+Consequently $g\le gc\le m+s\le d+s$, as in \cite[Prop.~5.2.3]{can}.
+Suppose $d+s=g$. Then $c=1$, $m=d$ and $N=0$. Equality in
+\eqref{eq:count} gives $h^0(A)=g(d-1)$ and $h^0(F)=(g-1)d$. It follows
+that $\deg A=(2g-2)(d-1)$, while Riemann--Roch and the quotient bound
+give $\deg F=(2g-2)d$. Thus $\deg E=0$. Since $\operatorname{pardeg}E_*=0$,
+all its weights vanish. The line bundle $F/A$ has degree $2g-2$, so
+$(F/A)^\vee\otimes K$ is a degree-zero line subbundle of $E$. It has the
+same parabolic slope as $E_*$ and is proper because $d\ge2$. This
+contradicts stability.
 \end{proof}
 
 The rank hypothesis is sharp. For a nontrivial $E\in\operatorname{Pic}^0(C)$
@@ -124,89 +122,95 @@ and $D=0$, Riemann--Roch gives $h^0(EK)=h^0(E^{-1}K)=g-1$.
 Multiplication by any nonzero section of $EK$ is injective, so $d+s=g$.
 
 \begin{proposition}\label{prop:classification}
-Suppose $E_*$ is parabolically semistable of parabolic degree zero,
-$d\ge2$, and $v\ne0$. Then $d+s=g$ if and only if all parabolic weights
-vanish and there is an exact sequence
+Suppose $E_*$ is parabolically semistable of parabolic degree zero and rank
+$d\ge2$. For $v\ne0$, equality $d+s=g$ holds if and only if all weights
+vanish and $E^\vee$ fits into an exact sequence
 \[
  0\longrightarrow\mathcal O_C^{d-1}\longrightarrow E^\vee
    \longrightarrow L\longrightarrow0
 \]
-with $L\in\operatorname{Pic}^0(C)$ nontrivial, whose $d-1$ extension
-classes in $H^1(L^{-1})$ are linearly independent, such that $v$ comes
-from a section of $KL^{-1}(D)$ via the dual inclusion $L^{-1}\subset E$.
+in which $L\in\operatorname{Pic}^0(C)$ is nontrivial, the $d-1$ extension
+classes in $H^1(L^{-1})$ are linearly independent, and $v$ is induced by
+a section of $KL^{-1}(D)$ via the dual inclusion $L^{-1}\subset E$.
 \end{proposition}
 \begin{proof}
-Assume equality. The semistable calculation above gives zero weights,
-$h^0(F)=d(g-1)$ and $h^0(A)=g(d-1)$, so Riemann--Roch gives
-$h^1(F)=0$ and $h^1(A)=d-1$. Both $A$ and $\ker f_v$ are saturated of
-corank one in $F$, so their inclusion is equality. Since $F$ is now
-ordinarily semistable and $\mu(A)=\mu(F)$, $A$ is semistable.
-The degree-zero semistable bundle $P=A^\vee\otimes K$ has
-$h^0(P)=d-1=\rk P$ by Serre duality. At each $x\in C$, semistability
-gives $H^0(P(-x))=0$. Evaluation thus identifies $H^0(P)$ with the fibre $P|_x$
-at every point, proving $A\simeq K^{\oplus(d-1)}$.
-Write $F/A=KL$ with $\deg L=0$. The dual inclusion $L^{-1}\subset E$
-and $h^0(E)=h^1(F)=0$ give $L\ne\mathcal O_C$.
-Untwisting by $K$ yields the displayed extension, and $f_v$ factors
-through $KL$ by a section of $KL^{-1}(D)$.
+Assume $d+s=g$. The calculation in Proposition~\ref{prop:strict} gives
+zero weights, $h^0(F)=d(g-1)$ and $h^0(A)=g(d-1)$. Riemann--Roch gives
+$h^1(F)=0$ and $h^1(A)=d-1$. The inclusion $A\subseteq\ker f_v$ is an
+equality since both are saturated of corank one in $F$. The bundle $F$
+is semistable, and $\mu(A)=\mu(F)$ implies that $A$ is semistable as well.
+By Serre duality $P=A^\vee\otimes K$ has $h^0(P)=d-1=\rk P$.
+For every $x\in C$ the bundle $P(-x)$ is semistable of slope $-1$,
+so $H^0(P(-x))=0$. Evaluation $H^0(P)\to P|_x$ is therefore an
+isomorphism at every $x$. Hence $P$ is trivial and $A\simeq K^{\oplus(d-1)}$.
+Write $F/A=KL$ with $\deg L=0$. From $L^{-1}\subset E$ and
+$h^0(E)=h^1(F)=0$ we see that $L$ is nontrivial. Tensoring the quotient
+sequence by $K^{-1}$ gives the asserted extension. The induced map
+$F/A=KL\to K^2(D)$ gives the section of $KL^{-1}(D)$.
 
-For this extension, the boundary
-$\delta:H^0(KL)\to H^1(K)^{d-1}$ pairs a section with the
-$d-1$ extension classes by Serre duality. At equality $H^1(F)=0$
-makes $\delta$ surjective, proving independence. Conversely,
-independence makes $\delta$ surjective; the image of $H^0(F)\to H^0(KL)$
-is $\ker\delta$. Since $h^0(KL)=g-1$ and multiplication by the
-nonzero section of $KL^{-1}(D)$ is injective, $s=g-d$.
+After tensoring the extension by $K$, the boundary
+$\delta:H^0(KL)\to H^1(K)^{d-1}$ pairs a section with each of the
+$d-1$ extension classes by Serre duality. Surjectivity of $\delta$ is
+therefore equivalent to their linear independence. At equality
+$H^1(F)=0$ gives surjectivity. Conversely, if the classes are independent,
+$\ker\delta$ has dimension $(g-1)-(d-1)=g-d$, since $h^0(KL)=g-1$.
+This kernel is the image of $H^0(F)\to H^0(KL)$. Multiplication by the
+given nonzero section of $KL^{-1}(D)$ is injective on it, so $s=g-d$.
 \end{proof}
 
-These extensions exist in every rank $2\le d\le g$, already for $D=0$:
-both $h^1(L^{-1})$ and $h^0(KL^{-1})$ equal $g-1$. Their duals are
-semistable as extensions of degree-zero semistable bundles. In particular
-$s=0$ occurs in rank $g$. The same linear independence condition on the
-extension classes appears in the definition of positive-degree BGN
-extensions \cite[Def.~5.1]{coherent}.
-In every equality case $A\subset F$ cannot
-split, since $h^1(A)=d-1>0=h^1(F)$. If $E_*$ is polystable, zero
-weights make $F$ ordinarily polystable. The projection to $F/A$ is
-nonzero on a stable summand of the same slope, hence restricts to an
-isomorphism by the quotient criterion for stability
-\cite[Lem.~2.4.5]{geom}. This would split the projection. Thus
-Proposition~\ref{prop:strict} also holds for polystable bundles.
+These extensions occur for $D=0$ in every rank $2\le d\le g$, since
+$h^1(L^{-1})=h^0(KL^{-1})=g-1$. Their duals are semistable as extensions
+of degree-zero semistable bundles. In particular $s=0$ occurs for $d=g$.
+Positive-degree BGN extensions also require linear independence of the
+extension classes \cite[Def.~5.1]{coherent}.
+
+Proposition~\ref{prop:strict} holds for polystable bundles as well. At
+equality $A$ cannot be a direct summand of $F$ since $h^1(A)=d-1>0=h^1(F)$.
+But if $E_*$ were polystable, its weights would vanish at equality and
+$F$ would be polystable. The map $F\to F/A$ would then be nonzero on
+some stable summand of the same slope. As $F/A$ is a line bundle, the
+restriction would be an isomorphism \cite[Lem.~2.4.5]{geom}, giving a
+splitting.
 
 \section{The rank-eight coefficient}
 
-Let $\pi^\circ:\mathcal C^\circ\to M$ be a punctured versal family of genus eight,
-with \'etale classifying map $c:M\to\mathcal M_{8,n}$ \cite[Notation~1.10.1]{can}.
-Let $U$ be unitary on $\mathcal C^\circ$, irreducible of rank $u$ on the fibre,
-and let $T\subset R^1\pi^\circ_*U$ be a nonzero irreducible local system.
-Fix $m\in M$, write $(C,D)$ for its compact marked fibre, and put
-$H_m=H^1(C\setminus D,U)$. In the corrected proof of \cite[Lem.~6.1.1]{can},
-fixed-part evaluation $\iota$ is followed by projection $p$ to $R^1\pi^\circ_*U$.
-The composite is nonzero because the given inclusion of $T$ occurs in the evaluation.
-After simultaneous conjugation if necessary, take $q$ of the required Hodge type
-in the constant mixed Hodge structure $Q$ and $\ell\in T_m$ so that
-$0\ne v=(p\circ\iota_{\C})_m(q\otimes\ell)\in F^1H_m$
-with $\rk\overline\nabla_m(v)\le\rk T/2$, where $\overline\nabla$ is the
-Gauss--Manin connection modulo $F^1$ \cite[P04, item~8, p.~860]{err}.
-The evaluation may select another copy of $T$ in its isotypic component.
-We retain $U,T$ for the systems after any conjugation.
+Consider a punctured versal family $\pi^\circ:\mathcal C^\circ\to M$ with \'etale
+classifying map $c:M\to\mathcal M_{8,n}$ \cite[Notation~1.10.1]{can}.
+Suppose $U$ is a unitary local system on $\mathcal C^\circ$ whose restriction to a
+fibre is irreducible of rank $u$. Write $H=R^1\pi^\circ_*U$ and suppose
+$H$ contains a nonzero irreducible local system $T$. Fix $m\in M$ and denote
+the compact marked fibre by $(C,D)$, so that $H_m=H^1(C\setminus D,U)$.
 
-Let $E$ be the Deligne extension of the selected coefficient on $C$, and $K=\omega_C$.
-By \cite[(5.1)]{can}, $F^1H_m=H^0(C,EK(D))$ and $H_m/F^1H_m=H^1(C,E)$.
-Serre duality and \cite[Thm.~5.1.6, (5.4)]{can} identify $\overline\nabla_m(v)$
-with the map
+We use Lemma~6.1.1 of \cite{can} in its corrected form \cite[P04, item~8, p.~860]{err}.
+In the real variation used there, let $Q$ be the complexified mixed Hodge structure
+of fixed homomorphisms, $\iota_{\C}$ their evaluation map and $p$ the projection
+from the complexified variation onto $H$. The inclusion $T\hookrightarrow H$
+is one of these homomorphisms, so $p\circ\iota_{\C}$ is nonzero. Replacing
+$U$ and $T$ by their complex conjugates if necessary, the lemma gives a Hodge
+component of $Q$, an element $q$ of that component and $\ell\in T_m$ such that
+\[
+  0\ne v=(p\circ\iota_{\C})_m(q\otimes\ell)\in F^1H_m,
+  \qquad \rk\overline\nabla_m(v)\le\tfrac12\rk T .
+\]
+Here $\overline\nabla$ is the Gauss--Manin connection modulo $F^1$.
+The image of the chosen homomorphism may be another copy of $T$ in $H$.
+
+Write $E$ for the Deligne extension of $U|_{C\setminus D}$ and put $K=\omega_C$.
+The Hodge filtration identifies $F^1H_m$ with $H^0(C,EK(D))$ and $H_m/F^1H_m$
+with $H^1(C,E)$ \cite[Thm.~7.1(a)]{tim} \cite[Thm.~4.1.1, (5.1)]{can}.
+Under Serre duality the period map at this $v$ is
 \[
  H^0(C,E^\vee K)\xrightarrow{\ \eta\mapsto\langle v,\eta\rangle\ }
  H^0(C,K^2(D))\xrightarrow{\ c_m^*\ }T_m^*M .
 \]
-The first arrow is $H^0(f_v)$ and the second is an isomorphism by \'etaleness.
-Hence $\rk\overline\nabla_m(v)=s(v)$ for this section on $C$, including
-when $v$ has nonzero residue at a mark.
-Fibral irreducibility makes $E_*$ stable of parabolic degree zero
-\cite{ms} \cite[\S5.2.1, Rem.~5.2.2]{can}. Proposition~\ref{prop:strict}
-applies to every nonzero section of $EK(D)$, so $9-u\le s(v)\le\rk T/2$
-for $u\ge2$. In particular $u=8$ and $\rk T=1$ would give
-$1\le s(v)\le\tfrac12$. For $u=1$, \cite[Thm.~1.7.1]{can} gives $\rk T\ge14$.
+by \cite[Thm.~5.1.6, (5.4)]{can}. The first arrow is $H^0(f_v)$.
+Since $c$ is \'etale at $m$, the second arrow is an isomorphism.
+Thus $s(v)=\rk\overline\nabla_m(v)$, even when $v$ has nonzero residue at a mark.
+The irreducibility of $U|_{C\setminus D}$ makes $E_*$ stable of parabolic
+degree zero \cite{ms} \cite[\S5.2.1, Rem.~5.2.2]{can}.
+For $u\ge2$, Proposition~\ref{prop:strict} now gives
+$9-u\le s(v)\le\rk T/2$. If $u=8$, a line $T$ would give
+$1\le s(v)\le\tfrac12$. When $u=1$, Theorem~1.7.1 of \cite{can} gives $\rk T\ge14$.
 
 \begin{lemma}\label{lem:artin}
 Let $R$ be a local Artin $\C$-algebra with residue field $\C$.
@@ -216,20 +220,20 @@ deformation $V_0\otimes_{\C}R$ of a unitary local system.
 Then $H^0(M,R^1\pi^\circ_* V)=0$.
 \end{lemma}
 \begin{proof}
-Use the pointed dominant \'etale base change and the decomposition from
-\cite[Lem.~2.4.2, proof of Thm.~6.2.1]{can} and \cite[P04, pp.~844--845]{err}.
-Pullback on global invariants is injective. Each summand is
+After the pointed dominant \'etale base change of
+\cite[Lem.~2.4.2, proof of Thm.~6.2.1]{can} \cite[P04, pp.~844--845]{err},
+$V$ splits as a sum of local systems of the form
 $U\otimes(\pi^\circ)^*W$ with $U$ unitary on the total space,
 irreducible on the fibre, and $W$ free of rank $w$ over $R$ on $M$.
+Pullback along the base change is injective on global invariants.
 Write $W_0=W\otimes_R\C$. The maximal-ideal filtration of $W$ has
 graded pieces that are direct sums of $W_0$. By the projection formula
 and left exactness of invariants it suffices to rule out a nonzero map
 $W_0^\vee\to R^1\pi^\circ_*U$. Its image would contain an irreducible
-sub-local system of rank at most $w$. If $uw<8$, the published vanishing
-already applies to this summand. When $uw=8$, the pairs $(u,w)=(1,8)$,
-$(2,4)$ and $(4,2)$ are excluded by the published bound
-$\rk T\ge16-2u$. The remaining pair is $(8,1)$. Here the improved bound
-gives $\rk T\ge2$, excluding the line.
+sub-local system $T$ of rank at most $w$. For $uw<8$, the vanishing follows
+from \cite[Thm.~6.2.1]{can}. For $uw=8$, the bound $\rk T\ge16-2u$
+of \cite[Thm.~1.7.1]{can} rules out $(u,w)=(1,8),(2,4),(4,2)$.
+The last possibility, $(8,1)$, would give the line just excluded.
 \end{proof}
 
 \section{Finite image}
@@ -237,53 +241,54 @@ gives $\rk T\ge2$, excluding the line.
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 First suppose $\rho$ is unitary and irreducible. Its projectivization
 extends over the punctured universal family after finite \'etale base
-change \cite[Lemmas~2.2.2--2.2.3]{can}. For the trace-free adjoint,
-Schur's lemma kills the fibral invariants. The low-degree Leray sequence
-and Lemma~\ref{lem:artin} with $R=\C$ kill $H^1$ on the total space,
-as in \cite[Prop.~8.2.1]{can}. Here the adjoint rank is exactly eight.
+change \cite[Lemmas~2.2.2--2.2.3]{can}. Let $A$ be its trace-free adjoint,
+of rank eight. By Schur's lemma $H^0(C\setminus D,A)=0$.
+Lemma~\ref{lem:artin} with $R=\C$ gives $H^0(M,R^1\pi^\circ_*A)=0$.
+The low-degree Leray sequence then gives $H^1(\mathcal C^\circ,A)=0$
+as in \cite[Prop.~8.2.1]{can}.
 
-To apply integrality one must also check local monodromy at infinity.
 On a log resolution of the normalized moduli compactification, a power of
 each boundary meridian projects to a product of commuting powers of Dehn
 twists. In the faithful adjoint representation these powers are
 quasi-unipotent, by \cite[Prop.~8.3.2 and proof of Lem.~8.3.3]{can}.
-Their product is quasi-unipotent as well. This includes exceptional
-divisors \cite[P04, corrections to Prop.~8.2.1 and Lem.~8.3.3]{err}.
-Now \cite[Lem.~8.1.3]{can} gives cohomological rigidity.
-The projective total-space representation is $\PGL_3$-irreducible, since
-an invariant proper flag would restrict to one on the irreducible fibre.
+Their product is therefore quasi-unipotent, also along exceptional divisors
+\cite[P04, corrections to Prop.~8.2.1 and Lem.~8.3.3]{err}.
+Together with the vanishing of $H^1$, this gives cohomological rigidity
+\cite[Lem.~8.1.3]{can}. The projective representation of the total-space
+group is $\PGL_3$-irreducible, since a proper invariant flag would restrict to
+one on the fibre.
 As $\PGL_3$ has trivial abelianization, the integrality theorem of
 Klevdal and Patrikis applies \cite[Thm.~1.2]{kp}.
-The determinant of the original representation is finite
-\cite[Prop.~2.3.1]{can}; the finite map
-$\det^{-1}(\mu_t)\to\PGL_3$ for a suitable $t$ gives integrality
-of $\rho$ itself after extension of the number field
+Choose $t$ such that $\det\rho$ takes values in $\mu_t$
+\cite[Lem.~2.3.2]{can}. The finite map $\det^{-1}(\mu_t)\to\PGL_3$
+then gives integrality of $\rho$ after extension of the number field
 \cite[proof of Lem.~8.3.4]{can}.
 
 As in \cite[Prop.~8.4.1]{can}, take a complex total-space lift with
-finite determinant on a pointed dominant \'etale base change. This lift
-is irreducible on the fibre. Its adjoint again has vanishing $H^1$, and
-this vanishing is preserved under automorphisms of $\C$. For every
+finite determinant on a pointed dominant \'etale base change. Its restriction
+to the fibre is irreducible. The vanishing of $H^1$ for its trace-free
+adjoint persists under automorphisms of $\C$. For every
 embedding of the coefficient number field in $\C$, the conjugate lift
 therefore underlies a polarizable complex variation of Hodge structure
 \cite[Lem.~4.3.2]{can}. On an analytically general nearby fibre the
-variation is isomonodromic, and $3<2\sqrt{8+1}=6$.
-Theorem~1.2.13 of \cite{geom} gives unitary fibral monodromy. The
-integral matrices have bounded entries under all embeddings, after
-allowing a fixed change of basis for each embedding. Bounded subsets
-of the Minkowski lattice of integers are finite, so the image is finite
+variation is isomonodromic. Since $3<2\sqrt{8+1}$, Theorem~1.2.13 of
+\cite{geom} makes its monodromy unitary there, hence also on the original
+fibre by parallel transport. For each embedding, a single change of basis
+conjugates the fibre image into the unitary group. Its matrix entries are
+therefore bounded under every embedding. The ring of integers is a lattice
+in its Minkowski embedding, so only finitely many such matrices occur
 \cite[Lem.~7.2.1]{geom}. A reducible unitary representation is a sum of
 lower-rank MCG-finite constituents, which have finite image by
 \cite[Prop.~2.1.1 and Thm.~1.2.1]{can}.
 
-Now let $\rho$ be irreducible with arbitrary complex monodromy. By
+Suppose next that $\rho$ is irreducible. By
 \cite[Cor.~2.3.5]{can} and \cite[P04, item~5]{err}, it extends over a pointed
 \'etale chart with finite determinant. Deform the lift with determinant fixed
 to a polarizable complex variation \cite[Thm.~4.3.1]{can}
-\cite[\S2.8, p.~24, and Thm.~10.5]{mo}. Its fibral representation $\tau$ is unitary
-by \cite[Thm.~1.2.13]{geom} and MCG-finite by \cite[Prop.~2.1.3]{can}, hence
-has finite image by the unitary case. The deformation is a continuous path
-of representations. Its endpoints lie in one connected component $X$ of the
+\cite[\S2.8, p.~24, and Thm.~10.5]{mo}. Its restriction $\tau$ to the fibre
+is unitary by \cite[Thm.~1.2.13]{geom} and MCG-finite by \cite[Prop.~2.1.3]{can}.
+The unitary case gives finite image for $\tau$. The deformation joins
+the two lifts by a continuous path, so they lie in one connected component $X$ of the
 affine fixed-determinant representation scheme of the total-space group.
 Restriction of the tautological representation gives
 $r:X\to\operatorname{Hom}(\Pi,\GL_3)$. The conjugacy orbit $O$ of $\tau$
@@ -291,23 +296,26 @@ is closed because $\tau$ is semisimple \cite[Thm.~30]{sik}.
 
 Let $x_0\in X$ be the endpoint with fibre $\tau$. Join $x_0$ to any closed point
 of $X_{\mathrm{red}}$ by a chain of irreducible algebraic curves, as in
-\cite[proof of Lem.~8.5.2]{can}. Choose $y$ above $x_0$ on the normalization of the first curve. Its
-completed local ring is $\C[[t]]$. For each $B=\C[t]/(t^{k+1})$, a deformation
-whose fibral restriction is constant has fibral adjoint $\ad^0(\tau)\otimes_\C B$.
-This is a constant deformation of a rank-eight unitary coefficient. Lemma~\ref{lem:artin}
-therefore supplies the vanishing in \cite[Prop.~3.2.1, proof of Lem.~8.5.1]{can}.
-Thus $r$ on the formal disc is conjugate over $\C[[t]]$ to $\tau$.
-Every equation of $O$ pulls back to zero in $\C[[t]]$, hence in the local
-ring at $y$ by injectivity into its completion. It vanishes on the whole
-normalized curve by irreducibility. The curve therefore maps into $O$.
-At each intersection the fibral representation is again conjugate to $\tau$,
-so the argument continues along the chain. In particular $\rho\simeq\tau$.
+\cite[proof of Lem.~8.5.2]{can}. At a point $y$ above $x_0$ on the
+normalization of the first curve, the completed local ring is $\C[[t]]$.
+The restriction to the fibre is $\tau$ modulo $t$. If it is conjugate
+to $\tau$ over $B=\C[t]/(t^{k+1})$, its trace-free adjoint on the fibre
+is isomorphic to $\ad^0(\tau)\otimes_{\C}B$. This is a constant deformation
+of a rank-eight unitary local system. Lemma~\ref{lem:artin} gives the
+vanishing required to lift the conjugacy to the next order
+\cite[Prop.~3.2.1, proof of Lem.~8.5.1]{can}. Induction gives a conjugacy
+over $\C[[t]]$. Thus every equation of $O$ pulls back to zero in the
+completion, hence also in the local ring at $y$, which injects into it.
+By irreducibility the equation vanishes on the whole normalized curve.
+At the intersection with the next curve the restriction is again conjugate
+to $\tau$. Following the chain gives $\rho\simeq\tau$.
 
-Finally suppose $\rho$ is reducible. Its stabilizer permutes its constituent
-classes. Each is MCG-finite of rank at most two, so the semisimplification
-has finite image. Since $3<2\sqrt 8$, \cite[Cor.~1.5]{fss} then also gives
-finite image for $\rho$. For a direct proof in the
-nonsemisimple case, take the socle of rank $a$ and quotient of rank $b=3-a$.
+Finally, if $\rho$ is reducible, its stabilizer permutes the classes of its
+constituents. Each is MCG-finite of rank at most two and has finite image
+by \cite[Thm.~1.2.1]{can}. The semisimplification thus has finite image.
+Since $3<2\sqrt 8$, Corollary~1.5 of \cite{fss} gives the result.
+For a direct proof, suppose $\rho$ is not semisimple.
+Write $a$ and $b=3-a$ for the ranks of its socle and quotient.
 The socle is characteristic, so both factors are MCG-finite of rank at most
 two \cite[Prop.~2.1.1, \S8.7]{can}. Let $H$ be their joint finite image and
 $K_0$ the kernel of $\Pi\to H$. In a vector-space
@@ -317,11 +325,11 @@ homomorphism. After complexification it gives an $H$-equivariant map
  H_1(K_0,\C)\longrightarrow \operatorname{Hom}(\C^b,\C^a),
  \qquad ab=2 .
 \]
-If this map is nonzero, take a nonzero isotypic component for $H$.
-The stabilizer construction in \cite[proof of Lem.~8.6.1]{can} preserves
-its kernel: pass to the pointed finite-index subgroup preserving the
-conjugacy class of $\rho$ and the finite quotient pointwise, and use
-intertwiners preserving the socle. Dualizing the resulting quotient gives
+Suppose the map is nonzero on an $H$-isotypic component. Pass to the
+pointed finite-index subgroup fixing the conjugacy class of $\rho$ and
+acting trivially on $H$. As in \cite[proof of Lem.~8.6.1]{can}, its
+intertwiners preserve the socle and hence the kernel on this component.
+Dualizing the resulting quotient gives
 a nonzero invariant subspace of the dual isotypic component in
 $H^1(K_0,\C)$ of dimension at most two. Its $H$-type has dimension
 $d'\le2$. Theorem~7.2.1 of \cite{can}, in the cohomological form
@@ -331,14 +339,14 @@ $K_0$ and factors through $H$.
 \end{proof}
 
 \paragraph{Lean formalization.}
-The formal proof of Proposition~\ref{prop:strict} assumes generation of the
-canonical line and Serre duality for vector bundles. Under the same geometric
-hypotheses, equality in the semistable case gives a proper subbundle of the same
-parabolic slope. Applying the formal estimate to the fixed-part vector on the
-chosen fibre still requires the Betti and period-map comparisons and algebraization
-on the compact fibre
-\cite[\S12]{gaga}. The Hodge comparison used here is \cite[Thm.~7.1(a)]{tim}
-and \cite[Thm.~4.1.1, \S5.1.2]{can}. Theorem~\ref{thm:main} remains a manuscript result.
+The \href{https://github.com/Robby955/rank-three-mcg-finiteness/blob/9c15b2dd20a86c8b6282b33449d3ffd146f8dd97/lean/normalizer-core/Normalizer/SquareEndpointStableSection.lean}{Lean proof}
+of Proposition~\ref{prop:strict} assumes global generation of the canonical
+line bundle and Serre duality for vector bundles. It also shows that equality
+in the semistable case gives a proper subbundle of the same parabolic slope.
+The formalization of Theorem~\ref{thm:main} is incomplete. In particular,
+the comparison of Betti and de Rham cohomology, the period map in \S2 and
+the passage to algebraic bundles on the compact fibre \cite[\S12]{gaga}
+remain to be formalized.
 
 \begin{thebibliography}{10}\small\setlength{\itemsep}{0.10ex}
 \bibitem{can} A.~Landesman and D.~Litt,

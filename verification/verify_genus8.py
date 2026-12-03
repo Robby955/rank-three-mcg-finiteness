@@ -22,7 +22,7 @@ def main(rebuilt: Path) -> None:
         for key, expected in (("Title", title), ("Author", authors), ("Pages", "5")):
             require(fields.get(key, "").strip() == expected, f"{pdf}: expected {key} to be {expected!r}")
         text = normalized_pdf_text(pdf, "pdftotext")
-        for phrase in (authors, "Unrefereed working draft", "Theorem 1 remains a manuscript result."):
+        for phrase in (authors, "Unrefereed working draft", "The formalization of Theorem 1 is incomplete."):
             require(phrase in text, f"{pdf}: missing {phrase!r}")
     print("PASS: genus-eight checksums, five-page PDFs, byline and manuscript status.")
 
