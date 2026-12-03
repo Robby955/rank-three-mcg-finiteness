@@ -169,6 +169,9 @@ The published foundation is:
   [Published paper](https://doi.org/10.1090/jams/1038) ·
   [arXiv](https://arxiv.org/abs/2202.00039v3).
 
+- D. Litt, Problem #10, https://www.problemsilike.com/10, accessed 2026-12-01
+
+
 The [v0.1.5-candidate release](https://github.com/Robby955/rank-three-mcg-finiteness/releases/tag/v0.1.5-candidate)
 is an August 2026 manuscript snapshot and predates the Lean package. The
 repository contains the v0.1.7-candidate genus-five manuscript dated
